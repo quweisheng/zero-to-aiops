@@ -21,6 +21,14 @@
 | [n8n：四张证书的巡检提醒为什么只发出三份？](./automation/n8n.md#workshop) | [总条数对得上，就能说明每份都发对了吗？](./automation/n8n.md#workshop-interview) |
 | [Docker：容器健康，电话却转给昨天的值班人](./cloud-native/docker.md#workshop) | [同一份镜像为什么读出了不同的值班表？](./cloud-native/docker.md#workshop-interview) |
 | [Kubernetes：门店里部分顾客查不到价格](./cloud-native/kubernetes.md#workshop) | [探针通过了，还要看哪些业务回执？](./cloud-native/kubernetes.md#workshop-interview) |
+| [Git：两位编辑的稿子合起来怎么就不能播放了？](./foundation/git.md#workshop) | [没有文字冲突，还需要检查什么？](./foundation/git.md#workshop-interview) |
+| [Jenkins：两位校对员都签了字，为什么还是发错版？](./automation/jenkins.md#workshop) | [怎样证明发布的是刚才校对的那一份？](./automation/jenkins.md#workshop-interview) |
+| [RESTful API：站牌拼出了一张没发布过的时刻表](./foundation/restful-api.md#workshop) | [怎样确认下载的两段属于同一版？](./foundation/restful-api.md#workshop-interview) |
+| [MySQL：自提柜的 17 元怎么被算成了 47 元？](./data-ai/mysql-sql.md#workshop) | [按金额去重为什么又少算了？](./data-ai/mysql-sql.md#workshop-interview) |
+| [PostgreSQL：天文台只借了两小时，报表怎么多了一小时？](./data-ai/postgresql.md#workshop) | [跨月的预约还能防止重复占用吗？](./data-ai/postgresql.md#workshop-interview) |
+| [Redis：还书机还在工作，值班台为什么标红？](./data-ai/redis.md#workshop) | [查到超时的下一刻收到心跳，还要派单吗？](./data-ai/redis.md#workshop-interview) |
+| [pandas：两次十分钟的故障，为什么只算十四分钟？](./data-ai/pandas.md#workshop) | [少一站回执，能说全区可用率提高了吗？](./data-ai/pandas.md#workshop-interview) |
+| [Transformer：接着听和从头听，为什么得到两种结论？](./data-ai/transformer.md#workshop) | [只对比最后一个位置，能发现偷看后文吗？](./data-ai/transformer.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |

@@ -14,6 +14,8 @@
 
 [回到课程](../tech-stack/foundation/git.md) · 评审通过的告警规则和实际发布不同
 
+[动手重现实验](../tech-stack/foundation/git.md#workshop) · [进入项目答辩](../tech-stack/foundation/git.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -437,6 +439,8 @@ Python 可以让电脑按你的规则处理一批记录。请先当一回电脑�
 ### RESTful API
 
 [回到课程](../tech-stack/foundation/restful-api.md) · 运维接口怎样做到能重试、不重复执行
+
+[动手重现实验](../tech-stack/foundation/restful-api.md#workshop) · [进入项目答辩](../tech-stack/foundation/restful-api.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -2936,6 +2940,8 @@ MongoDB 把一件事的若干属性保存在一份文档里。拿张纸写一条
 
 [回到课程](../tech-stack/data-ai/mysql-sql.md) · 同一张告警表，两种查询怎样建索引
 
+[动手重现实验](../tech-stack/data-ai/mysql-sql.md#workshop) · [进入项目答辩](../tech-stack/data-ai/mysql-sql.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -3092,6 +3098,8 @@ Ollama 可以在本机提供模型推理服务。推理是把已经训练好的�
 
 [回到课程](../tech-stack/data-ai/pandas.md) · 一份告警周报为什么越洗越好看
 
+[动手重现实验](../tech-stack/data-ai/pandas.md#workshop) · [进入项目答辩](../tech-stack/data-ai/pandas.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -3143,6 +3151,8 @@ pandas 是用 Python 处理表格数据的工具。先在纸上画三列：事�
 ### PostgreSQL
 
 [回到课程](../tech-stack/data-ai/postgresql.md) · 一次长报表和持续增长的表文件
+
+[动手重现实验](../tech-stack/data-ai/postgresql.md#workshop) · [进入项目答辩](../tech-stack/data-ai/postgresql.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -3351,6 +3361,8 @@ PyTorch 会记录参与计算的运算关系，用自动求导算出参数变化
 ### Redis
 
 [回到课程](../tech-stack/data-ai/redis.md) · 缓存更新、集中失效与恢复
+
+[动手重现实验](../tech-stack/data-ai/redis.md#workshop) · [进入项目答辩](../tech-stack/data-ai/redis.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -3663,6 +3675,8 @@ Spark 能把大批数据分开计算，再按需要把相关记录放到一起�
 ### Transformer
 
 [回到课程](../tech-stack/data-ai/transformer.md) · 长日志诊断为什么慢，为什么仍可能答错
+
+[动手重现实验](../tech-stack/data-ai/transformer.md#workshop) · [进入项目答辩](../tech-stack/data-ai/transformer.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -5355,6 +5369,8 @@ GitLab 里的流水线把测试、打包和发布组织成一份份作业。真�
 ### Jenkins
 
 [回到课程](../tech-stack/automation/jenkins.md) · 一次发布为什么排了半小时才开工
+
+[动手重现实验](../tech-stack/automation/jenkins.md#workshop) · [进入项目答辩](../tech-stack/automation/jenkins.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
