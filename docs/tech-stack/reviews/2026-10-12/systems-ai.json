@@ -219,14 +219,16 @@
   },
   {
     "article": "data-ai/llm-openai.md",
-    "reviewedAt": "2026-11-11",
-    "writer": "refresh-data-observability",
+    "reviewedAt": "2026-12-14",
+    "writer": "course-editor-2026-12-14",
     "status": "cross-reviewed",
     "initialFindings": [
+      "路线图暗示先取得密钥，在线查询对无调用、混合输出和异常参数的处理不完整，离线配对接受空白编号，未交代命令历史与离线边界。",
       "全文Responses工具链、安全/预算/双实验深度已有；并发工具结果顺序与call_id关联缺少可执行错配反例。",
       "现有response.output保留路径经当前官方核对可保留，未把旧的encrypted include假设写成缺陷。"
     ],
     "changes": [
+      "从无账号练习进入选修，补齐终态、单一查询、配对与复核关卡，说明无状态输出回传、流分段、限额、未完成和密钥保护。",
       "新增逆序完成导致zip跨服务串证据课堂，严格call_id唯一/已知/完整映射。",
       "补重复、未知、缺失拒绝与完成顺序不变式，区分call_id/对象id/业务幂等键及可信身份。"
     ],
@@ -249,7 +251,7 @@
       {
         "id": "fault",
         "result": "pass",
-        "evidence": "无证据/不安全动作/错误schema拒绝，新增串证据、重复/缺少/未知ID与恢复。"
+        "evidence": "无证据/不安全动作/错误schema拒绝，新增串证据、重复/缺少/未知ID与恢复。 空白同号和非字符串号都明确拒绝；同一查询的两种完成顺序业务归属一致。"
       },
       {
         "id": "production",
@@ -274,6 +276,11 @@
     ],
     "validation": [
       {
+        "kind": "executed",
+        "detail": "原课三份离线脚本与配对五种错误后恢复；另在本地替代 OpenAI 客户端，正常两次请求，七种异常止于第一次，不产生外部查询。",
+        "limits": "只检查合成输出和请求路径，未访问模型、账户或真实发布记录；无状态说明依据官方接口文档，不证明零留存。"
+      },
+      {
         "kind": "reasoned",
         "detail": "完整阅读全文，使用openai-docs与官方Responses/Function Calling/Reasoning资料核对call_id和状态。",
         "limits": "未因新页面盲目换模型；没有用户Key或付费调用。"
@@ -296,15 +303,27 @@
     ],
     "disposition": "revised",
     "crossReview": {
-      "reviewer": "cloud-independent-2026-11-11",
-      "reviewedAt": "2026-11-11",
-      "articleSha256": "b055d639f25d32e3d8e58a29dd7411b95b04f96fc5aaf5ff97006a2f27e3068c",
+      "reviewer": "tf-independent-2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "articleSha256": "4c6a523a58d20720f48f17262b6fdd78981b678ff9a14d056d9a7d82c502a291",
       "result": "pass",
       "findings": [
-        "独立审本轮差异、真实摘要脚本的前置/输出/清理、离线终态故障、工具回路与通关；不是再次全文重审。",
-        "两个工具返回须以call_id配对而非列表位置、函数名或响应item id；未知/重复/缺失编号拒绝。模型调用编号与跨重试业务幂等键分离，结构化响应仍需事实复核。",
-        "新pair_results纯Python课堂实际运行并通过逆序、错误/重复/缺失编号分支；不导入OpenAI SDK、不读取密钥或发付费API请求，不证明模型推理。"
+        "独立重跑离线脚本、附加门禁与余弦输入，复核无账户路径、六步调用、额度、权限和交接。",
+        "最终配对五个坏样本按预期拒绝后恢复，检查向量函数提取、目录与密钥边界；未做外部接口实测。"
       ]
-    }
+    },
+    "previousCrossReviews": [
+      {
+        "reviewer": "cloud-independent-2026-11-11",
+        "reviewedAt": "2026-11-11",
+        "articleSha256": "b055d639f25d32e3d8e58a29dd7411b95b04f96fc5aaf5ff97006a2f27e3068c",
+        "result": "pass",
+        "findings": [
+          "独立审本轮差异、真实摘要脚本的前置/输出/清理、离线终态故障、工具回路与通关；不是再次全文重审。",
+          "两个工具返回须以call_id配对而非列表位置、函数名或响应item id；未知/重复/缺失编号拒绝。模型调用编号与跨重试业务幂等键分离，结构化响应仍需事实复核。",
+          "新pair_results纯Python课堂实际运行并通过逆序、错误/重复/缺失编号分支；不导入OpenAI SDK、不读取密钥或发付费API请求，不证明模型推理。"
+        ]
+      }
+    ]
   }
 ]

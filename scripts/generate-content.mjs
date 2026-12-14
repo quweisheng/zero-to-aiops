@@ -22,6 +22,15 @@ const searchIndexPath = resolve('public/search-index.json')
 const courseFiles = (await collectMarkdownFiles(resolve('docs/tech-stack')))
   .filter(file => dirname(file) !== resolve('docs/tech-stack')).sort()
 const courses = await readCourses(courseFiles)
+const questionCount = courses.reduce((total, course) => total + course.clinic.questions.length, 0)
+for (const index of ['README.md', 'docs/interview/README.md']) {
+  const summary = (await readFile(resolve(index), 'utf8')).split('\n')
+    .find(line => line.includes('tech-stack-practice.md)') && line.includes('道主问题'))
+  if (summary?.match(/(\d+) 门课/)?.[1] !== String(courses.length) ||
+      summary.match(/(\d+) 道主问题/)?.[1] !== String(questionCount)) {
+    throw Error(`${index} 题库介绍应与讲义一致：${courses.length} 门课、${questionCount} 道主问题`)
+  }
+}
 const review = supplementReview(courses, JSON.parse(await readFile(resolve('docs/clinics/reviews.json'), 'utf8')))
 await writeFile(resolve('docs/tech-stack/clinic-review.md'), review)
 const byFile = new Map(courses.map(course => [course.file, course]))

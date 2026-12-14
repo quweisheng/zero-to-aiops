@@ -33,7 +33,7 @@
 | [Harbor 深讲](./cloud-native/harbor.md) | 交叉审校通过（正文） | 3 | reasoned / syntax |
 | [Helm](./cloud-native/helm.md) | 交叉审校通过（正文） | 2 | reasoned / executed |
 | [Istio 深讲](./cloud-native/istio.md) | 交叉审校通过（正文） | 2 | reasoned / syntax / executed |
-| [Kubeflow 技术栈深讲](./cloud-native/kubeflow.md) | 交叉审校通过（正文） | 1 | executed / syntax |
+| [Kubeflow 技术栈深讲](./cloud-native/kubeflow.md) | 交叉审校通过（正文） | 3 | executed / reasoned / syntax |
 | [Kubernetes](./cloud-native/kubernetes.md) | 交叉审校通过（正文） | 1 | reasoned / syntax |
 | [KubeSphere 深讲](./cloud-native/kubesphere.md) | 交叉审校通过（正文） | 2 | reasoned / syntax |
 | [微服务深讲](./cloud-native/microservices.md) | 交叉审校通过（正文） | 2 | reasoned / syntax / executed |
@@ -53,7 +53,7 @@
 | [Kafka](./data-ai/kafka.md) | 交叉审校通过（正文） | 1 | reasoned / executed |
 | [LangChain 技术栈深讲](./data-ai/langchain.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
 | [LangGraph](./data-ai/langgraph.md) | 交叉审校通过（正文） | 3 | executed / reasoned / syntax / unrun |
-| [LLM / OpenAI API](./data-ai/llm-openai.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
+| [LLM / OpenAI API](./data-ai/llm-openai.md) | 交叉审校通过（正文） | 3 | executed / reasoned / syntax / unrun |
 | [机器学习](./data-ai/machine-learning.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
 | [MongoDB 技术栈深讲](./data-ai/mongodb.md) | 交叉审校通过（正文） | 1 | reasoned / executed |
 | [MySQL / SQL](./data-ai/mysql-sql.md) | 交叉审校通过（正文） | 1 | reasoned / executed |
@@ -94,12 +94,12 @@
 | [Vue 技术栈深讲](./frontend/vue.md) | 交叉审校通过（正文） | 1 | reasoned / executed |
 | [Apache Tomcat 技术栈深讲](./middleware-application-platform/tomcat.md) | 交叉审校通过（正文） | 2 | reasoned / syntax / executed |
 | [IBM WebSphere 技术栈深讲](./middleware-application-platform/websphere.md) | 交叉审校通过（正文） | 2 | reasoned / syntax / executed |
-| [Alertmanager](./observability/alertmanager.md) | 交叉审校通过（正文） | 3 | reasoned / executed / syntax / unrun |
+| [Alertmanager](./observability/alertmanager.md) | 交叉审校通过（正文） | 4 | executed / reasoned / syntax / unrun |
 | [Elasticsearch](./observability/elasticsearch.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
-| [Grafana 精讲](./observability/grafana.md) | 交叉审校通过（正文） | 3 | reasoned / executed / syntax / unrun |
+| [Grafana 精讲](./observability/grafana.md) | 交叉审校通过（正文） | 4 | executed / reasoned / syntax / unrun |
 | [Grafana Loki](./observability/loki.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
-| [OpenTelemetry](./observability/opentelemetry.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
-| [Prometheus 精讲](./observability/prometheus.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
+| [OpenTelemetry](./observability/opentelemetry.md) | 交叉审校通过（正文） | 3 | executed / reasoned / syntax / unrun |
+| [Prometheus 精讲](./observability/prometheus.md) | 交叉审校通过（正文） | 3 | executed / reasoned / syntax / unrun |
 | [VictoriaMetrics](./observability/victoriametrics.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
 | [Zabbix 深讲](./observability/zabbix.md) | 交叉审校通过（正文） | 2 | reasoned / executed / syntax / unrun |
 | [JumpServer 技术栈深讲](./security-compliance/jumpserver.md) | 交叉审校通过（正文） | 1 | reasoned |
@@ -831,19 +831,23 @@
 
 ### Kubeflow 技术栈深讲
 
-[打开课程](./cloud-native/kubeflow.md)；作者复评日期：2026-11-11；当前结论：交叉审校通过（正文）。
+[打开课程](./cloud-native/kubeflow.md)；作者复评日期：2026-12-14；当前结论：交叉审校通过（正文）。
 
 **初评发现与返工**
 
+- 初评：故障课假定引用错误必定生成对象，并要求更新同一 UID 的 runtimeRef，和 Trainer v2.2.0 的不可变校验冲突。
 - 初评：安装循环对所有错误盲重试且默认force-conflicts；Bash依赖失败可继续；编译只搜索词未核对结构，pip freeze错误未阻断。
+- 初评：运行追踪号被当成跨运行外发幂等键；两个编译入口若照抄会重复写产物。
+- 修订：改成本地复制已核准基线，试算与创建分步判断；拒绝、超时未知和已创建三种情况分开查证。新名称恢复并只回收本次练习对象。
 - 修订：改单次受限请求提交，失败非零停止，明确部分成功/CRD依赖与冲突辨别；补所有安装错误门禁；新增IR结构正反例脚本及锁文件门禁。
+- 修订：展开同组重跑、异组与更正版，区分接收端原子登记和发送未知；命令行只导入定义文件。
 
 **八项正文证据**
 
 - 前置与路线：作者复评通过。本地Python隔离与完整KCD分路、精确版本组合和无GPU/集群边界。
 - 机制与状态：作者复评通过。Profile/KFP/Artifact/Trainer/Katib/Hub/KServe控制数据执行路径与状态。
 - 基础实验：作者复评通过。完整两组件本地编译、IR名称类型任务结构验收和受限清理。
-- 故障实验：作者复评通过。STRING→NUMBER_INTEGER编译故障与修复，Runtime模拟前提；新增IR负例。
+- 故障实验：作者复评通过。STRING→NUMBER_INTEGER编译故障与修复，Runtime模拟前提；新增IR负例。 拒绝时没有本次持久化对象；有 UID 时确认任务、事件与子作业，先防止冲突再另用新名复测。
 - 生产取舍：作者复评通过。五类状态HA/多租户/GPU队列/成本/升级schema与恢复。
 - 递进面试：作者复评通过。12组递进题及20团队设计与新任务GPU Pending事故。
 - 独立通关：作者复评通过。编译/训练/制品/发布四份证据，数据泄漏/缓存/checkpoint等老师带练。
@@ -851,15 +855,16 @@
 
 **验证边界**
 
+- executed：独立用 KFP 2.16.1 从课文定义文件编译出 from-cli.yaml，未写 pipeline.yaml；复验原脚本、错误类型与修复。；限制：本机编译和本地文件核验；未联网投递业务消息或检查真实幂等存储。
+- reasoned：核对 Trainer v2.2.0 TrainJob CRD 中 runtimeRef 的 self == oldSelf、作用域与 kubectl create 文档，逐条推演申请未建立、确认身份、新建修复单和核实结果。；限制：未访问 Kubernetes 集群，未创建命名空间、训练任务或分配计算资源。
 - executed：提取verify_ir.py用Python3.15/PyYAML6.0.3合成IR四案例通过。；限制：未安装KFP、未重编译Pipeline、未装KCD/GPU；保留历史运行记录，不冒称本轮执行。
 - syntax：本批Maven/n8n/microservices/Kubeflow共73个PowerShell块AST通过；git diff --check通过。；限制：只语法与格式，未模拟网络/产品运行；Kubernetes Bash人工静态检查。
 
-第二位审校者：root-independent-2026-11-11；日期：2026-11-11。
+第二位审校者：ml-pipeline-independent-2026-12-14；日期：2026-12-14。
 
-- 独立复评本轮全部差异及所列必要机制/实验/通关上下文，不声称再次全文重审；结合作者全文八维复评。
-- 本轮完整差异、单次SSA/双本地实验/IR契约和生产面试通关上下文复核。部分提交失败非原子撤销、不默认force-conflicts；IR校验与编译/Run/模型业务四层不同。
-- 独立运行正文verify_ir.py的正确/名称错误/类型错误/缺任务4个合成样本，历史编译与本轮IR测试分开。未安装KFP/KCD、提交集群或运行GPU。
-- 本组当前84个PowerShell块独立AST通过；语法或合成测试不替代产品、业务或生产验收。
+- 独立核对 v2.2.0 引用不可变约束、模板作用域、已知基线、成本与只读前置，试算通过方可提交。
+- 区分拒绝、超时与已受理，按身份回收自建对象，不删共享资源。复查对象链路、离线编译、部署条件与答辩；未执行集群实验。
+- 复验 CLI 无重复写入，审核跨 Run 的业务身份、唯一约束、待发与对账。
 
 ### Kubernetes
 
@@ -1497,12 +1502,14 @@
 
 ### LLM / OpenAI API
 
-[打开课程](./data-ai/llm-openai.md)；作者复评日期：2026-11-11；当前结论：交叉审校通过（正文）。
+[打开课程](./data-ai/llm-openai.md)；作者复评日期：2026-12-14；当前结论：交叉审校通过（正文）。
 
 **初评发现与返工**
 
+- 初评：路线图暗示先取得密钥，在线查询对无调用、混合输出和异常参数的处理不完整，离线配对接受空白编号，未交代命令历史与离线边界。
 - 初评：全文Responses工具链、安全/预算/双实验深度已有；并发工具结果顺序与call_id关联缺少可执行错配反例。
 - 初评：现有response.output保留路径经当前官方核对可保留，未把旧的encrypted include假设写成缺陷。
+- 修订：从无账号练习进入选修，补齐终态、单一查询、配对与复核关卡，说明无状态输出回传、流分段、限额、未完成和密钥保护。
 - 修订：新增逆序完成导致zip跨服务串证据课堂，严格call_id唯一/已知/完整映射。
 - 修订：补重复、未知、缺失拒绝与完成顺序不变式，区分call_id/对象id/业务幂等键及可信身份。
 
@@ -1511,7 +1518,7 @@
 - 前置与路线：作者复评通过。API/Token/模型/SDK/环境变量与费用从零，离线入门与真实付费调用分开，响应格式和工具名解释。
 - 机制与状态：作者复评通过。Responses输入/输出item、工具执行回填/推理状态、流式事件与拒绝，新增关联ID不靠顺序。
 - 基础实验：作者复评通过。无Key合成结构校验及可选真实请求完整输入、预期与清理；保留SDK版本边界。
-- 故障实验：作者复评通过。无证据/不安全动作/错误schema拒绝，新增串证据、重复/缺少/未知ID与恢复。
+- 故障实验：作者复评通过。无证据/不安全动作/错误schema拒绝，新增串证据、重复/缺少/未知ID与恢复。 空白同号和非字符串号都明确拒绝；同一查询的两种完成顺序业务归属一致。
 - 生产取舍：作者复评通过。限流退避/超时预算/成本/上下文、服务端鉴权/日志脱敏、模型与提示版本/评测/回退。
 - 递进面试：作者复评通过。结构化不等真实、工具不等权限、RAG/微调选型、故障与多租户架构的连续追问。
 - 独立通关：作者复评通过。新输入与门禁反例、证据不足拒绝结论、容量设计；新增逆序完成仍同一业务关联的检验。
@@ -1519,16 +1526,16 @@
 
 **验证边界**
 
+- executed：原课三份离线脚本与配对五种错误后恢复；另在本地替代 OpenAI 客户端，正常两次请求，七种异常止于第一次，不产生外部查询。；限制：只检查合成输出和请求路径，未访问模型、账户或真实发布记录；无状态说明依据官方接口文档，不证明零留存。
 - reasoned：完整阅读全文，使用openai-docs与官方Responses/Function Calling/Reasoning资料核对call_id和状态。；限制：未因新页面盲目换模型；没有用户Key或付费调用。
 - executed：validate_report、gate、pair_results三个本地程序通过；3类ID故障拒绝和逆序不变式通过。；限制：标准库合成结果，不验证真实模型选工具或SDK网络兼容。
 - syntax：31个Python围栏compile通过。；限制：历史SDK mock记录未冒充本轮实跑。
 - unrun：OpenAI真实请求、模型输出、计费限流、SDK历史固定环境和生产审批未运行。；限制：现有事实型模型配置保留原边界。
 
-第二位审校者：cloud-independent-2026-11-11；日期：2026-11-11。
+第二位审校者：tf-independent-2026-12-14；日期：2026-12-14。
 
-- 独立审本轮差异、真实摘要脚本的前置/输出/清理、离线终态故障、工具回路与通关；不是再次全文重审。
-- 两个工具返回须以call_id配对而非列表位置、函数名或响应item id；未知/重复/缺失编号拒绝。模型调用编号与跨重试业务幂等键分离，结构化响应仍需事实复核。
-- 新pair_results纯Python课堂实际运行并通过逆序、错误/重复/缺失编号分支；不导入OpenAI SDK、不读取密钥或发付费API请求，不证明模型推理。
+- 独立重跑离线脚本、附加门禁与余弦输入，复核无账户路径、六步调用、额度、权限和交接。
+- 最终配对五个坏样本按预期拒绝后恢复，检查向量函数提取、目录与密钥边界；未做外部接口实测。
 
 ### 机器学习
 
@@ -2826,13 +2833,15 @@
 
 ### Alertmanager
 
-[打开课程](./observability/alertmanager.md)；作者复评日期：2026-11-11；当前结论：交叉审校通过（正文）。
+[打开课程](./observability/alertmanager.md)；作者复评日期：2026-12-14；当前结论：交叉审校通过（正文）。
 
 **初评发现与返工**
 
+- 初评：首页先分组再决定路由；混淆模板表缺键与结构字段错误；对照实验仅换实例，不能保证新分组。
 - 初评：全文审读发现初学者下载二进制后如何按操作系统/架构启动仍含隐藏前提，Windows短命令未解释当前目录前缀。
 - 初评：group_interval速查定义易被读成每条新告警独立倒计时，去重价值表将相同告警不重复通知写成绝对保证。
 - 初评：静默实验提醒去重干扰但缺少silencedBy与本轮静默ID对照的具体反证方法。
+- 修订：按匹配路由、路由内分组、通知管线去重说明；改用不同 service 隔开实验，核对实际回调路径与载荷；区分两种模板错误。
 - 修订：补官方获取入口、操作系统/架构、完整性核对、Python前置链接和Windows当前目录启动写法。
 - 修订：修订group_interval为首次等待后的组级周期检查，去重明确重复提醒与故障重复边界。
 - 修订：新增教师批改：用本轮静默编号核对status.silencedBy，解除后验证，区分入口接受、过滤和投递。
@@ -2842,7 +2851,7 @@
 - 前置与路线：作者复评通过。开课准备的三个终端与Bash/PowerShell区别，新增下载架构/路径前缀、版本和配置先后顺序，使二进制首跑路径明确。
 - 机制与状态：作者复评通过。路由树/continue、父接收器、分组/去重、三个时间、静默与抑制状态、网络分区重复均有机制与反例。
 - 基础实验：作者复评通过。本机Python接收器、完整YAML、动态时间发送脚本、API查询、恢复及专属目录清理；不向真实值班渠道发消息。
-- 故障实验：作者复评通过。独立通关停接收器证明入口与投递分离；教师批改新增静默ID核对、解除复测和去重竞争解释。
+- 故障实验：作者复评通过。独立通关停接收器证明入口与投递分离；教师批改新增静默ID核对、解除复测和去重竞争解释。 反例演示仅更新实例仍共享分组，以不同服务名产生新组再验证渠道故障。
 - 生产取舍：作者复评通过。多租户抑制非空边界、配置/运行状态分工、多副本重复、下游幂等、配置回放、密钥与升级回退。
 - 递进面试：作者复评通过。三团队通知平台设计与Firing未送达事故题包含分段取证、路由时序、模板公共标签和自动化授权追问。
 - 独立通关：作者复评通过。变式路由文件与continue实操、跨租户反例、接收器停止故障、新增silencedBy具体判据；只无第二条消息不算通过。
@@ -2850,16 +2859,16 @@
 
 **验证边界**
 
+- executed：Node 中 critical 进入 on-call、Critical 落入 default-review。独立用 amtool 0.35.1 检验两份回环地址路由，第一次严重分支，继续匹配后同时出现数据库分支。；限制：原课路由静态测试与合成模型；非原课完整三终端等待、真实通知平台或高可用联调。
 - reasoned：完整阅读本篇；GitHub CLI读取prometheus/alertmanager官方API v2定义确认alertStatus.silencedBy；复核分组计时与既有时间线一致。；限制：未运行下载、二进制或真实通知，没有外部值班消息。
 - executed：telemetry.mjs alertmanager 正常/故障输出on-call/default-review，issue=false/true。；限制：仅大小写精确匹配模型，不模拟完整路由树、组调度或gossip。
 - syntax：Python接收器与发送脚本均compile通过；定向diff空白检查通过。；限制：没有验证端口、下载资产或通知网络。
 - unrun：真实Alertmanager的静默、投递、恢复通知及Windows二进制启动留待读者实验。；限制：没有启动或安装Alertmanager，不使用本轮静态检查冒充运行验收。
 
-第二位审校者：cloud-independent-2026-11-11；日期：2026-11-11。
+第二位审校者：ml-independent-2026-12-14；日期：2026-12-14。
 
-- 独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。
-- 新增当前目录二进制入口与静默编号silencedBy对照可排除去重造成假通过；复核路由continue变式、接收器停止与恢复、仅清理自身静默。
-- 静态复核Python/配置及时间线；未安装Alertmanager或发送通知。
+- 复查三终端边界、路由与分组顺序、模板错例、静默证据、渠道失败及恢复。
+- 实跑大小写与 continue 对照，确认三个服务名可隔开分组；核对高可用、设计变题和审计材料。
 
 ### Elasticsearch
 
@@ -2898,13 +2907,15 @@
 
 ### Grafana 精讲
 
-[打开课程](./observability/grafana.md)；作者复评日期：2026-11-11；当前结论：交叉审校通过（正文）。
+[打开课程](./observability/grafana.md)；作者复评日期：2026-12-14；当前结论：交叉审校通过（正文）。
 
 **初评发现与返工**
 
+- 初评：把插件预置等同安装，阈值缺等号，数据源地址省掉协议，文件加载没有加入实验网络，也未指出副本编号与原件冲突。
 - 初评：全文审读发现Field Options的Display name写成Prometheus图例模板{{instance}}，输入框语法混淆。
 - 初评：检查器Data被统称原始响应，未交代其可能已应用Transformation，可能导致读者在错误层重复换算。
 - 初评：已有单位纸面故障，但缺少同一源值、两种正确换算和重复换算反例的逐层证据任务。
+- 修订：核对容器入口与插件说明、原值边界；选修使用同网独立实例、显式来源标识与副本导入。更新下拉框与样本面板说明。
 - 修订：字段显示名改为${__field.labels.instance}并解释和Legend的不同语法、无标签时不能生成实例。
 - 修订：检查器说明改为Query请求/响应与Data转换状态分层，给出当前官方面板检查器引用。
 - 修订：新增vector(0.2)副本实验，记录源值/乘1000结果/单位显示，设置反例与恢复、版本开关不存在的替代核对路径。
@@ -2912,7 +2923,7 @@
 **八项正文证据**
 
 - 前置与路线：作者复评通过。开课准备说明Docker及备选路线；首跑专用网络两容器，新增实验只在自己的面板副本上操作并保留原看板。
-- 机制与状态：作者复评通过。数据源/查询/数据帧/转换/显示路径及单位、变量、UID已明确；修复Display name和检查器层次错误。
+- 机制与状态：作者复评通过。数据源/查询/数据帧/转换/显示路径及单位、变量、UID已明确；修复Display name和检查器层次错误。 用零到一原值和已乘百的查询对照，四个输入定位阈值边界。
 - 基础实验：作者复评通过。十步Prometheus自监控看板从容器到数据源、变量、三面板、导出再导入与清理，说明不代表业务健康。
 - 故障实验：作者复评通过。新增单位故障以已知vector(0.2)构建两种正确表示，再制造重复换算定位首次出错层并恢复。
 - 生产取舍：作者复评通过。查询容量、共享元数据库、插件/加密配置一致、版本迁移回退、数据源授权和变量非安全边界。
@@ -2922,16 +2933,16 @@
 
 **验证边界**
 
+- executed：两次 Node 合成样本分别保留空值和将其改成零，issue 从 false 变 true。复查容器配置、变量编辑与阈值四点的预期。；限制：Node 验证数据表达；未跑本节 Docker 和浏览器，不证明外部 Prometheus 数据源可用。
 - reasoned：完整阅读本篇；Jina Reader核对Grafana官方标准选项Display name和panel-inspector的Data转换与格式化语义。；限制：官网当前文档非本轮固定12.1.1界面实测，操作说明明确按版本核对开关及替代检查路径。
 - executed：telemetry.mjs grafana 正常/故障各一次，确认null保留/补0对照及issue=false/true。；限制：离线数组语义模型，不是Grafana界面。
 - syntax：定向git diff --check通过，新表达式按官方语义核对。；限制：本篇没有执行图表配置或导入导出。
 - unrun：Grafana真实界面、查询检查器、单位副本实验、权限与通知待运行。；限制：本机Docker daemon不可用，不宣称截图或UI验收。
 
-第二位审校者：cloud-independent-2026-11-11；日期：2026-11-11。
+第二位审校者：ml-independent-2026-12-14；日期：2026-12-14。
 
-- 独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。
-- 字段显示名与Legend语法分开、检查器Data转换状态和0.2秒/200毫秒对照正确；复核网络与数据源位置、导入UID、变量非授权及清理。
-- 独立查询官方标准选项确认__field.labels语法；未运行Grafana界面。
+- 独立复测空值练习，核对同网实例、插件安装、单位阈值、查询下拉、三面板和副本编号。
+- 审阅容量、变量权限、告警口径、追问变式与脱敏，未验 Docker 界面流程。
 
 ### Grafana Loki
 
@@ -2970,19 +2981,21 @@
 
 ### OpenTelemetry
 
-[打开课程](./observability/opentelemetry.md)；作者复评日期：2026-11-11；当前结论：交叉审校通过（正文）。
+[打开课程](./observability/opentelemetry.md)；作者复评日期：2026-12-14；当前结论：交叉审校通过（正文）。
 
 **初评发现与返工**
 
+- 初评：实验描述把本机调试输出写成后端接收，Baggage 与可独立导出的数据并列，部分名称、单位与属性边界未交代。
 - 初评：全文审读发现memory_limiter速查表仍容易被误读成硬内存墙或直接丢数据，需和前文拒绝/重试机制对齐。
 - 初评：原始OTLP脚本检查partialSuccess，但没有让新手独立区分完整接受、零拒绝警告、部分拒绝及不合理响应的可运行错题。
+- 修订：分开传播、记录和检索，补充四个指标语义及单位、四项跨度上下文、网页与数据库属性、RED 和样本分母。
 - 修订：memory_limiter字典强调压力拒绝与上游重试/缓冲边界。
 - 修订：新增Python标准库响应判读课堂：3种HTTP200正文、越界拒绝数量反例、禁止整批重发及本跳接受不代表后端持久化。
 
 **八项正文证据**
 
 - 前置与路线：作者复评通过。开课准备定义业务传播与导出两条线，完整容器配置/三个终端/端口/固定发行版；新响应课无需网络或服务。
-- 机制与状态：作者复评通过。API/SDK/Collector/后端分层、trace/span/resource/context、累计/增量、OTLP部分成功和队列状态有证据边界。
+- 机制与状态：作者复评通过。API/SDK/Collector/后端分层、trace/span/resource/context、累计/增量、OTLP部分成功和队列状态有证据边界。 明确编号、采样标志与追踪系统状态，不将属性简写当协议输出。
 - 基础实验：作者复评通过。完整YAML与Python发送两段OTLP跨度、核对父子与debug输出；新纯Python判读代码可直接运行并有四行预期。
 - 故障实验：作者复评通过。错误路径404恢复与不同trace ID反例；响应课堂注入拒绝数量超过发送数量并要求异常识别，不删断言造通过。
 - 生产取舍：作者复评通过。尾采样归属/迟到、队列120秒容量、持久队列限制、双后端非原子、敏感属性及语义字段升级回滚。
@@ -2992,32 +3005,34 @@
 
 **验证边界**
 
+- executed：主审和独立复核分别执行 Node 链路练习，正常 missingParents 为 0、issue 为 false，故障分别为 1 和 true。；限制：仅验证父子结构及示例，不是网络传输、Docker Collector、持久化或查询后端验收。
 - reasoned：完整阅读本篇；Jina Reader查OTLP官方协议确认HTTP200 partialSuccess、拒绝数量/警告与不得重试原请求。；限制：未实现完整OTLP客户端，教学判读只接受已解析的合成成功正文。
 - executed：正常/故障telemetry.mjs opentelemetry输出missingParents=0/1；新响应课堂原代码通过四行精确输出验证。；限制：纯离线模型及JSON分支，不涉及真实SDK传播、Collector或后端。
 - syntax：本篇三段Python代码compile通过（包括明示非独立运行的手动埋点片段）；定向diff检查通过。；限制：语法通过不证明可运行片段的外部变量或依赖已就绪。
 - unrun：Collector容器、OTLP网络、跨线程传播、持久后端查询与容量实验待运行。；限制：本机Docker daemon不可用，本轮未启动容器或接入业务系统。
 
-第二位审校者：cloud-independent-2026-11-11；日期：2026-11-11。
+第二位审校者：tf-independent-2026-12-14；日期：2026-12-14。
 
-- 独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。
-- HTTP200完整/警告/部分拒绝区分，本跳成功不冒充持久化，禁止原批重发符合协议；复核父子trace关系、404恢复与debug导出范围。
-- 独立执行原判读脚本四输出并核对官方OTLP规范；未启动Collector或后端。
+- 逐项核对调试接收、传播与三类数据、指标单位、跨度关系、属性、教学示意和 RED 分母；复核练习、进阶问答、变题和证据。
+- 两次合成程序正常与断链记录分别为 0 和 1，未访问外部后端。
 
 ### Prometheus 精讲
 
-[打开课程](./observability/prometheus.md)；作者复评日期：2026-11-11；当前结论：交叉审校通过（正文）。
+[打开课程](./observability/prometheus.md)；作者复评日期：2026-12-14；当前结论：交叉审校通过（正文）。
 
 **初评发现与返工**
 
+- 初评：空标签和未提供标签的关系讲反，示例直方图的分桶个数与总和不能同时成立，查询页路径沿用旧版。
 - 初评：全文审读后发现高基数速查表将删标签当成直接处理方向，与前文身份碰撞警示不够一致；指标 drop 和 labeldrop 被合并表述。
 - 初评：已有无数据不等于零的说明，但没有让学生观察 NaN、空向量、零值元素及 bool 比较在告警中差异的可复现对照。
+- 修订：用无标签等价条件、构造一组满足四个桶的实测值示意和新版查询路径纠正，并解释怎样自行查证。
 - 修订：速查表与高基数建议改为先定位来源、区别丢整条指标与删标签、删除前证明序列身份唯一。
 - 修订：新增教师批改课堂：四条合成 PromQL 对照、up == bool 0 错题、补零显示约定与 NaN 边界、错因回看路径。
 
 **八项正文证据**
 
 - 前置与路线：作者复评通过。开课准备和 AIOps 入门实验明确 Python/Docker、端口、独立目录、Bash/PowerShell分支及备用命令择一；新增课堂沿用已启动查询页。
-- 机制与状态：作者复评通过。数据模型、重标记、向量匹配、查询时钟和新教师批改说明样本身份、Counter重置、空向量/零/NaN以及过滤比较与bool比较。
+- 机制与状态：作者复评通过。数据模型、重标记、向量匹配、查询时钟和新教师批改说明样本身份、Counter重置、空向量/零/NaN以及过滤比较与bool比较。 按各段差值和边界验证 412 的可实现性，不能只核对总次数。
 - 基础实验：作者复评通过。Python完整应用、80/20有限输入、Prometheus配置和规则、Targets/查询与清理形成首跑闭环；新版合成查询不依赖新增业务指标。
 - 故障实验：作者复评通过。停止本课应用观察抓取失败及pending/firing，恢复后查重置；教师批改以错误bool表达式预测误激活并回到过滤式。
 - 生产取舍：作者复评通过。远端写入、双副本与去重、基数/磁盘容量、监控自身、备份及回滚均有边界；修正速查表以免删标签碰撞。
@@ -3027,16 +3042,16 @@
 
 **验证边界**
 
+- executed：独立运行 Node 重置样本得 11 与 4；Prometheus 3.17.0 在 Windows 本地回环两次采集，确认六个路径有网页响应，旧 graph 跳转；复算桶下限大于 246 且构造和为 412。；限制：没有运行原课 Docker 3.5.0 全流程；路径响应不证明页面交互、远写或告警投递成功。
 - reasoned：逐段完整阅读本篇正文；通过 Jina Reader 核对官方 PromQL operators 与 alerting_rules 的比较过滤、NaN、向量存在性激活语义。；限制：未核对所有历史版本，新增语义课堂不宣称生产告警已验证。
 - executed：telemetry.mjs prometheus 正常/故障各运行一次，resetAware=11，estimate=11/4，issue=false/true。；限制：离线算法模型，不是 PromQL 引擎或真实 Prometheus。
 - syntax：本篇两个 Python 代码块通过 compile 语法检查；定向 git diff --check 通过。；限制：语法检查不执行网络、容器或库依赖。
 - unrun：真实 Prometheus 抓取、四条 UI 查询、告警与容器实验待隔离环境运行。；限制：本机 Docker daemon 不可连接；未主动启动用户桌面服务。
 
-第二位审校者：cloud-independent-2026-11-11；日期：2026-11-11。
+第二位审校者：ml-independent-2026-12-14；日期：2026-12-14。
 
-- 独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。
-- 过滤比较与bool保留元素、NaN/空/零、drop与labeldrop三组边界一致；复核基础80/20计数、停止抓取及通关分母/重置/容量，未见阻断。
-- 静态语义复核；未运行PromQL引擎、容器或告警。
+- 从抓取、数据模型到三个更正、故障和进阶追问复核通过，两个 Node 练习得到重置感知 11 与错误 4。
+- 独立回环实验观察缺项、失败及恢复；核对六个网页入口响应，不把 HTTP 成功当成真实报警或 Docker 验证。
 
 ### VictoriaMetrics
 

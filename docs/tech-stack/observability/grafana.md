@@ -436,7 +436,9 @@ Grafana 主配置通常是 `grafana.ini`。Docker 场景也常用环境变量覆
 | `GF_SERVER_ROOT_URL` | 外部访问根 URL | `https://grafana.example.com` |
 | `GF_AUTH_ANONYMOUS_ENABLED` | 是否允许匿名访问 | `false` |
 | `GF_USERS_ALLOW_SIGN_UP` | 是否允许用户注册 | `false` |
-| `GF_INSTALL_PLUGINS` | 启动时安装插件 | `grafana-clock-panel` |
+| `GF_PLUGINS_PREINSTALL` | 预安装经过批准的插件，课堂无需另外安装 | `grafana-clock-panel` |
+
+读旧文章遇到 `GF_INSTALL_PLUGINS`，先看 [12.1.1 容器入口脚本](https://github.com/grafana/grafana/blob/v12.1.1/packaging/docker/run.sh)，它已经提示该变量弃用。需要插件时再按[容器安装文档](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/)核对名称、版本和兼容性。进程启动成功不等于插件已经装好。
 
 示例：
 
@@ -727,8 +729,10 @@ Thresholds 用颜色表达风险。
 | 范围 | 颜色 | 含义 |
 |---|---|---|
 | `< 1%` | green | 正常 |
-| `1% - 5%` | yellow | 需要关注 |
-| `> 5%` | red | 严重 |
+| `1% ≤ 错误率 < 5%` | yellow | 需要关注 |
+| `≥ 5%` | red | 严重 |
+
+[阈值](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/configure-thresholds/)碰到边界就换色。假设原值是零到一的小数，把阈值模式设为 Absolute（按原值比较），底色绿、0.01 黄、0.05 红，显示单位再选零到一的百分比。依次用 0.009、0.01、0.049、0.05 试，应该是绿、黄、黄、红。若查询已乘一百，门槛才用 1 和 5。阈值模式中的百分比与显示单位不是同一个开关。
 
 阈值不是越多越好。阈值要和业务影响或 SLO 对齐，不能只凭感觉写。
 
@@ -818,7 +822,7 @@ label_values(up, job)
 
 含义：从 `up` 指标中取所有 `job` label 的值。
 
-`label_values` 是 Grafana 的变量查询语法，不是能直接贴到 Prometheus 表达式框执行的 PromQL 函数。前文 `{job="$job"}` 按单选编写；开启多选或 All（全部）后，应按数据源插值规则改成 `job=~"${job:regex}"`，并在查询检查器确认展开后的范围，不能把多个值当成一个普通字符串。
+`label_values` 是 Grafana 旧版 Classic query（经典查询）的变量语法，新建下拉框优先按后文选择 Label values（标签值），不是能直接贴到 Prometheus 表达式框执行的 PromQL 函数。前文 `{job="$job"}` 按单选编写；开启多选或 All（全部）后，应按数据源插值规则改成 `job=~"${job:regex}"`，并在查询检查器确认展开后的范围，不能把多个值当成一个普通字符串。
 
 实例变量：
 
@@ -918,7 +922,7 @@ Provisioning 是用文件自动配置 Grafana。
 | data sources | Prometheus、Loki 等数据源 |
 | dashboards | dashboard JSON 文件加载路径 |
 | alerting | 告警规则、contact point 等 |
-| plugins | 插件安装和配置 |
+| plugins | 给已安装的应用插件提供配置，不负责下载和安装，见[预置配置文档](https://grafana.com/docs/grafana/latest/administration/provisioning/) |
 
 ### 数据源 provisioning
 
@@ -930,6 +934,7 @@ apiVersion: 1
 datasources:
   - name: Prometheus
     type: prometheus
+    uid: lesson-prom
     access: proxy
     url: http://prometheus:9090
     isDefault: true
@@ -942,6 +947,7 @@ datasources:
 |---|---|
 | `apiVersion` | provisioning 配置版本 |
 | `name` | 数据源名称 |
+| `uid` | 数据源的稳定标识，供看板和变量引用，和看板自己的编号不是同一个东西 |
 | `type` | 数据源类型 |
 | `access` | 查询访问方式，常见为 proxy |
 | `url` | 数据源地址 |
@@ -977,15 +983,19 @@ grafana/
     prometheus-health.json
 ```
 
-Docker 运行时挂载：
+下面是基础实验完成第八步后、停止两只容器前的选修。先确认本轮 `grafana-lesson` 网络和其中名为 `prometheus` 的容器仍在，宿主机 3001 端口与 `grafana-files` 名字未被占用。把刚导出的**副本**放到目录图所示位置，用编辑器检查面板和变量的数据源引用，对应 Prometheus 的数据源 UID 应与上面的 `lesson-prom` 一致。若副本仍要求交互选择数据源，先在实验环境完成绑定，重新导出本地可用版本，不要把未解析的占位符当成真实标识。
+
+站在目录图中 `grafana` 文件夹的上一级，在 Bash 运行这条命令。另开一个临时实例，这样手工创建的原看板仍然可以作对照：
 
 ```bash
-docker run -d --name grafana \
-  -p 127.0.0.1:3000:3000 \
+docker run -d --rm --name grafana-files --network grafana-lesson \
+  -p 127.0.0.1:3001:3000 \
   -v "$PWD/grafana/provisioning:/etc/grafana/provisioning:ro" \
   -v "$PWD/grafana/dashboards:/var/lib/grafana/dashboards:ro" \
   grafana/grafana:12.1.1
 ```
+
+打开 `http://127.0.0.1:3001`，按新实例首次登录步骤进入 AIOps Labs，核对数据源、下拉选项与三块面板。没有文件夹先查挂载目录和读取权限；能看见看板却没数据，查变量与面板各自绑定的标识、网络与查询结果。对照结束，先确认名称和本次启动的容器一致，再用 `docker stop grafana-files` 收掉选修实例。挂载为只读，原始文件仍保留；最后再回基础实验完成清理。
 
 ## Grafana Alerting
 
@@ -1080,7 +1090,7 @@ curl -H "Authorization: Bearer <token>" localhost:3000/api/datasources
 | 项 | 内容 |
 |---|---|
 | 作用 | 告诉 Grafana 去哪里查询数据 |
-| 示例 | `prometheus:9090`、`host.docker.internal:9090` |
+| 示例 | `http://prometheus:9090`、`http://host.docker.internal:9090` |
 | AIOps 场景 | 连接 Prometheus 指标源 |
 | 常见坑 | 容器里的 `localhost` 指 Grafana 容器自己 |
 
@@ -1107,7 +1117,7 @@ curl -H "Authorization: Bearer <token>" localhost:3000/api/datasources
 | 项 | 内容 |
 |---|---|
 | 作用 | Prometheus 变量查询中获取 label 值 |
-| 示例 | `label_values(up, job)` |
+| 示例 | Label values，Metric 选 `up`，Label 选 `job`；旧式写法 `label_values(up, job)` |
 | AIOps 场景 | 生成 job、instance、service 下拉框 |
 | 常见坑 | 变量无值时，检查时间范围和指标是否存在 |
 
@@ -1229,7 +1239,7 @@ curl -H "Authorization: Bearer <token>" localhost:3000/api/datasources
 - 启动 Grafana。
 - 连接 Prometheus 数据源。
 - 创建 dashboard。
-- 添加 `Target Up`、`Scrape Duration`、`Query Samples` 之类 panel。
+- 添加 `Target Up`、`Scrape Duration`、`Samples Scraped` 三块面板。
 - 创建 job 变量。
 - 导出 dashboard JSON。
 - 可选：用 provisioning 自动加载数据源和 dashboard。
@@ -1288,11 +1298,13 @@ Dashboard settings 中添加变量：
 | Name | `job` |
 | Type | Query |
 | Data source | Prometheus |
-| Query | `label_values(up, job)` |
+| Query type | Label values（列出某个标签的所有可选值） |
+| Metric | `up`（只从采集是否成功这项指标取值） |
+| Label | `job`（采集任务名） |
 | Multi-value | 本实验关闭；进阶启用后改用正则匹配 |
 | Include All | 本实验关闭 |
 
-变量可用后，dashboard 顶部会出现 job 下拉框。
+先看变量预览是否出现自监控任务，再保存。变量可用后，dashboard 顶部会出现 job 下拉框。老看板中的 `label_values(up, job)` 是 [Classic query 旧式变量语法](https://grafana.com/docs/grafana/latest/datasources/prometheus/template-variables/)，不要把它直接贴进 Prometheus 查询框。
 
 ### 第 5 步：创建 Target Up 面板
 
@@ -1397,7 +1409,7 @@ docker network rm grafana-lesson
 
 ### 第 10 步：基础验收与清理
 
-预期 `up` 自监控样本为一，抓取耗时为非负秒值，抓取样本数随版本不同而不同；这证明 Prometheus 自监控可读，不证明订单业务健康。保存导出 JSON 后，在另一张新建实验看板中导入，核对数据源身份、变量单选和三块面板。无数据先查自监控 Targets、同网络连接、当前时间和变量展开。
+预期 `up` 自监控样本为一，抓取耗时为非负秒值，抓取样本数随版本不同而不同；这证明 Prometheus 自监控可读，不证明订单业务健康。保存导出 JSON 后，从[导入面板](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/)上传自己的文件。若在同一实例中演练，先换成未使用的新名称与新看板 UID，出现替换原件提示就取消，确认数据源仍绑定到本课的 Prometheus，再保存。分别打开两个地址，核对原件未被改写、新看板的变量单选和三块面板。无数据先查自监控 Targets、同网络连接、当前时间和变量展开。
 
 确认两容器确实由本轮创建，再执行 `docker stop grafana prometheus`，因为带 `--rm` 会移除停止的临时容器；最后执行 `docker network rm grafana-lesson` 移除已不被使用的本轮网络。停止前未导出的临时仪表盘会丢失，所以先保存学习证据。不要附带删除其他数据卷或使用全局清理命令。
 
@@ -1410,7 +1422,7 @@ docker network rm grafana-lesson
 - Prometheus 没启动。
 - URL 写错。
 - 容器里写了错误的 `localhost`。
-- 端口没有映射。
+- 从宿主机访问容器时，核对端口发布与监听地址；同一专用网络内用服务名访问容器端口，不要求把它发布到宿主机。
 - Grafana 和 Prometheus 不在同一个 Docker 网络。
 - Prometheus 被认证、代理或防火墙拦住。
 

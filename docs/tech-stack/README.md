@@ -37,6 +37,14 @@
 | [RAG：一段迟交的雨声，为什么需要两份出处？](./data-ai/rag.md#workshop) | [原文里能找到这句话，就可以引用了吗？](./data-ai/rag.md#workshop-interview) |
 | [Dify：收到四张咨询单，第三人的答复到了第二人手里](./data-ai/dify.md#workshop) | [模型错误率下降，为什么南馆接到更多打错的电话？](./data-ai/dify.md#workshop-interview) |
 | [LangGraph：字幕校对到一半，换班后能接着做吗？](./data-ai/langgraph.md#workshop) | [试制室已经收件，回单没到，再交会不会交两次？](./data-ai/langgraph.md#workshop-interview) |
+| [机器学习：展厅只有十格，先存哪几张高清图？](./data-ai/machine-learning.md#workshop) | [点击概率最高，为什么还要让位？](./data-ai/machine-learning.md#workshop-interview) |
+| [TensorFlow：两件包裹经过同样四站，哪一件要复核？](./data-ai/tensorflow.md#workshop) | [新进程能加载模型，就能认对站点吗？](./data-ai/tensorflow.md#workshop-interview) |
+| [Kubeflow：夜里两点该给日志归档留多少空位？](./cloud-native/kubeflow.md#workshop) | [流水线编译成功，怎样发现上游交错了试卷？](./cloud-native/kubeflow.md#workshop-interview) |
+| [大模型接口：海马直播究竟在哪一分钟恢复？](./data-ai/llm-openai.md#workshop) | [十二题答对十一题，为什么还不能上线？](./data-ai/llm-openai.md#workshop-interview) |
+| [Prometheus：早班车开走了，站牌怎么还写着马上到？](./observability/prometheus.md#workshop) | [采集成功能证明站牌数据新鲜吗？](./observability/prometheus.md#workshop-interview) |
+| [OpenTelemetry：收了两份稿，为什么有三次处理？](./observability/opentelemetry.md#workshop) | [全站总数都对，怎样查出两馆串单？](./observability/opentelemetry.md#workshop-interview) |
+| [Grafana：开票前，剧场看板上绿色的零能信吗？](./observability/grafana.md#workshop) | [两张看板截图一样，故障也一样吗？](./observability/grafana.md#workshop-interview) |
+| [Alertmanager：芦苇塘两台摄像头，领班怎么只看见一台？](./observability/alertmanager.md#workshop) | [领班收到恢复通知，另一台为什么还在告警？](./observability/alertmanager.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |

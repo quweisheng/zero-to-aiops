@@ -51,9 +51,10 @@ Prometheus rule evaluation（Prometheus 评估规则）
   -> alert pending（告警条件满足但仍等待持续时间）
   -> alert firing（告警进入触发状态）
   -> Prometheus sends alert to Alertmanager（Prometheus 发送告警给处理器）
-  -> Alertmanager groups and deduplicates（处理器分组并去重）
-  -> route tree chooses receiver（路由树选择接收器）
+  -> route tree selects routes and receivers（按标签匹配路由，确定接收器）
+  -> group by route settings（按各自路由的配置分组并等待）
   -> silence/inhibition may suppress notification（静默或抑制可能暂缓通知）
+  -> deduplication（通知管线核对发送记录，决定是否需要再发）
   -> receiver integration sends email/Slack/webhook/PagerDuty（接收器通过邮件、协作平台或回调发送通知）
 ```
 
@@ -63,7 +64,7 @@ Alertmanager 的价值不是“把告警发出去”这么简单，而是把大�
 
 ## 一句话人话版
 
-Alertmanager 是 Prometheus 告警通知管理器：Prometheus 负责判断“哪些 alert 正在 firing”，Alertmanager 负责把这些 alert 分组、去重、按标签路由到接收器，并支持静默、抑制和通知模板，避免值班同学被重复告警淹没。
+Alertmanager 是 Prometheus 告警通知管理器：Prometheus 负责判断“哪些 alert 正在 firing”，Alertmanager 负责按标签匹配通知路由，在命中的路由下分组，在通知管线去重并投递到接收器，并支持静默、抑制和通知模板，避免值班同学被重复告警淹没。
 
 ## 学习边界
 
@@ -215,7 +216,7 @@ node examples/teacher-led-reliability-lab/telemetry.mjs alertmanager --fault
 
 3 分钟沿未送达案例解释状态与时间，再谈多副本重复和接收端幂等。追问：“Firing 但没短信？”查接收、路由、抑制、静默、等待与渠道。“两条相同告警为何重复？”检查身份标签、通知日志和网络分区。“静默是否修复故障？”只改变通知行为。
 
-设计题：三团队多级告警如何安排匹配与兜底路由。事故题：模板字段为空使消息失败，保存事件和模板版本，验证最小模板后恢复。GitHub 学习证据包含测试事件、路由图、正常/故障输出和投递验证。
+设计题：三团队多级告警如何安排匹配与兜底路由。事故题：模板引用了不存在的结构字段，执行失败，保存事件和模板版本，验证最小模板后恢复。GitHub 学习证据包含测试事件、路由图、正常/故障输出和投递验证。
 
 ## 深入课堂：把“告警触发了”拆成可检查的状态
 
@@ -975,7 +976,7 @@ Group: {{ .GroupLabels.SortedPairs.Values | join "," }}
 
 模板排障：
 
-- 字段不存在时输出空值。
+- 区分“这条告警没有某标签”和“模板把结构字段写错”。在单条告警内部访问 `.Labels.instance`，如果标签表没有这个键，默认可能只得到空字符串；若把 `.Labels` 这个结构字段本身拼错，模板执行却可能直接报错。拿[通知数据结构](https://prometheus.io/docs/alerting/latest/notifications/)核对当前所在层，再用缺标签和拼错字段两份输入分别测试。别因为语法检查过了就承诺一定能投递。
 - `.CommonLabels` 只包含所有 alert 都相同的 label。
 - 多条 alert grouped 后，不要只取第一条就以为代表全部。
 - 模板错误会导致通知失败，查看 Alertmanager 日志。
@@ -1548,7 +1549,7 @@ done
 
 ## 面试怎么讲
 
-Prometheus 负责按 PromQL 规则判断 alert 是否 pending/firing，并把 firing alert 发送给 Alertmanager。Alertmanager 负责接收这些 alert，根据 labels 做去重、分组和路由，再根据 silence 和 inhibition 判断是否抑制通知，最后用 receiver 和 notification template 发送到 email、Slack、PagerDuty 或 webhook。排障时我会按链路看：Prometheus 是否 firing、是否配置了 Alertmanager、Alertmanager 是否收到 alert、route 是否匹配预期 receiver、是否被 silence/inhibition、receiver 是否发送失败，并特别检查 labels 是否设计合理，因为 labels 决定路由、分组和去重。
+Prometheus 负责按 PromQL 规则判断 alert 是否 pending/firing，并把 firing alert 发送给 Alertmanager。Alertmanager 负责接收这些 alert，根据 labels 匹配路由并按各自规则分组，在通知管线检查静默、抑制和去重条件，最后用 receiver 和 notification template 发送到 email、Slack、PagerDuty 或 webhook。排障时我会按链路看：Prometheus 是否 firing、是否配置了 Alertmanager、Alertmanager 是否收到 alert、route 是否匹配预期 receiver、是否被 silence/inhibition、receiver 是否发送失败，并特别检查 labels 是否设计合理，因为 labels 决定路由、分组和去重。
 
 ## 小白可能会问
 
@@ -1674,8 +1675,8 @@ receiver 需要支持并设置 `send_resolved: true`。
 先合上参考答案，按以下五项提交自己的输入、预测、观测与解释。只有复述术语或截图里出现绿色，不算通过。
 
 1. **基础复现**：完成本机实验，保存事件的完整标签、HTTP 接受状态、告警查询、接收器载荷和时间线。判据是能用同一个课堂标识串起“已接收”和“已通知”，并解释首次等待；只提交 `/api/v2/alerts` 列表不够，因为它没有证明下游收到。
-2. **改变条件**：本篇真实实验是宿主机二进制与本机 Python 接收器，不存在 `webhook-receiver` 容器 DNS。先把“最小可运行配置”另存为本课专用变式文件，将三个 receiver 的 URL 分别改成 `http://127.0.0.1:8080/default`、`http://127.0.0.1:8080/critical`、`http://127.0.0.1:8080/database`，并确认本课接收器能接收这些路径。用本课 `amtool check-config` 检查该文件；成功后仅停止本课 Alertmanager 进程，按启动步骤用 `--config.file` 指向变式文件重新启动，查询状态确认加载成功。给一条事件同时加 `severity=critical`、`team=database`，先预测目的地再发送；随后仅给第一个匹配分支添加 `continue: true`，再次校验并按同样方式重启，发送另一条带新课堂实例标签的事件，避免旧事件的去重与分组影响比较。参考判据是第一次命中严重告警接收器，第二次还继续命中数据库接收器。父接收器不会因此自动抄送；若实测不同，检查实际加载配置和事件标签。复测后恢复本课原配置，不修改其他监控服务。
-3. **故障证据**：只停止本课 Python 接收器，保持 Alertmanager 运行，发送一条带新课堂实例标签的事件。保存告警仍存在、通知失败日志或计数、接收器无记录三段证据，然后启动接收器并观察后续调度。判据是把入口成功与渠道失败分开，而不是把没有立刻补发误判为修复失败；完成后停止本课进程和清理自己的静默。
+2. **改变条件**：本篇真实实验是宿主机二进制与本机 Python 接收器，不存在 `webhook-receiver` 容器 DNS。先把“最小可运行配置”另存为本课专用变式文件，将三个 receiver 的 URL 分别改成 `http://127.0.0.1:8080/default`、`http://127.0.0.1:8080/critical`、`http://127.0.0.1:8080/database`，并确认本课接收器能接收这些路径。用本课 `amtool check-config` 检查该文件；成功后仅停止本课 Alertmanager 进程，按启动步骤用 `--config.file` 指向变式文件重新启动，查询状态确认加载成功。给第一轮事件加 `severity=critical`、`team=database`、`service=lesson-first`，先预测目的地再发送，记录回执；随后仅给第一个匹配分支添加 `continue: true`，再次校验并按同样方式重启。第二轮发送前把服务名改为未用过的 `service=lesson-next`，其余参与路由的标签相同。只换 `instance` 不够：本题按告警名、集群和服务分组，实例没有参与。确认两个服务名都不会改变分支匹配，各等完新组的首次等待，分别核对回调路径与载荷中的服务名。参考判据是第一次命中严重告警接收器，第二次还继续命中数据库接收器。父接收器不会因此自动抄送；若实测不同，检查实际加载配置和事件标签。复测后恢复本课原配置，不修改其他监控服务。
+3. **故障证据**：只停止本课 Python 接收器，保持 Alertmanager 运行，发送一条带唯一实验标识、且 `service` 改为新值 `lesson-channel` 的事件，确认没有对应静默或抑制，等满该路由的首次等待。保存告警仍存在、通知失败日志或计数、接收器无记录三段证据，然后启动接收器并观察后续调度。判据是把入口成功与渠道失败分开，而不是把没有立刻补发误判为修复失败；完成后停止本课进程和清理自己的静默。
 4. **设计取舍**：为两个租户、三个团队设计兜底路由和一条抑制规则，列出同租户应抑制、跨租户不抑制、租户缺失不抑制三个反例。答案必须同时讨论必需标签非空、相等字段、通知延迟与分组粒度，并解释为何把“没有标签”交给复核而非隐藏。
 5. **口述追问**：用三分钟回答“Firing、HTTP 200、通知送达、事故被认领分别说明什么？”再解释网络分区为什么可能重复、Webhook 如何防止重复工单和错误恢复。判据是说清状态归属和幂等边界；不能用延长静默或关闭规则冒充故障修复。
 

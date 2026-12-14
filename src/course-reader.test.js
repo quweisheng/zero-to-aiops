@@ -49,7 +49,11 @@ describe('课程和面试题使用同一份讲义', () => {
     const html = await renderMarkdown(book.raw, book.route)
     const dom = new DOMParser().parseFromString(html, 'text/html')
     expect(dom.querySelectorAll('h3')).toHaveLength(courses.length)
-    expect(dom.querySelectorAll('h4').length).toBeGreaterThanOrEqual(courses.length * 3)
+    const questions = courses.flatMap(doc =>
+      parseClinic(readFileSync('docs/clinics/' + basename(doc.path), 'utf8')).questions)
+    expect(questions.length).toBeGreaterThanOrEqual(courses.length * 3)
+    expect(dom.querySelectorAll('h4')).toHaveLength(questions.length)
+    expect(dom.body.textContent).toContain(`${courses.length} 门课、${questions.length} 道主问题`)
     const targets = [...dom.links].filter(a => a.textContent === '回到课程').map(a => a.getAttribute('href'))
     expect(targets.sort()).toEqual(courses.map(c => c.route).sort())
     const links = [...dom.links].map(a => a.getAttribute('href'))

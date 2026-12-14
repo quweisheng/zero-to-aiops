@@ -182,7 +182,7 @@ node examples/teacher-led-reliability-lab/telemetry.mjs opentelemetry --fault
 
 正常父子跨度使用同一 `traceId`，故障模式把子跨度改到另一链路，输出 `missingParents: 1` 与 `issue: true`。`spanId` 标识当前段，`parentId` 指向父段。先画两棵树，解释为什么仅父标识相同也不足以归属同一条链。这是结构演练，不实现真实 OTLP 协议。
 
-输出不符检查参数、目录和 Node。脚本不创建服务或文件，无须清理。保留两次结果；后文真实 Collector 实验再验证网络、协议和后端接收。现实中采样、异步任务和部分数据到达也可能形成不完整链，需要结合上下文传播和采集记录。
+输出不符检查参数、目录和 Node。脚本不创建服务或文件，无须清理。保留两次结果；后文 Collector 实验验证本机协议接收与调试输出，不能证明存储后端已收录。要多走一步，请在获准的测试环境按同一链路编号与时间窗到目标后端检索，核对子段数量和父子关系。现实中采样、异步任务和部分数据到达也可能形成不完整链，需要结合上下文传播和采集记录。
 
 ### 第一课：配置存在不等于组件在工作
 
@@ -289,13 +289,9 @@ OpenTelemetry 是 AIOps 的遥测采集和标准化层。
 
 OpenTelemetry，简称 OTel，是厂商中立的可观测性框架和工具集，用于生成、导出和收集 telemetry data。
 
-Telemetry data 包括：
+这门课先追三类遥测数据：traces（链路，一件事经过谁）、metrics（指标，一段时间发生多少次）、logs（日志，当时记了什么）。做性能分析时还会见到 profiles（性能剖面，例如处理器时间主要花在哪些函数上），是否可用要核对你所选的采集和存储组件。
 
-- traces。
-- metrics。
-- logs。
-- baggage。
-- profiles 仍处于发展中。
+把 [Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) 想成随工作单移动的小纸条，下一站能读到纸条，不表示档案室就有了一条记录。它属于传播上下文，不会自动变成一条发往后端的独立日志或跨度。即便要把其中的业务分类写到跨度，也需先检查来源、允许名单与隐私限制。
 
 OpenTelemetry 包含：
 
@@ -350,9 +346,11 @@ Metric 是可聚合的数值时间序列。
 ```text
 http.server.request.duration
 http.server.active_requests
-process.runtime.memory
+process.memory.usage
 db.client.operation.duration
 ```
+
+前两项分别是[服务端请求耗时与当前正在处理的请求数](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/)。一个窗口在办三件事，办完两件还剩一件，当前值就该下降；不要当成累计办件数。第三项是[进程正在使用的物理内存字节数](https://opentelemetry.io/docs/specs/semconv/system/process-metrics/)，不等于某种语言的堆大小。第四项是[客户端观察到的数据库操作耗时](https://opentelemetry.io/docs/specs/semconv/db/database-metrics/)，不能直接当成服务器执行语句的时间。两项耗时的约定单位是秒，展示成毫秒要换算一次。这些是语义约定示例，组件支持、版本与导出后的名称可能不同。
 
 Metric 回答：
 
@@ -426,7 +424,9 @@ trace_flags
 trace_state
 ```
 
-当服务 A 调服务 B 时，A 会把 context 注入 HTTP headers，B 提取后创建子 span。
+这里按[跨度上下文规范](https://opentelemetry.io/docs/specs/otel/trace/api/)把四个概念写成便于辨认的示意名。前两个分别是整条链的编号和当前这一段的编号；第三个携带采样等标志，最后一个携带跟踪系统约定的额外状态。它们不是要你手写的四个请求头。
+
+当服务 A 调服务 B 时，如果两端配置了兼容的传播器并正确接入，A 会把上下文注入 HTTP 请求头，B 提取后创建子跨度。此时整条链编号不变，子跨度要有自己的新编号，父编号指向上游传来的那一段。若整条链都换号，先检查入口能否提取和中间代理是否转发；不要手工把相邻两条日志拼成一条链。
 
 ## Context propagation
 
@@ -547,6 +547,8 @@ db.namespace
 server.address
 ```
 
+读第一块时，按[网页请求跨度](https://opentelemetry.io/docs/specs/semconv/http/http-spans/)依次看请求方法、路径、响应状态码、服务地址与端口。读第二块时，按[数据库跨度](https://opentelemetry.io/docs/specs/semconv/db/database-spans/)依次认数据库系统类型、操作名称、数据库系统内的命名空间和服务地址。命名空间指哪一层由具体数据库约定，不是让你填写容器集群的命名空间。原始路径可能暴露身份信息，做指标聚合要选受控的路由模板。
+
 为什么需要语义约定？
 
 如果每个团队都自己命名：
@@ -662,7 +664,9 @@ http.server.request.duration
     http.response.status_code=200
 ```
 
-指标设计要注意 cardinality：
+上面是给人读的简写：向告警列表发起读取，返回状态码 200，给请求耗时观测附上方法、路由模板与状态码。没有展示实际时长和分布桶，不能当作协议报文或监控查询执行。
+
+指标设计要注意 cardinality（不同属性组合的数量）：
 
 - 不要把 user_id 放 metric attribute。
 - 不要把 request_id 放 metric attribute。
@@ -953,7 +957,7 @@ Connector 连接 pipeline。
 
 常见例子：
 
-- spanmetrics connector：从 traces 生成 RED 指标。
+- spanmetrics connector（跨度转指标连接器）：从跨度派生 RED 指标，即 Rate（单位时间请求数）、Errors（错误数或据此计算的错误率）、Duration（耗时）。若只收到经过筛选的部分请求，先确认分母，不能把样本错误率直接当全站错误率。
 
 入门阶段知道它存在即可。复杂连接器会改变数据流，要画清楚 pipeline。
 

@@ -494,9 +494,11 @@ http_requests_total{method="GET",status="500",instance="api-1:8000"}
 | 样本值变化 | 否 |
 | 时间戳变化 | 否 |
 | label 值变化 | 是 |
-| 新增 label | 是 |
-| 删除 label | 是 |
+| 新增一个值非空的 label | 是 |
+| 删除一个值非空的 label | 是 |
 | metric name 变化 | 是 |
+
+请给上述第一条样本末尾添一个 `zone=""`，再把它去掉。按[官方数据模型](https://prometheus.io/docs/concepts/data_model/)，空字符串的标签等同于没有这个标签，因此两次是同一身份。若改成 `zone="west"`，才和原来不同。检查基数时比较的是去掉空值后的有效标签组合，不能只数字面上多了几个字段。
 
 ## Jobs、Instances 和 Targets
 
@@ -613,11 +615,13 @@ http_request_duration_seconds_bucket{le="0.1"} 240
 http_request_duration_seconds_bucket{le="0.3"} 500
 http_request_duration_seconds_bucket{le="1"} 900
 http_request_duration_seconds_bucket{le="+Inf"} 1000
-http_request_duration_seconds_sum 123.4
+http_request_duration_seconds_sum 412
 http_request_duration_seconds_count 1000
 ```
 
-你可以把它理解成：Prometheus 不保存每一次请求耗时，而是保存“多少请求落在每个耗时桶里”。
+这是[经典直方图](https://prometheus.io/docs/practices/histograms/)的一次累计快照。`le` 表示小于或等于。第二行的五百个已经包含第一行的二百四十个，所以超过零点一秒、至多零点三秒的是二百六十个。继续相减，四个互不重叠的区间里分别有二百四十、二百六十、四百、一百个。最后的 `+Inf` 表示不设有限上界，应与总次数一致。
+
+来做一次数据审查。假设这四组每次分别耗时 0.05、0.2、0.5、1.48 秒，总和就是 240×0.05 + 260×0.2 + 400×0.5 + 100×1.48 = 412 秒。若有人把总和抄成 123.4 秒，光看这四个桶就能否定：耗时非负，后三组共计严格超过 260×0.1 + 400×0.3 + 100×1 = 246 秒。反过来，不能从桶和总和唯一还原每次耗时。后面的五分钟查询还要有多个时间点，不能只凭这张快照推出最近五分钟的分布。
 
 计算 P95：
 
@@ -745,16 +749,16 @@ docker run --rm --name prometheus \
 
 ## Web 页面
 
-常用页面：
+以下是 [Prometheus 3.5.0 默认服务器界面的路由](https://github.com/prometheus/prometheus/blob/v3.5.0/web/web.go#L71-L97)。旧入口 `/graph` 在新版界面会重定向至 `/query`。这些是浏览器路径，不是返回结构化数据的程序接口。代理加了路径前缀时还需带上相应前缀。
 
 | 页面 | 用途 |
 |---|---|
 | `/targets` | 查看抓取目标 UP/DOWN、错误、最后抓取时间 |
-| `/graph` | 执行 PromQL 查询 |
+| `/query` | 执行 PromQL 查询 |
 | `/alerts` | 查看告警状态 |
 | `/rules` | 查看 recording rules 和 alerting rules |
-| `/status/config` | 查看当前加载配置 |
-| `/status/tsdb` | 查看 TSDB 基本状态和基数相关信息 |
+| `/config` | 查看当前加载配置 |
+| `/tsdb-status` | 查看 TSDB 基本状态和基数相关信息 |
 | `/-/ready` | readiness 检查 |
 | `/-/healthy` | health 检查 |
 
@@ -789,7 +793,7 @@ alerting:
 
 | 字段 | 是什么 | 为什么需要 | 坏了怎么查 |
 |---|---|---|---|
-| `global` | 全局默认配置 | 避免每个 job 重复写间隔 | `/status/config` 看实际加载 |
+| `global` | 全局默认配置 | 避免每个 job 重复写间隔 | `/config` 看实际加载 |
 | `scrape_interval` | 抓取间隔 | 控制多久采一次指标 | 太大看不清波动，太小增加压力 |
 | `evaluation_interval` | 规则计算间隔 | 控制告警和 recording rules 多久算一次 | 告警延迟时检查它 |
 | `rule_files` | 规则文件路径 | 加载 recording 和 alerting rules | `promtool check rules` |
@@ -1759,9 +1763,9 @@ docker run --rm --entrypoint promtool -v "${PWD}/prometheus.yml:/etc/prometheus/
 | 现象 | 常见原因 | 检查入口 | 处理方向 |
 |---|---|---|---|
 | target DOWN | 地址错、网络不通、metrics 路径错、服务没启动 | `/targets` Last Error | 修地址、端口、路径、网络 |
-| PromQL 无数据 | 指标不存在、label 写错、时间范围不对 | `/graph`、自动补全 | 先查裸指标名 |
+| PromQL 无数据 | 指标不存在、label 写错、时间范围不对 | `/query`、自动补全 | 先查裸指标名 |
 | Prometheus 启动失败 | YAML 错、规则错、挂载路径错 | `docker logs`、`promtool` | 修配置和挂载 |
-| 内存升高 | 高基数、target 太多、抓取太频繁 | `/status/tsdb`、日志 | 先定位新增序列来源；修埋点或丢弃不需要的整条指标，删标签前验证身份不碰撞；调间隔只减少样本速度 |
+| 内存升高 | 高基数、target 太多、抓取太频繁 | `/tsdb-status`、日志 | 先定位新增序列来源；修埋点或丢弃不需要的整条指标，删标签前验证身份不碰撞；调间隔只减少样本速度 |
 | 磁盘增长快 | 保留时间长、序列多、抓取频繁 | `docker system df`、TSDB 目录 | 调 retention、清高基数 |
 | 告警不触发 | 表达式无结果、`for` 未满足、规则没加载 | `/rules`、`/alerts` | 检查规则和表达式 |
 | 告警误报多 | 规则太敏感、窗口太短、只看资源 | 告警历史 | 调整窗口，关注用户影响 |
@@ -1797,7 +1801,7 @@ http_requests_total{
 - 用指标保存聚合维度。
 - URL path 用模板，例如 `/api/users/:id`，不要用 `/api/users/123`。
 - 对不需要的指标用 `metric_relabel_configs` 的 `drop` 丢弃整条样本；若使用 `labeldrop` 删除标签名，先按“重标记事故实验”证明不会把不同序列挤成同一身份。两种操作不能混称为“删标签降基数”。
-- 定期看 `/status/tsdb` 和高基数指标。
+- 定期看 `/tsdb-status` 和高基数指标。
 
 ## Prometheus 和日志、链路追踪的区别
 

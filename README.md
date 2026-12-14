@@ -6,7 +6,7 @@
 [![Tech Stack](https://img.shields.io/badge/tech-stack-1f7a5a?style=for-the-badge)](./docs/tech-stack/README.md)
 [![Interview](https://img.shields.io/badge/interview-ready-a64242?style=for-the-badge)](./docs/interview/README.md)
 
-2026-12-14 · 115 门课新增纸笔第一课和模拟面试。[打开题库](./docs/interview/tech-stack-practice.md)可按技术练习 345 道主问题与对应追问，答案可折叠。[逐篇篇幅](./docs/tech-stack/teaching-coverage.md)按四万中文正文目标显示差额。
+115 门课都有纸笔第一课和模拟面试。[打开题库](./docs/interview/tech-stack-practice.md)可按技术练习 435 道主问题与对应追问，答案可折叠。想从项目入手，可以[直接选一项实验和答辩](./docs/tech-stack/README.md#选一个你能从头做完的项目)。[逐篇篇幅](./docs/tech-stack/teaching-coverage.md)按四万中文正文目标显示差额。
 
 网页把 [第一课和答辩](./docs/clinics/)、原教材与 [实战工作坊](./docs/workshops/) 按同名文件组合。直接读仓库时可按这三份材料学习。维护者修改源稿后运行 `npm run generate:content` 更新题库、统计和搜索。合并页面由构建生成，不在生成目录手改正文。
 

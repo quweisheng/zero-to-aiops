@@ -1144,13 +1144,17 @@
   },
   {
     "article": "cloud-native/kubeflow.md",
-    "writer": "refresh-cloud-delivery",
-    "reviewedAt": "2026-11-11",
+    "writer": "course-editor-2026-12-14",
+    "reviewedAt": "2026-12-14",
     "initialFindings": [
-      "安装循环对所有错误盲重试且默认force-conflicts；Bash依赖失败可继续；编译只搜索词未核对结构，pip freeze错误未阻断。"
+      "故障课假定引用错误必定生成对象，并要求更新同一 UID 的 runtimeRef，和 Trainer v2.2.0 的不可变校验冲突。",
+      "安装循环对所有错误盲重试且默认force-conflicts；Bash依赖失败可继续；编译只搜索词未核对结构，pip freeze错误未阻断。",
+      "运行追踪号被当成跨运行外发幂等键；两个编译入口若照抄会重复写产物。"
     ],
     "changes": [
-      "改单次受限请求提交，失败非零停止，明确部分成功/CRD依赖与冲突辨别；补所有安装错误门禁；新增IR结构正反例脚本及锁文件门禁。"
+      "改成本地复制已核准基线，试算与创建分步判断；拒绝、超时未知和已创建三种情况分开查证。新名称恢复并只回收本次练习对象。",
+      "改单次受限请求提交，失败非零停止，明确部分成功/CRD依赖与冲突辨别；补所有安装错误门禁；新增IR结构正反例脚本及锁文件门禁。",
+      "展开同组重跑、异组与更正版，区分接收端原子登记和发送未知；命令行只导入定义文件。"
     ],
     "criteria": [
       {
@@ -1171,7 +1175,7 @@
       {
         "id": "fault",
         "result": "pass",
-        "evidence": "STRING→NUMBER_INTEGER编译故障与修复，Runtime模拟前提；新增IR负例。"
+        "evidence": "STRING→NUMBER_INTEGER编译故障与修复，Runtime模拟前提；新增IR负例。 拒绝时没有本次持久化对象；有 UID 时确认任务、事件与子作业，先防止冲突再另用新名复测。"
       },
       {
         "id": "production",
@@ -1197,6 +1201,16 @@
     "validation": [
       {
         "kind": "executed",
+        "detail": "独立用 KFP 2.16.1 从课文定义文件编译出 from-cli.yaml，未写 pipeline.yaml；复验原脚本、错误类型与修复。",
+        "limits": "本机编译和本地文件核验；未联网投递业务消息或检查真实幂等存储。"
+      },
+      {
+        "kind": "reasoned",
+        "detail": "核对 Trainer v2.2.0 TrainJob CRD 中 runtimeRef 的 self == oldSelf、作用域与 kubectl create 文档，逐条推演申请未建立、确认身份、新建修复单和核实结果。",
+        "limits": "未访问 Kubernetes 集群，未创建命名空间、训练任务或分配计算资源。"
+      },
+      {
+        "kind": "executed",
         "detail": "提取verify_ir.py用Python3.15/PyYAML6.0.3合成IR四案例通过。",
         "limits": "未安装KFP、未重编译Pipeline、未装KCD/GPU；保留历史运行记录，不冒称本轮执行。"
       },
@@ -1209,17 +1223,30 @@
     "status": "cross-reviewed",
     "disposition": "revised",
     "crossReview": {
-      "reviewer": "root-independent-2026-11-11",
-      "reviewedAt": "2026-11-11",
-      "articleSha256": "cbe3e2324e56492bfbbbbf0cd9572520bfa1b9c8f37e545c54fd572fab7e477c",
+      "reviewer": "ml-pipeline-independent-2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "articleSha256": "3b9a3b844f514435fef01c3c2fcea5dc4aa632bf4a176c045def45ef0860e401",
       "result": "pass",
       "findings": [
-        "独立复评本轮全部差异及所列必要机制/实验/通关上下文，不声称再次全文重审；结合作者全文八维复评。",
-        "本轮完整差异、单次SSA/双本地实验/IR契约和生产面试通关上下文复核。部分提交失败非原子撤销、不默认force-conflicts；IR校验与编译/Run/模型业务四层不同。",
-        "独立运行正文verify_ir.py的正确/名称错误/类型错误/缺任务4个合成样本，历史编译与本轮IR测试分开。未安装KFP/KCD、提交集群或运行GPU。",
-        "本组当前84个PowerShell块独立AST通过；语法或合成测试不替代产品、业务或生产验收。"
+        "独立核对 v2.2.0 引用不可变约束、模板作用域、已知基线、成本与只读前置，试算通过方可提交。",
+        "区分拒绝、超时与已受理，按身份回收自建对象，不删共享资源。复查对象链路、离线编译、部署条件与答辩；未执行集群实验。",
+        "复验 CLI 无重复写入，审核跨 Run 的业务身份、唯一约束、待发与对账。"
       ]
-    }
+    },
+    "previousCrossReviews": [
+      {
+        "reviewer": "root-independent-2026-11-11",
+        "reviewedAt": "2026-11-11",
+        "articleSha256": "cbe3e2324e56492bfbbbbf0cd9572520bfa1b9c8f37e545c54fd572fab7e477c",
+        "result": "pass",
+        "findings": [
+          "独立复评本轮全部差异及所列必要机制/实验/通关上下文，不声称再次全文重审；结合作者全文八维复评。",
+          "本轮完整差异、单次SSA/双本地实验/IR契约和生产面试通关上下文复核。部分提交失败非原子撤销、不默认force-conflicts；IR校验与编译/Run/模型业务四层不同。",
+          "独立运行正文verify_ir.py的正确/名称错误/类型错误/缺任务4个合成样本，历史编译与本轮IR测试分开。未安装KFP/KCD、提交集群或运行GPU。",
+          "本组当前84个PowerShell块独立AST通过；语法或合成测试不替代产品、业务或生产验收。"
+        ]
+      }
+    ]
   },
   {
     "article": "cloud-native/kubernetes.md",

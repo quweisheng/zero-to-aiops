@@ -6,7 +6,7 @@
 
 零基础先补三个前置：HTTP 是程序之间传请求和响应的协议，JSON 是可交换的结构化文本，SDK 是帮你组织请求的代码库。你需要会运行 Python、读取字典和处理异常，不需要先训练神经网络。请先做文末无密钥的契约课堂，再自行决定是否授权一次有费用的真实接口实验。
 
-先从[实验起步](../experiment-start.md)确认 Python 和编辑器，在新的 `openai-classroom` 目录保存脚本。推荐路线是“离线合同与故障→输入输出机制→可选真实调用→生产取舍与面试”，不是先申请密钥才允许学习。Python 3.11 以上可运行离线课堂，不需要 SDK、Docker、显卡或联网；保存为 UTF-8 的 `.py` 文件后，在该目录运行 `python llm_contract_lesson.py` 与 `python response_gate_lesson.py`。输出是合成规则测试，不能写成真实模型已通过。
+先从[实验起步](../experiment-start.md)确认 Python 和编辑器，在新的 `openai-offline` 目录保存这两份离线脚本（与可选联网课的 `openai-classroom` 分开）。推荐路线是“离线合同与故障→输入输出机制→可选真实调用→生产取舍与面试”，不是先申请密钥才允许学习。Python 3.11 以上可运行离线课堂，不需要 SDK、Docker、显卡或联网；保存为 UTF-8 的 `.py` 文件后，在该目录运行 `python llm_contract_lesson.py` 与 `python response_gate_lesson.py`。输出是合成规则测试，不能写成真实模型已通过。
 
 优先读这些 OpenAI 官方资料：
 
@@ -114,7 +114,8 @@ OpenAI API（OpenAI 模型接口）
 学习路线：
 
 ```text
-API key（接口密钥）
+离线先跑摘要与拒绝检查，再练工具结果配对（不需要账户）
+  -> 可选在线分支：确认授权、预算和 API key（接口密钥）
   -> install SDK（安装开发工具包）
   -> first Responses API（响应接口） call
   -> instructions and input（指令与输入）
@@ -329,17 +330,7 @@ python -c "import openai; print(openai.__version__)"
 
 OpenAI API 使用 API key 认证。不要把 API key 写死在代码、README、截图、日志或 Git 提交里。
 
-临时设置：
-
-```bash
-export OPENAI_API_KEY="你的 key"
-```
-
-PowerShell：
-
-```powershell
-$env:OPENAI_API_KEY="你的 key"
-```
+课堂优先走不需要密钥的离线路线。获准在线时，请让团队批准的密钥管理工具把凭据注入当前进程环境，或在允许的独立开发环境里用编辑器填写受保护且已经排除提交的本地 `.env`。不要把真值打进终端命令，命令历史可能保留它。只用下面的示例文件说明要填哪些项目：
 
 `.env.example`：
 
@@ -445,7 +436,7 @@ response = client.responses.create(
 | `temperature` | 某些模型支持的采样控制 | 先核实所选模型及推理设置是否支持，不能统一套低值 |
 | `text` / `text_format` | 控制文本或结构化输出 | JSON schema / Pydantic |
 | `tools` | 给模型可调用工具 | 查询变更、查询 runbook |
-| `stream` | 流式输出 | 前端逐字展示 |
+| `stream` | 以事件形式逐步返回 | 分开显示草稿和已经核实的结果；一个片段不一定是一个字 |
 | `metadata` | 附加元数据 | `alert_id`、`service` |
 | `store` | 是否保存响应 | 按数据策略决定 |
 
@@ -699,7 +690,7 @@ Function calling 不是模型真的执行了你的函数。它的流程是：
 
 场景：用户问“order-api 最近有没有发布？和告警可能有关吗？”
 
-你可以给模型一个工具：
+这是可选联网示例。请在已确认费用和材料授权的环境保存为 `check_deploy.py`，用该环境的 `python check_deploy.py` 运行。最多向模型提交两轮请求，查询函数只返回本地合成数据。没有授权就只读代码，或直接做后面的离线实验。
 
 ```python
 import json
@@ -764,29 +755,29 @@ response = client.responses.create(
     max_output_tokens=2000,
     instructions="你是 AIOps 值班助手。需要外部事实时先调用工具。",
     tools=tools,
+    parallel_tool_calls=False,
     input=input_list,
 )
 
-input_list += response.output
-
 if response.status != "completed":
     raise RuntimeError("工具请求尚未完整返回，不执行半成品参数")
-
-for item in response.output:
-    if item.type == "function_call" and item.name != "get_recent_deploys":
-        raise ValueError("本课堂没有授权这个工具")
-    if item.type == "function_call" and item.name == "get_recent_deploys":
-        args = json.loads(item.arguments)
-        if not isinstance(args, dict) or set(args) != {"service"} or args["service"] != "order-api":
-            raise ValueError("本课堂只允许查询合成的 order-api 数据")
-        deploys = get_recent_deploys(args["service"])
-        input_list.append(
-            {
-                "type": "function_call_output",
-                "call_id": item.call_id,
-                "output": json.dumps(deploys, ensure_ascii=False),
-            }
-        )
+calls = [item for item in response.output if item.type == "function_call"]
+if len(calls) != 1 or any(item.type not in {"function_call", "reasoning"}
+                          for item in response.output):
+    raise RuntimeError("只接受一项明确的查询请求；没有完成取证")
+item = calls[0]
+if item.name != "get_recent_deploys" or not isinstance(item.call_id, str) or not item.call_id.strip():
+    raise ValueError("查询名称或调用编号不合格")
+args = json.loads(item.arguments)
+if not isinstance(args, dict) or set(args) != {"service"} or args["service"] != "order-api":
+    raise ValueError("本课堂只允许查询合成的 order-api 数据")
+deploys = get_recent_deploys(args["service"])
+input_list.extend(response.output)
+input_list.append({
+    "type": "function_call_output",
+    "call_id": item.call_id,
+    "output": json.dumps(deploys, ensure_ascii=False),
+})
 
 final_response = client.responses.create(
     model=model,
@@ -805,6 +796,10 @@ if final_response.status != "completed" or not final_response.output_text.strip(
     raise RuntimeError("最终回答尚不可用，不发布为空摘要")
 print(final_response.output_text)
 ```
+
+第一次只允许一项明确查询。`parallel_tool_calls=False` 可以限制[并行函数调用](https://developers.openai.com/api/docs/guides/function-calling)，但也可能没有调用。没查就停止，不能把模型直接写的“已查过”当成回执。混合文本、拒绝或多项调用也会被这个教学程序保守地拦下，不代表接口本身禁止这些返回组合。
+
+正常路线中，程序把第一轮可回传的输出项目整体保留，再用 `call_id` 把这次查询的结果挂回去；其中若有[推理项目](https://developers.openai.com/api/docs/guides/reasoning)，按接口要求原样传递，不打印或猜测其内部内容。按链接中的无状态说明，`store=False` 时推理项目默认携带可回传的加密内容，不要求再显式添加旧版 `include` 参数；不同接口和兼容服务需重新核实。最后一次关闭工具，得到待复核的文字，不能由“时间接近”断定发布导致告警。缺少调用先看第一轮的状态和项目种类，不要盲目追加付费调用。
 
 ### 工具调用安全边界
 
@@ -1268,7 +1263,7 @@ if __name__ == "__main__":
 
 ### 运行
 
-在新目录中先用编辑器按文件名保存上述六个文件，`sample_alert.json` 放在脚本旁边。下面假设你还没按安装节建环境；已有 `.venv` 时先确认它是本课环境、其中的 Python 路径可用，再跳过创建两行，不重复创建或借用全局环境。全程直接调用环境内解释器，不依赖激活成功。复制前确认 `.env` 不存在；复制后先停在编辑器填入获批的课堂密钥，再执行最后一条运行命令。示例占位字符串不是有效密钥，不要在截图或终端输出中打印它。
+在新目录中先用编辑器按文件名保存上面给出的五份内容，第六个文件 `README.md` 自己写上实验目标、运行步骤和验证边界，`sample_alert.json` 放在脚本旁边。下面假设你还没按安装节建环境；已有 `.venv` 时先确认它是本课环境、其中的 Python 路径可用，再跳过目录检查和创建步骤（下方 Bash 前两行，PowerShell 前三行），不重复创建或借用全局环境。全程直接调用环境内解释器，不依赖激活成功。复制前确认 `.env` 不存在；复制后先停在编辑器填入获批的课堂密钥，再执行最后一条运行命令。示例占位字符串不是有效密钥，不要在截图或终端输出中打印它。
 
 ```bash
 test ! -e .venv || { echo '已有环境，先核对，不覆盖'; exit 1; }
@@ -1552,15 +1547,7 @@ pip install openai python-dotenv pydantic
 
 ### 设置 key
 
-```bash
-export OPENAI_API_KEY="你的 key"
-```
-
-PowerShell：
-
-```powershell
-$env:OPENAI_API_KEY="你的 key"
-```
+按上文的受控方式设置。下面的 Python 示例会加载本地环境配置，普通终端程序不一定会读这个文件。后面两条 curl 只用来读懂请求结构，保留假占位，**不要替换真值执行**，请求头作为命令参数可能被进程列表、调试输出或录屏记录。需要实验时用上文已获授权的 Python 路径，遵守预算。
 
 ### 最小调用
 
@@ -1573,9 +1560,11 @@ python hello_openai.py
 ```bash
 curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Authorization: Bearer DEMO_ONLY" \
   -d '{
     "model": "gpt-5.5",
+    "store": false,
+    "max_output_tokens": 2000,
     "input": "用一句话解释 AIOps。"
   }'
 ```
@@ -1585,7 +1574,7 @@ curl https://api.openai.com/v1/responses \
 ```bash
 curl https://api.openai.com/v1/embeddings \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Authorization: Bearer DEMO_ONLY" \
   -d '{
     "model": "text-embedding-3-small",
     "input": "order-api high error rate"
@@ -1600,9 +1589,9 @@ curl https://api.openai.com/v1/embeddings \
 | 401 | key 无效或没传 | 检查 `Authorization` 和 key |
 | 403 | 权限不足 | 检查项目、模型和组织权限 |
 | 404 model not found | 模型名不可用或写错 | 查官方 Models 和账号权限 |
-| 429 | 触发 rate limit | 限流、退避、减少并发 |
+| 429 | 请求过快，或余额、支出、用量达到限制 | 先按[错误码说明](https://developers.openai.com/api/docs/guides/error-codes)核对 `error.code` 和响应头。临时限流才在剩余期限内按 `Retry-After` 等待并降低并发；余额或预算问题停下交项目负责人核对，不循环重试 |
 | 400 context length | 输入太长 | 检索、摘要、截断、分块 |
-| 输出不是 JSON | 没用结构化输出 | 使用 `responses.parse` 或 schema |
+| 没有可解析的 JSON | 可能是拒绝、生成不完整、工具请求或格式不符 | 先核对终态、输出类型和拒绝，再判断是否要改输出约束，不能把半截内容补成完整答案 |
 | 输出编造事实 | 上下文不足或提示词弱 | 加证据约束、缺失信息字段、评估 |
 | 成本过高 | 输入太长或调用太频繁 | 缓存、去重、限流、分层模型 |
 | 延迟过高 | 上下文长、模型慢、串行工具多 | 缩短上下文、异步、并行查询、降级 |
@@ -1646,7 +1635,7 @@ LLM 在 AIOps 中更适合作为解释层和协作层，而不是直接替代监
 - [ ] 我能把告警、指标、日志、变更拼成结构化上下文。
 - [ ] 我能用 Pydantic 做结构化输出。
 - [ ] 我能解释 Structured Outputs 和普通 JSON 提示的区别。
-- [ ] 我能解释 function calling 的五步流程。
+- [ ] 我能解释 function calling 的六步课堂拆解。
 - [ ] 我知道模型不直接执行函数，执行者是我的程序。
 - [ ] 我能调用 embeddings API 得到向量。
 - [ ] 我能说明 embeddings 和 RAG 的关系。
@@ -1722,6 +1711,8 @@ try:
     validate_report(bad, {'metric-1'})
 except ValueError as error:
     print('DETECTED:',error)
+else:
+    raise AssertionError('未拦截虚构来源')
 validate_report(good, {'metric-1'})
 print('PASS: 恢复后通过业务合同')
 ```
@@ -1774,7 +1765,7 @@ print('PASS: 恢复后通过业务合同')
 
 清理时退出脚本、撤销本课堂不再使用的临时密钥，并删除自己的 `.env` 或继续安全保管。删除本地文件不等于远端请求及日志立即不存在；是否保存响应、保留多久、能否删除，要对照项目的数据控制和服务条款。不要在学习记录里承诺从未验证的零留存。
 
-## 第二个离线实验：把超时、虚构证据和拒绝分开
+## 第二个离线实验：把未完成、虚构证据和拒绝分开
 
 前面的无付费课堂演示业务引用校验，这里再模拟应用终态分流。只需要 Python 三点十一以上，保存为 `response_gate_lesson.py`，执行 `python response_gate_lesson.py`。不导入 OpenAI SDK、不读取环境密钥、不访问网络，输入是教学字典而非完整供应商响应。
 
@@ -1891,13 +1882,13 @@ def pair_results(pending, finished):
     expected = {}
     for call in pending:
         key = call['call_id']
-        if not isinstance(key, str) or not key or key in expected:
+        if not isinstance(key, str) or not key.strip() or key in expected:
             raise ValueError('调用编号缺失或重复')
         expected[key] = call
     outputs = {}
     for result in finished:
         key = result['call_id']
-        if key not in expected or key in outputs:
+        if not isinstance(key, str) or not key.strip() or key not in expected or key in outputs:
             raise ValueError('未知或重复的工具结果')
         outputs[key] = result['output']
     if set(outputs) != set(expected):
@@ -1917,11 +1908,21 @@ for bad in (results[:1], results + [results[0]],
         print('rejected:', exc)
     else:
         raise AssertionError('缺失、重复或错编号必须拒绝')
+for requests, replies in (
+    ([dict(calls[0], call_id='  ')], [dict(results[1], call_id='  ')]),
+    (calls, [results[0], dict(results[1], call_id=[])]),
+):
+    try:
+        pair_results(requests, replies)
+    except ValueError as exc:
+        print('rejected:', exc)
+    else:
+        raise AssertionError('空白和非字符串编号不能配对')
 assert pair_results(calls, list(reversed(results))) == right
 print('recovered: order and payment evidence stay separate')
 ```
 
-先手算错误列表：order-api 会拿到 payment-v2，payment-api 会拿到 order-v7。正确列表保持各自的服务与版本；三种故障分别是尚未收齐、同一结果重复、拿项目编号冒充调用编号。若结果没变，检查是不是仍在使用 `zip` 按位置关联；若重复结果被静默覆盖，检查是否在写字典前检测重复。改变工具完成顺序不能改变业务归属，退出进程即可清理。
+先手算错误列表：order-api 会拿到 payment-v2，payment-api 会拿到 order-v7。正确列表保持各自的服务与版本；前三种故障分别是尚未收齐、同一结果重复、拿项目编号冒充调用编号。另两种特意检查双方都用了相同空格、结果用了列表，两者都要明确拒绝，后者不能等到字典查找时才因类型不对崩溃。若结果没变，检查是不是仍在使用 `zip` 按位置关联；若重复结果被静默覆盖，检查是否在写字典前检测重复。改变工具完成顺序不能改变业务归属，退出进程即可清理。
 
 再进一层：只配对正确，能证明返回内容确实来自该查询吗？不能。执行器还要绑定经过授权的参数、查询窗口、来源身份和审计记录；一个标签写对、内容却来自另一租户的结果仍不合格。不要让模型自行指定“这条结果属于谁”。最后，把同一业务写动作重新向模型请求，调用编号可能变化；因此 `call_id` 只解决这一轮的配对，不解决跨重试的业务去重。业务幂等键仍由可信操作合同生成，不能借此实验给模型增加写权限。
 
@@ -1930,7 +1931,7 @@ print('recovered: order and payment evidence stay separate')
 先遮住判据，用离线合成输入作答；真实 API 调用另须权限和预算。每题提交预测、实际输出、错误分支和收回记录。若只跑本地合同，学习记录必须写“无网络/无模型调用”，不能编造 Token 用量或模型质量。
 
 1. **基础复现。**独立保存并运行两份离线脚本，把合法报告、虚构来源、写操作、拒绝、未完成分别送进门禁。判据：正常也只进入人工复核，虚构/越权为 invalid，未完成降级；拒绝没有可执行业务结果。进一步把来源集合改为空，原正常报告不能再通过，不能把查询失败的空数组当“证据证明没有异常”。
-2. **改变输入。**向量分别用 `[1,0]` 与 `[1,0]`、`[0,1]`、`[-1,0]`，应得到1、0、-1；不同维度、零向量、NaN和布尔值应明确拒绝。判据：`zip` 的静默截断不能被当作正确计算；同维度也不证明不同模型的向量处于同一空间。相似事故仍需服务、版本、时间和反证验证，不能按Top1直接执行旧修复。
+2. **改变输入。**另建一个空白脚本，只复制 `import math` 和 `def cosine_similarity` 的完整函数定义，不复制创建客户端或调用在线接口的部分。用 `print(cosine_similarity([1, 0], [0, 1]))` 开始。向量分别用 `[1,0]` 与 `[1,0]`、`[0,1]`、`[-1,0]`，应得到1、0、-1；不同维度、零向量、NaN和布尔值应明确拒绝。判据：`zip` 的静默截断不能被当作正确计算；同维度也不证明不同模型的向量处于同一空间。相似事故仍需服务、版本、时间和反证验证，不能按Top1直接执行旧修复。
 3. **故障证据。**模型从流中先返回文本、随后未完成；另一份完整JSON引用了真实来源，但把“发布后错误增多”写成“发布把池子改小”。判据：前者不能发布正式摘要，后者过了存在性仍未过支持关系检查。保留版本与来源窗口，拦截动作并降级为事实清单；恢复需终态、结构、事实及权限四道验收，不是改一条提示词就宣称根治。
 4. **容量与成本。**每秒5次、平均20秒、并发上限20，每次输入4000/输出600词元。判据：需求平均在途100，理论完成1次/秒，积压净增4次/秒即240次/分钟；输入120万/分钟、输出18万/分钟。若仅题设20%请求缓存命中并完全不调用，变成4次/秒、96万输入和14.4万输出/分钟；这与供应商提示缓存仍要调用、仍可能消耗限额不是一回事。实际单价和限额查账户，不拿题设当价格承诺。
 5. **连续追问。**30秒讲 LLM 是证据解释层，3分钟画告警落库→查询脱敏→模型→校验→人工→执行。追问 `output_text` 为空是否失败、`call_id` 能否当业务幂等键、`safe_actions` 是否天然安全、`store=False` 是否零留存。判据：分别核对工具/拒绝/终态、稳定业务身份、执行侧授权和真实数据控制；缓存还要隔离租户/权限/时间/模型/提示/合同版本。任何建议不拥有生产权限。

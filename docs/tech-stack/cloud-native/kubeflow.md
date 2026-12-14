@@ -471,9 +471,11 @@ KCD `26.03.1` 的参考清单把 SeaweedFS 用作默认 S3-compatible artifact s
 
 ### 怎么使用和观察
 
+先学会区分两种编译入口。后文实验的 `pipeline.py` 在文件顶层已经调用编译器，请只用第一行。第二行是另一种写法：在实验目录另存一份只保留导入、组件与流水线定义的 `definitions.py`（从 `output = Path(...)` 开始的编译和打印全部不复制），在已激活实验环境、目标文件不存在时单选这行。命令行工具会先导入定义文件；如果把原脚本直接交给它，导入时就会写一份文件，随后还会再编译一次，甚至覆盖之前的结果。两种入口都只生成描述文件，不会启动集群任务。
+
 ```bash
 python pipeline.py # 本地编译 Pipeline；正常生成 YAML
-kfp dsl compile --py pipeline.py --output pipeline.yaml # 用 CLI 编译
+kfp dsl compile --py definitions.py --output from-cli.yaml # 备选：由命令行指定定义文件与新产物
 kubectl get workflows -n USER_NAMESPACE # 在 Argo 模式查看实际 Workflow
 kubectl get pods -n USER_NAMESPACE -l workflows.argoproj.io/workflow # 找到任务 Pod
 kubectl logs POD -n USER_NAMESPACE --all-containers # 查看 launcher、main 等容器日志
@@ -884,17 +886,19 @@ Artifact 可用
 
 ### Controller 重试与幂等
 
-Kubernetes controller 可能重复 reconcile；Pipeline task 也可能因节点失败或重试策略重新运行。任何外部副作用都需要幂等键：
+控制器会反复核对实际进度和目标，流水线任务也可能因节点退出再次执行。先问：你是在追踪这次计算，还是在承诺同一笔业务只生效一次？下面是一次运行内、同一组件只出现一次且不分片时的追踪示例：
 
 ```text
-idempotency_key（幂等键）
+task_trace_key（本次运行内的任务追踪键）
   = pipeline_run_id（流水线运行标识）
   + component_name（组件名）
   + input_data_version（输入数据版本）
   + code/image version（代码与镜像版本）
 ```
 
-写数据库、发送工单、发布模型、删除对象等步骤应先查询现有结果，再决定创建、更新或跳过，并保存审计记录。
+假设今天给甲组发日报。重新创建一次 Run 会换运行编号，但甲组不该再收到第二封。反过来，同一次运行若还要给乙组发一份，两个组必须能分别收到。追踪键解决不了这两个要求。请由业务确定幂等键，也就是哪些请求应视作同一笔：本例用租户、收件组、业务日期、动作种类、获批版次。新尝试有自己的追踪号，不能借换号绕过查重。更正版要确实获批，不能由重试程序自行提高版次。
+
+再想象两名工人同时查，都发现“还没发”。只靠先查再写，两封信就出去了。接收端应以唯一约束裁定谁能登记，并把登记与本地业务变更放在同一事务中。若外部投递无法参与事务，先在本地一起记下业务与待发任务，转发时沿用原业务键；能否只生效一次还取决于接收方是否按此键去重。发送超时且对方既不去重也不可查询时，标成待核对，保留回执线索转人工，不盲发。核验时分别重放同组同版和不同组两单，前者只查到一份生效记录，后者要有各自的回执。
 
 ## 存储、数据库和备份
 
@@ -1405,19 +1409,57 @@ FIXED_YAML_EXISTS=True
 
 ## 可选集群故障模拟：TrainJob 引用了不存在的 Runtime
 
-只在一次性、已安装 Trainer v2 的 Namespace 中做。先根据当前 CRD 生成一份能正常创建的最小 TrainJob，再把 `runtimeRef.name` 改成一个确认不存在的名字，例如 `missing-runtime-for-lab`。
+### 先看申请有没有被接收
+
+这是**有条件的实验**。只在获准创建短任务、已安装 Trainer v2 的隔离教学集群中进行，使用专属的 `kubeflow-lab` 命名空间。准备一份老师已在同一环境跑通的单任务清单，确认镜像、数据、费用上限和结果判据。没有这份清单或没有权限就只做下文的两张纸面题。前面的双机配置只是字段示意，不能当作已验证的训练入口。
+
+想象你把一张写错教室的报名表交给老师。老师可能当场退回，也可能先登记，排课时才发现问题。前者要找的是退回原因，后者还多了一份能跟踪的报名记录。`TrainJob` 是训练申请，`spec.runtimeRef` 指定选用的训练模板。先确认操作位置，下面用的是能运行 `kubectl` 的终端，逐行执行：
 
 ```bash
-kubectl get clustertrainingruntime # 先保存真实 Runtime 基线
-kubectl apply -f trainjob-missing-runtime.yaml # 只提交到实验 Namespace
-kubectl get trainjob aiops-runtime-fault -n kubeflow-lab -o yaml
-kubectl get events -n kubeflow-lab --sort-by=.metadata.creationTimestamp
-kubectl logs -n kubeflow-system deploy/kubeflow-trainer-controller-manager
+kubectl config current-context
+kubectl explain trainjob.spec.runtimeRef
+kubectl get clustertrainingruntime
+kubectl get trainingruntime -n kubeflow-lab
+kubectl get trainjob -n kubeflow-lab
 ```
 
-预期：controller 无法解析 Runtime，TrainJob 不会进入正常训练路径；具体 Condition reason 以当前版本实际输出为准，不能在文章里编造固定字符串。
+第一行核对集群连接上下文，与教师指定的不一致立即停止。第二行查看当前服务公布的字段说明。第三、四行分别列出集群级模板、命名空间内模板。后者必须与任务同属一个命名空间。只核对基线引用的那一种；若无权列出，向管理员核实，不要把无权查看当成模板不存在。最后一行核对已登记的任务，选两个尚未使用的名称，以下以 `aiops-runtime-fault` 和 `aiops-runtime-fixed` 为例，重名就换一组并同步修改命令。
 
-修复时把 `runtimeRef` 改回 `kubectl get clustertrainingruntime` 中已验证的名称，用同一 TrainJob UID/新 generation 观察收敛；实验后删除 TrainJob 和实验 Namespace。不要删除 ClusterTrainingRuntime、CRD 或 controller。
+把原始可提交清单在本地复制为 `trainjob-missing-runtime.yaml`。只在副本设置这次的名称和命名空间，保留原来的模板类型，将 `spec.runtimeRef.name` 换成已核实不存在的名称。不要从运行中对象直接复制含身份和状态的整份输出。文件只包含这一个练习对象。先用服务端试算，请老师核对后才实际提交：
+
+```bash
+kubectl create --dry-run=server -n kubeflow-lab -f trainjob-missing-runtime.yaml
+kubectl create -n kubeflow-lab -f trainjob-missing-runtime.yaml -o yaml
+```
+
+[创建命令](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_create/)中的 `-f` 指向本地文件。第一行把请求交给服务器检查，但不落库，不能拿它证明控制器已经处理。**若第一行报错就停在这里**，记录错误来自字段校验、权限、准入规则还是不支持试算，不能把任何报错都归给模板。第二行也可能被拒；若请求超时、结果不明，先按命名空间与名称查回记录、核对归属，不能直接再交。输出只在授权范围内查看，整理记录时去掉环境变量、内部地址等敏感值。
+
+### 两张题纸：哪些证据本来就不会有
+
+**纸一：服务端明确拒绝了本次创建，未留下新对象。** 先读提交回执。此时没有本次持久化任务的唯一标识（UID），也没有它的状态条件。不要花一小时等待它产生训练容器。若查到了同名旧对象，拿提交时刻、名称和原始登记记录区分，不能用旧对象给这次拒绝补一个原因。
+
+**纸二：创建回执有新对象和 UID，却没有训练进程。** 先保存该 UID，再核对下面的记录。`-o yaml` 展开完整对象，先看实际保存的引用和状态条件。事件按创建时间排列，只筛与本对象身份相关的事件。若有权限再根据平台提供的控制器位置核查同一时段日志。事件可能已过期，没看见事件不等于没发生问题。
+
+```bash
+kubectl get trainjob aiops-runtime-fault -n kubeflow-lab -o yaml
+kubectl get events -n kubeflow-lab --sort-by=.metadata.creationTimestamp
+```
+
+若引用的类型、名字、作用域与已确认的清单不符，先解决引用问题。若已经创建了与本任务关联的下级作业，且事件指向资源不足，则应转到排队、配额与调度排查。看不到下级作业可能还有控制器未工作、权限不足等原因，不要预设一个所有版本都一样的错误码。
+
+### 修复是改本地申请，还是改已登记的那一份
+
+查 [Trainer v2.2.0 的 TrainJob 资源定义](https://github.com/kubeflow/trainer/blob/v2.2.0/manifests/base/crds/trainer.kubeflow.org_trainjobs.yaml)，在 `runtimeRef` 下找 `self == oldSelf`，意思是更新后这个字段必须与原来相同。它把整个引用锁定了。先核对所在集群实际安装的资源定义和策略，不能教读者通过反复覆盖一个已经创建的任务来换模板。
+
+回到本地可用基线，核对模板类型、作用域、名称和使用权限。另存 `trainjob-fixed.yaml`，用第二个新名字和同一教学命名空间。先确认旧任务不会和新任务同时消耗资源或写同一份结果，若不能确认就停止并让老师处理。通过服务端试算、确认可用配额后再逐行执行实际创建与观察：
+
+```bash
+kubectl create --dry-run=server -n kubeflow-lab -f trainjob-fixed.yaml
+kubectl create -n kubeflow-lab -f trainjob-fixed.yaml -o yaml
+kubectl get trainjob aiops-runtime-fixed -n kubeflow-lab -o yaml
+```
+
+复测要分三层：第一，提交成功且记录了[新的对象身份](https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids)；第二，控制器已按该模板生成预期下级作业，工作进程启动；第三，任务达到基线结束条件，输出与已知小样本一致。原申请若被拒绝，第一份记录就写“未创建”，不要编一个旧 UID。结束后按实验室回收流程逐个核实本次成功创建且仍属于自己的任务名称和 UID，只回收这些练习对象，并确认其子任务、资源和专属临时输出已妥善处理。不要删除命名空间、共享模板、控制器或资源定义。这是版本核对与条件式演练，并非一次真实集群实测。
 
 ## 常见故障矩阵
 

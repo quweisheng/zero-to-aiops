@@ -1,6 +1,8 @@
 # AIOps 面试准备
 
-[技术栈模拟面试题与答案](./tech-stack-practice.md)收录 115 门课的 345 道主问题和对应追问。选一门课，展开情境并动笔推演；答完再对照参考答案。若只能复述结论，试着问自己：“哪条证据一变，我就要改答案？”每组题都能返回对应课程。
+[技术栈模拟面试题与答案](./tech-stack-practice.md)收录 115 门课的 435 道主问题和对应追问。选一门课，展开情境并动笔推演；答完再对照参考答案。若只能复述结论，试着问自己：“哪条证据一变，我就要改答案？”每组题都能返回对应课程。
+
+不知道从哪里开始？先练[采集成功，数据却过期](../tech-stack/observability/prometheus.md#workshop-interview)和[只收到部分恢复通知](../tech-stack/observability/alertmanager.md#workshop-interview)。再看[大模型值班助手的二十组追问](../tech-stack/data-ai/llm-openai.md#workshop-interview)，解释哪些判断必须交给规则或人工。项目长答辩不计入上面的折叠题数。
 
 做过项目的同学，可以从题库各课的“进入项目答辩”直接跳到长场景追问。例如[工单少了一页怎么办](../tech-stack/foundation/python.md#workshop-interview)、[容器绿灯却转错电话](../tech-stack/cloud-native/docker.md#workshop-interview)。这些课程内的长答辩不重复计入上面的主问题数量。还没动手？先从[项目清单](../tech-stack/README.md#选一个你能从头做完的项目)选一道做。
 
