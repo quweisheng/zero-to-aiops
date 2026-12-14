@@ -1958,14 +1958,16 @@
   },
   {
     "article": "data-ai/pytorch.md",
-    "reviewedAt": "2026-11-11",
-    "writer": "refresh-data-observability",
+    "reviewedAt": "2026-12-14",
+    "writer": "course-editor-2026-12-14",
     "status": "cross-reviewed",
     "initialFindings": [
+      "固定 NumPy 版本要求未反映在 Python 选择里，自动微分说明缺梯度模式前提，保存片段可能在准备目录前直接改写文件。",
       "完整读稿后发现evaluate将精确率/召回率零分母替换为1，掩盖了指标未定义；历史故障输出尚需明确日期。",
       "主实验已正确clone最佳参数，但读者未通过反例理解state_dict浅引用与detach不复制。"
     ],
     "changes": [
+      "限定两项依赖都有包的常规 Windows x64 解释器，增加导入核对命令；区分默认模式和禁用梯度，检查点统一留到临时写入后再替换。",
       "零分母改None并说明JSON null与分母计数，澄清历史输出并补本轮当前正文CPU完整复跑范围。",
       "新增state_dict引用/只detach/clone快照2→3→恢复2的可运行反馈与连续更新变式。"
     ],
@@ -1973,7 +1975,7 @@
       {
         "id": "prerequisites",
         "result": "pass",
-        "evidence": "CPU先行、隔离依赖、张量形状类型设备、模型与框架区别；GPU与分布式另列前提。"
+        "evidence": "CPU先行、隔离依赖、张量形状类型设备、模型与框架区别；GPU与分布式另列前提。 固定 NumPy 2.5.2 要求 Python 至少为 3.12，按可用安装包再取交集。"
       },
       {
         "id": "mechanism",
@@ -2013,6 +2015,11 @@
     ],
     "validation": [
       {
+        "kind": "executed",
+        "detail": "2026-12-14 对照 NumPy 2.5.2 发布条件和 PyTorch CPU 安装包，Python 3.12.14、PyTorch 2.13.0+cpu 实跑同一乘法，默认与禁用梯度时结果的 requires_grad 是真、假。",
+        "limits": "当前隔离环境使用 NumPy 2.5.4，没有复装历史固定版 2.5.2；不推断其他平台。"
+      },
+      {
         "kind": "reasoned",
         "detail": "完整阅读全文；gh核对PyTorch v2.13.0 Module state_dict源码浅拷贝/引用说明。",
         "limits": "版本快照保留，不宣称是部署当天最新安全版本。"
@@ -2035,16 +2042,28 @@
     ],
     "disposition": "revised",
     "crossReview": {
-      "reviewer": "cloud-independent-2026-11-11",
-      "reviewedAt": "2026-11-11",
-      "articleSha256": "f8040e3239bfdf99508745822333ea874b30e17ecffc3c4438cb7f4a0b5de8a8",
+      "reviewer": "ollama-independent-2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "articleSha256": "5ba335d62c06a34f28c29fe55a6fdb9caba0135768815010ee047e9266af7e54",
       "result": "pass",
       "findings": [
-        "独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。",
-        "零分母precision/recall返回None且JSON可表达null，混淆计数仍保留；state_dict浅拷贝、detach共享与clone快照分开，未将普通张量方案外推所有自定义状态。复核evaluate输入门禁与训练/重载通关。",
-        "独立在现有CPU环境运行文章快照原代码，引用3/快照2及恢复2通过；作者全训练回归不冒充独立复跑。"
+        "全文复核八项和三处勘误。Python 3.12.14、PyTorch 2.13.0+cpu、NumPy 2.5.4 实跑训练、预测、故障、梯度和快照，真阳性 294、真阴性 306、重载差 0。",
+        "拒绝非数、错误标签形状、空集及错误比率。未复装 NumPy 2.5.2，显卡、分布式和磁盘容灾未实测。"
       ]
-    }
+    },
+    "previousCrossReviews": [
+      {
+        "reviewer": "cloud-independent-2026-11-11",
+        "reviewedAt": "2026-11-11",
+        "articleSha256": "f8040e3239bfdf99508745822333ea874b30e17ecffc3c4438cb7f4a0b5de8a8",
+        "result": "pass",
+        "findings": [
+          "独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。",
+          "零分母precision/recall返回None且JSON可表达null，混淆计数仍保留；state_dict浅拷贝、detach共享与clone快照分开，未将普通张量方案外推所有自定义状态。复核evaluate输入门禁与训练/重载通关。",
+          "独立在现有CPU环境运行文章快照原代码，引用3/快照2及恢复2通过；作者全训练回归不冒充独立复跑。"
+        ]
+      }
+    ]
   },
   {
     "article": "data-ai/transformer.md",

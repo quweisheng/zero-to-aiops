@@ -29,6 +29,14 @@
 | [Redis：还书机还在工作，值班台为什么标红？](./data-ai/redis.md#workshop) | [查到超时的下一刻收到心跳，还要派单吗？](./data-ai/redis.md#workshop-interview) |
 | [pandas：两次十分钟的故障，为什么只算十四分钟？](./data-ai/pandas.md#workshop) | [少一站回执，能说全区可用率提高了吗？](./data-ai/pandas.md#workshop-interview) |
 | [Transformer：接着听和从头听，为什么得到两种结论？](./data-ai/transformer.md#workshop) | [只对比最后一个位置，能发现偷看后文吗？](./data-ai/transformer.md#workshop-interview) |
+| [scikit-learn：夜间转码该预留多少分钟？](./data-ai/scikit-learn.md#workshop) | [平均时间没变，为什么多了七次迟交？](./data-ai/scikit-learn.md#workshop-interview) |
+| [PyTorch：泵站的两本日报分开算，为什么学反了？](./data-ai/pytorch.md#workshop) | [恢复训练后，如何判断下一步走得对不对？](./data-ai/pytorch.md#workshop-interview) |
+| [FastAPI：地图校样只改一行，为什么整册被退回？](./data-ai/fastapi.md#workshop) | [两次修改都收到了成功回执，怎么还会少改一次？](./data-ai/fastapi.md#workshop-interview) |
+| [Ollama：借书机没吐小票，助手却让读者去查账](./data-ai/ollama.md#workshop) | [两批向量维度一样，能否直接混用？](./data-ai/ollama.md#workshop-interview) |
+| [向量数据库：机房回放台给足三张图，最近的那张去哪了？](./data-ai/vector-database.md#workshop) | [已经找来的卡片重新排序，能救回漏掉的第一名吗？](./data-ai/vector-database.md#workshop-interview) |
+| [RAG：一段迟交的雨声，为什么需要两份出处？](./data-ai/rag.md#workshop) | [原文里能找到这句话，就可以引用了吗？](./data-ai/rag.md#workshop-interview) |
+| [Dify：收到四张咨询单，第三人的答复到了第二人手里](./data-ai/dify.md#workshop) | [模型错误率下降，为什么南馆接到更多打错的电话？](./data-ai/dify.md#workshop-interview) |
+| [LangGraph：字幕校对到一半，换班后能接着做吗？](./data-ai/langgraph.md#workshop) | [试制室已经收件，回单没到，再交会不会交两次？](./data-ai/langgraph.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |

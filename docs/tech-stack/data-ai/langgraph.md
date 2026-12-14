@@ -692,16 +692,54 @@ classify_risk（判断风险）
   -> low risk（低风险） -> create_ticket（创建工单）
 ```
 
-思路：
+在同一目录里新建 `risk_paths.py`，先把 `incident_triage.py` **从开头复制到 `classify_risk` 函数结束**，包括它最后的 `return {"risk": "low"}`。到 `def choose_action` 之前就停。后面原有的建图和调用不要复制。紧接着从左边顶格写下面这段。先在纸上猜三条告警各会进入哪个工位。
 
 ```python
 def route_by_risk(state: IncidentState) -> str:
     if state["risk"] == "high":
         return "approval"
-    return "ticket"
+    if state["risk"] == "low":
+        return "ticket"
+    raise ValueError("unknown risk")
+
+def wait_for_review(state):
+    return {"next_action": "needs_human_approval", "explanation": "建议人工复核"}
+
+def draft_ticket(state):
+    return {"next_action": "create_ticket", "explanation": "建议填写工单"}
+
+builder = StateGraph(IncidentState)
+builder.add_node("load_runbook", load_runbook)
+builder.add_node("classify_risk", classify_risk)
+builder.add_node("review", wait_for_review)
+builder.add_node("draft", draft_ticket)
+builder.add_edge(START, "load_runbook")
+builder.add_edge("load_runbook", "classify_risk")
+builder.add_conditional_edges(
+    "classify_risk", route_by_risk, {"approval": "review", "ticket": "draft"}
+)
+builder.add_edge("review", END)
+builder.add_edge("draft", END)
+app = builder.compile()
+
+for message, destination in [
+    ("high latency", "review"),
+    ("queue stable", "draft"),
+    ("no error", "review"),
+]:
+    initial = IncidentState(alert=message, service="order-api",
+                            runbook="", risk="", next_action="", explanation="")
+    path = [name for update in app.stream(initial, stream_mode="updates", version="v1")
+            for name in update]
+    print(message, path)
+    assert path == ["load_runbook", "classify_risk", destination]
 ```
 
-这一步的学习重点不是代码多复杂，而是理解“风险不同，流程不同”。
+执行 `python risk_paths.py`。每次都应该先读排障手册、再分风险。三个列表末尾应依次为 `review`（建议复核）、`draft`（建议填工单）、`review`。程序没有真的发工单或等待人操作。这里显式用第一版事件格式和单一更新流，逐次取出实际交回更新的节点名。后文工作坊会演示第二版事件封装，不能把这段取名字的代码原样搬过去。
+
+[条件边](https://docs.langchain.com/oss/python/langgraph/graph-api#conditional-edges)有三件事要接好：在谁完成后问路、谁给出方向、方向对应哪个节点。`approval` 是路牌上的字，`review` 才是图里登记的工位。若报告找不到目的地，核对返回值、映射表和注册名；若两个工位都出现，检查是否保留了原来无条件往前走的边。
+
+最后一条明明说“没有错误”，为什么也得到了复核建议？看前面的 `classify_risk`，它只检查是否包含 `error`。此时三次路径断言全部通过，却不能证明风险识别正确。试把最后一项期望改成 `draft` 复跑，第三条会报断言失败。恢复预期再跑一次。把“程序确实按规则走”和“规则能否理解告警”分别记录，结束后退出脚本即可。
 
 ## 生产化思路
 

@@ -191,7 +191,7 @@ Ollama 官方资料可以拆成六层：
 
 ### 为什么 API 默认一段一段返回 JSON
 
-REST API 默认开启 Streaming（流式返回）。每个 NDJSON 对象是一块增量内容，最后一块才有 `done: true` 和统计信息。若客户端只会解析一个完整 JSON，应显式设置 `"stream": false`。
+原生 `/api/chat` 和 `/api/generate` 默认开启 Streaming（流式返回）。每个 NDJSON 对象是单独一条消息，正常生成到最后一块才有 `done: true` 和汇总统计。如果客户端只会解析一个完整 JSON，应显式设置 `"stream": false`。不要把这个默认值推广到模型清单等其他接口。
 
 ### Ollama 会保存聊天记录吗
 
@@ -451,7 +451,7 @@ Invoke-RestMethod `
 
 ### 是什么
 
-Streaming 是边生成边返回。Ollama 原生 REST API 默认流式输出，多块响应使用 NDJSON（Newline Delimited JSON，每行一个 JSON 对象）。
+Streaming 是边生成边返回。Ollama 原生 `/api/chat` 和 `/api/generate` 默认流式输出，多块响应使用 NDJSON（Newline Delimited JSON，每行一个 JSON 对象）。
 
 ### 为什么需要
 
@@ -1395,6 +1395,9 @@ $response.message.content
 if ($response.done -isnot [bool] -or $response.done -ne $true -or $response.error -or $response.done_reason -cne 'stop') {
   throw 'Expected normal inference stop; error, truncation or unknown completion is not accepted.'
 }
+if ($response.message.content -isnot [string] -or -not $response.message.content.TrimStart().StartsWith('{')) {
+  throw 'Expected JSON object text.'
+}
 $result = $response.message.content | ConvertFrom-Json -ErrorAction Stop
 if ($null -eq $result -or $result -is [array] -or $result -is [string]) { throw 'Expected one JSON object.' }
 $required = @('service', 'severity', 'summary', 'suspected_causes', 'next_checks')
@@ -1425,7 +1428,7 @@ if ($result.severity -cnotin @('critical', 'warning', 'info')) {
 Write-Output "SCHEMA_OK service=$($result.service) severity=$($result.severity)"
 ```
 
-预期输出包含 `SCHEMA_OK`。本段检查了当前扁平合同的完成状态、必填项、额外字段、类型和枚举，不是适用于所有 JSON Schema 的通用验证器；还要人工检查内容是否忠于证据。
+预期输出包含 `SCHEMA_OK`。为什么先看第一个非空白字符是不是左花括号？把一份合格对象外面再套一对方括号，就成了只含一项的数组。PowerShell 管道可能展开这个数组，解析后再看类型就晚了。首字符检查只负责挡住错误外形，内部语法仍要解析。这里还检查完成状态、必填项、额外字段、类型和枚举；不是严格的通用 JSON Schema 验证器，未检测重复键等问题，也不能代替人工核实证据。
 
 PowerShell 默认字符串比较不区分大小写，而 JSON 字段名和枚举值区分。这里特意使用带 `c` 的比较：`Service` 不能代替 `service`，`CRITICAL` 不能代替 `critical`。`done=true` 也可能伴随长度截断，所以本课还要求正常 `done_reason=stop`；不能把截断的回答、合法但编造事实的 JSON，算作通过。若未来版本改变完成字段，先按官方合同适配，不能删除检查来制造成功。
 
@@ -1567,7 +1570,7 @@ Get-Content "$env:LOCALAPPDATA\Ollama\server.log" -Tail 100
 
 ## 故障注入实验：发布配置引用了不存在的模型标签
 
-这个实验模拟一种常见生产故障：应用配置写了一个错误或未预热的模型 tag，发布后所有请求都失败。
+这个实验只改一件事：让应用向本地服务请求一个确认不存在的模型标签。指向该标签的请求会失败，其他标签不一定受影响。先别把“没有安装”和“没有预热”混在一起：已经安装的模型即使不在内存里，也可能在第一次请求时正常加载，只是等待更久。前者先核对模型清单、标签和[错误响应](https://docs.ollama.com/api/errors)，后者对比首轮与后续请求的 `load_duration`（加载耗时）和运行清单，参见[预热说明](https://docs.ollama.com/faq#how-can-i-preload-a-model-into-ollama-to-get-faster-response-times)。
 
 ### 实验边界与回滚
 
@@ -1591,7 +1594,7 @@ $badRequest = @{
   model = 'aiops-triage:missing'
   stream = $false
   messages = @(
-    @{ role = 'user'; content = '总结这条合成告警。' }
+    @{ role = 'user'; content = '只回复：model-reference-ok' }
   )
 } | ConvertTo-Json -Depth 6
 
@@ -1602,7 +1605,7 @@ try {
     -Method Post `
     -ContentType 'application/json' `
     -Body ([System.Text.Encoding]::UTF8.GetBytes($badRequest)) `
-    -TimeoutSec 30 `
+    -TimeoutSec 120 `
     -ErrorAction Stop
 } catch {
   if ($null -eq $_.Exception.Response) { throw }
@@ -1639,8 +1642,8 @@ Get-Content "$env:LOCALAPPDATA\Ollama\server.log" -Tail 100
 
 ```text
 服务端口正常 + 正确模型存在 + 错误模型返回 404
-  -> Ollama Server 整体可用
-  -> 故障集中在发布配置的 model reference
+  -> 元数据接口可达，正确模型能否完成推理还要实测
+  -> 怀疑发布配置中的模型引用有误，固定提示词和时限，只改标签验证
 ```
 
 ### 五、验证与修复

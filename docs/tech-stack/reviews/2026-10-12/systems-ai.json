@@ -1,14 +1,16 @@
 [
   {
     "article": "data-ai/fastapi.md",
-    "reviewedAt": "2026-11-11",
-    "writer": "refresh-data-observability",
+    "reviewedAt": "2026-12-14",
+    "writer": "course-editor-2026-12-14",
     "status": "cross-reviewed",
     "initialFindings": [
+      "原课四文件样例导入未实现的 runbooks；长任务的受理承诺与后台任务混写，连接预算倍数表述不准。",
       "全文完整契约/async/生产教学已充分；早期BackgroundTasks适用列表把审计日志笼统写为适用，和后文可靠性边界冲突。",
       "错误响应校验已有原则但缺请求422和服务端500可复算的责任区分。"
     ],
     "changes": [
+      "把最小应用限定为四个实有模块，明确空包与响应只是示意；统一先可靠登记再承诺受理的顺序，重算连接上限。",
       "收窄后台日志到可丢教学/尽力遥测，关键审计不能只依赖进程内任务。",
       "新增请求错误422、错误响应500、修复200与响应字段过滤课堂；保存历史记录并补本轮真实依赖和回归边界。"
     ],
@@ -26,7 +28,7 @@
       {
         "id": "foundation",
         "result": "pass",
-        "evidence": "完整告警API请求体与响应、启动和curl/PS、健康/创建/查询/分析、字段边界和预期结果。"
+        "evidence": "完整告警API请求体与响应、启动和curl/PS、健康/创建/查询/分析、字段边界和预期结果。 四个模块和三个包初始化位置均列明，合法请求的 queued 仅展示响应形状。"
       },
       {
         "id": "fault",
@@ -56,6 +58,11 @@
     ],
     "validation": [
       {
+        "kind": "executed",
+        "detail": "原课四个模块独立提取到临时目录，使用 TestClient 实测健康检查 200、合法示例 202 和缺字段 422。",
+        "limits": "本地进程内调用；示例没有把任务交给可靠队列，未验外部数据库或集群。"
+      },
+      {
         "kind": "reasoned",
         "detail": "完整阅读全文，FastAPI官方Response Model页面核对输出校验失败为服务端错误及过滤。",
         "limits": "未运行外网API或产品发布。"
@@ -78,27 +85,41 @@
     ],
     "disposition": "revised",
     "crossReview": {
-      "reviewer": "cloud-independent-2026-11-11",
-      "reviewedAt": "2026-11-11",
-      "articleSha256": "522424602845690afe9d0c26eb50e136af740ee1c0242996a5ca2102627559ec",
+      "reviewer": "dify-independent-2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "articleSha256": "1132b7072b1c8e6aa33fff203e79d8c50b04396bb8806d38d2a6b690e35f7679",
       "result": "pass",
       "findings": [
-        "独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。",
-        "请求422与响应500责任区分，raise_server_exceptions不是生产吞异常开关；响应筛字段不等于内容脱敏，可靠审计不依赖进程后台任务。复核内存API通关和发布连接峰值。",
-        "独立在现有环境执行原TestClient课堂，422/500/恢复200及内部字段过滤通过；无网络服务器和持久任务。"
+        "复查三个包目录、202 受理顺序和 240 对 80 的连接池预算。",
+        "复跑原课四模块、内存任务 201→202→完成以及五组异常输入 422；不等同于持久队列。"
       ]
-    }
+    },
+    "previousCrossReviews": [
+      {
+        "reviewer": "cloud-independent-2026-11-11",
+        "reviewedAt": "2026-11-11",
+        "articleSha256": "522424602845690afe9d0c26eb50e136af740ee1c0242996a5ca2102627559ec",
+        "result": "pass",
+        "findings": [
+          "独立复评本轮差异、相关机制及基础/故障实验与独立通关；不是再次全文重审。",
+          "请求422与响应500责任区分，raise_server_exceptions不是生产吞异常开关；响应筛字段不等于内容脱敏，可靠审计不依赖进程后台任务。复核内存API通关和发布连接峰值。",
+          "独立在现有环境执行原TestClient课堂，422/500/恢复200及内部字段过滤通过；无网络服务器和持久任务。"
+        ]
+      }
+    ]
   },
   {
     "article": "data-ai/ollama.md",
-    "reviewedAt": "2026-11-11",
-    "writer": "refresh-data-observability",
+    "reviewedAt": "2026-12-14",
+    "writer": "course-editor-2026-12-14",
     "status": "cross-reviewed",
     "initialFindings": [
+      "旧版结构校验可能误收单元素数组，且把未安装和未预热混为一谈。故障前后的提示词与时限不同，不能只归因给标签。",
       "全文已有本地模型部署与双实验；流式读取说明未把网络块、UTF8字符和NDJSON行分开，容易逐块直接JSON解析。",
       "流中200后error、缺完成事件和长度截断缺少可执行的反例判据。"
     ],
     "changes": [
+      "解析前验证对象外形，限定流式默认值适用的接口；区分冷加载与模型缺失，404 对照固定提示词和时限，元数据可读不等于推理可用。",
       "新增逐字节合流与整块同结果课堂，显式检查错误、完成原因、尾行与完成后数据。",
       "补四种坏流、恢复、大小和超时边界，明确只演示文本流不是完整SDK。"
     ],
@@ -121,7 +142,7 @@
       {
         "id": "fault",
         "result": "pass",
-        "evidence": "模型缺失/资源/超时/错误参数排查，新增四种流拒绝与正常恢复，不把部分输出当成功。"
+        "evidence": "模型缺失/资源/超时/错误参数排查，新增四种流拒绝与正常恢复，不把部分输出当成功。 用同一请求核验模型标签，区分冷加载；先查对象外形再解析。"
       },
       {
         "id": "production",
@@ -146,6 +167,11 @@
     ],
     "validation": [
       {
+        "kind": "executed",
+        "detail": "2026-12-14 从原文抽取新旧校验段在 Windows PowerShell 和 PowerShell 7 运行，正常对象通过，新版拒绝顶层数组、布尔、缺字段和非法枚举。",
+        "limits": "仅用合成返回体，不访问 Ollama 服务；本地解析不等于模型、网络和容量测试。"
+      },
+      {
         "kind": "reasoned",
         "detail": "完整阅读全文，官方Ollama streaming/errors文档复核逐行格式及200之后的流内错误。",
         "limits": "保留历史版本事实，不声称最新模型或GPU支持已验收。"
@@ -168,16 +194,28 @@
     ],
     "disposition": "revised",
     "crossReview": {
-      "reviewer": "cloud-independent-2026-11-11",
-      "reviewedAt": "2026-11-11",
-      "articleSha256": "6187ceb113ba608fca0423d4f1883f92108c311c4b7e62ddd25f4a34a16772f8",
+      "reviewer": "dify-independent-2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "articleSha256": "44c862065033023898db232505cdb03a80bc0f54d67fccff319100e786205f32",
       "result": "pass",
       "findings": [
-        "独立审本轮差异、基础JSON/性能验收、错模型404恢复和通关；不是再次全文重审。",
-        "网络块非完整UTF8/NDJSON行，先按字节积累再解析；正常done_reason终态、错误中止、数据在done后与缺终态拒绝。严格要求末行换行只是本课合同，不泛化全部SDK。",
-        "新collect课堂在Python3.12实际运行，额外任意分块与终态后附数据反例通过；未加载Ollama/模型、未测试GPU、API或真实网络。"
+        "通读当前原课并复核八项。对照默认流式接口、清单与运行状态、同提示词与时限的 404 对照及回滚判断。",
+        "离线重跑字节流四种拒绝与恢复；PowerShell 7.7 实测两个合法回包和八个异常，含顶层单元素数组。未连接真实服务或设备。"
       ]
-    }
+    },
+    "previousCrossReviews": [
+      {
+        "reviewer": "cloud-independent-2026-11-11",
+        "reviewedAt": "2026-11-11",
+        "articleSha256": "6187ceb113ba608fca0423d4f1883f92108c311c4b7e62ddd25f4a34a16772f8",
+        "result": "pass",
+        "findings": [
+          "独立审本轮差异、基础JSON/性能验收、错模型404恢复和通关；不是再次全文重审。",
+          "网络块非完整UTF8/NDJSON行，先按字节积累再解析；正常done_reason终态、错误中止、数据在done后与缺终态拒绝。严格要求末行换行只是本课合同，不泛化全部SDK。",
+          "新collect课堂在Python3.12实际运行，额外任意分块与终态后附数据反例通过；未加载Ollama/模型、未测试GPU、API或真实网络。"
+        ]
+      }
+    ]
   },
   {
     "article": "data-ai/llm-openai.md",

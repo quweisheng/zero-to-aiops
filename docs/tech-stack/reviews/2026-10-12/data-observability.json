@@ -1764,14 +1764,16 @@
   },
   {
     "article": "data-ai/langgraph.md",
-    "reviewedAt": "2026-11-11",
-    "writer": "refresh-data-observability",
+    "reviewedAt": "2026-12-14",
+    "writer": "course-editor-2026-12-14",
     "status": "cross-reviewed",
     "initialFindings": [
+      "进阶条件边只写了选择方向的函数，没有注册目的节点、执行或验证路径，容易把文本标签当成实际审批。",
       "全文显式图/状态/恢复/审批已有；Reducer说明缺少并行冲突与重复、矛盾证据的实操反证。",
       "容量段中文吉字节未显式区分十进制GB与GiB。"
     ],
     "changes": [
+      "给出从基础脚本组合 risk_paths.py 的位置、分支节点、映射、事件流断言，加入 no error 反例与恢复。",
       "新增默认字段并发InvalidUpdateError→按ID去重的归并函数→同ID异内容拒绝→恢复完整课堂。",
       "增加逆序合并和重复回放不变式、身份边界以及十进制容量单位。",
       "交叉审校指出只改共享变量会同时改变两路；返工为仅logs创建change-2副本，并同步编号/计数断言与输出，实际验证3→4→3。"
@@ -1790,7 +1792,7 @@
       {
         "id": "foundation",
         "result": "pass",
-        "evidence": "完整IncidentState路由和阈值输入/结果，图编译、调用和状态验证，真实本机框架执行。"
+        "evidence": "完整IncidentState路由和阈值输入/结果，图编译、调用和状态验证，真实本机框架执行。 条件边检查的是更新流中的实际路径；no error 会命中 error，提醒区分规则与业务正确性。"
       },
       {
         "id": "fault",
@@ -1820,6 +1822,11 @@
     ],
     "validation": [
       {
+        "kind": "executed",
+        "detail": "在新建 Python 3.14.5、LangGraph 1.3.3 环境复跑告警分诊、条件分支、目标漂移、中断与并行合并。把 no error 预期改为 draft 后第三项断言失败。",
+        "limits": "本地确定性演练，分支只返回建议，不连线上工单、模型或审批系统。"
+      },
+      {
         "kind": "reasoned",
         "detail": "完整阅读全文，官方Graph API核对默认channel与归并规则。",
         "limits": "不把内存检查点作为持久服务证据。"
@@ -1842,16 +1849,28 @@
     ],
     "disposition": "revised",
     "crossReview": {
-      "reviewer": "cloud-independent-2026-11-11",
-      "reviewedAt": "2026-11-11",
-      "articleSha256": "8e3df328e32c17dbee18ea16579d7b66b11f0417a1d3e140f693547225b44876",
+      "reviewer": "fastapi-independent-2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "articleSha256": "273e964525d100bcac96285b7a73331ce1da205fdf4867744ba2a3091b3981f5",
       "result": "pass",
       "findings": [
-        "独立审本轮差异、完整基础/目标错配/interrupt实验、归并器与通关；不是再次全文重审。",
-        "发现变式原说明只改共享证据编号会两路同时改变，仍为3而非4；已反馈作者，现明确只在logs复制出change-2并同步断言，指标分支不变。",
-        "独立重跑原文归并课堂、默认并发拒绝、冲突编号拒绝；另独立运行作者变式脚本验证原3→单分支4→恢复3。仅内存图，不验证检查点跨进程、数据库或真实工单幂等。"
+        "独立按教材复制基础脚本片段和新实验组合，实际路径为 review、draft、review。",
+        "将 no error 的期望改为 draft，前两例通过，第三例抛出预期的断言错误。"
       ]
-    }
+    },
+    "previousCrossReviews": [
+      {
+        "reviewer": "cloud-independent-2026-11-11",
+        "reviewedAt": "2026-11-11",
+        "articleSha256": "8e3df328e32c17dbee18ea16579d7b66b11f0417a1d3e140f693547225b44876",
+        "result": "pass",
+        "findings": [
+          "独立审本轮差异、完整基础/目标错配/interrupt实验、归并器与通关；不是再次全文重审。",
+          "发现变式原说明只改共享证据编号会两路同时改变，仍为3而非4；已反馈作者，现明确只在logs复制出change-2并同步断言，指标分支不变。",
+          "独立重跑原文归并课堂、默认并发拒绝、冲突编号拒绝；另独立运行作者变式脚本验证原3→单分支4→恢复3。仅内存图，不验证检查点跨进程、数据库或真实工单幂等。"
+        ]
+      }
+    ]
   },
   {
     "article": "data-ai/activemq.md",

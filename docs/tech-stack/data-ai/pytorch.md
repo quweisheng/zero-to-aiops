@@ -8,7 +8,7 @@
 
 - 本文核验时的正式版本锚点：`2.13.0`，官方 GitHub Release 发布于 2026 年 7 月 8 日；这是历史教学快照，不保证仍是今天最新版本或无需安全更新；
 - 本文基础实验：Windows、Python `3.14.5`、PyTorch `2.13.0+cpu`；
-- 官方 Get Started 当前说明 Latest Stable 需要 Python `3.10` 或更高版本，Windows 页面明确列出 Python `3.10–3.14`；
+- 当时 Windows 版 PyTorch 的 Python 支持范围不等于这套实验所有依赖的交集。本文固定的 NumPy 还要求 Python 至少为 `3.12`；
 - GPU 安装不能只看“电脑装了 CUDA Toolkit”，还要同时核对 GPU、驱动、PyTorch Wheel 的计算后端和目标 Python；
 - `nightly` 是预览构建，不等于适合生产的稳定版。
 
@@ -348,7 +348,7 @@ print(z.is_contiguous())     # False
 
 ### 是什么
 
-Autograd 是自动微分引擎。只要参与计算的 Tensor 需要梯度，PyTorch 会记录本次前向的算子关系，并在 `backward()` 时按链式法则反向求导。
+Autograd 是自动微分引擎。在默认梯度模式下，可微运算只要至少有一个输入张量需要梯度，PyTorch 就会记录相应的前向运算关系，供 `backward()` 按链式法则反向求导。如果把同一次乘法放在 `torch.no_grad()` 中，即使输入仍然需要梯度，也不会记录这次乘法的反向求导路径。可对照[自动微分的记录条件与梯度模式](https://docs.pytorch.org/docs/stable/notes/autograd.html#locally-disabling-gradient-computation)。
 
 ### 为什么需要
 
@@ -654,7 +654,9 @@ if ($LASTEXITCODE -ne 0) { throw 'NumPy installation failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'PyTorch installation failed; do not continue.' }
 ```
 
-如果没有 `py -3.14`，可用受支持的 Python `3.10–3.14` 创建环境，并记录实际版本。本文固定 CPU Wheel 是为了让第一次实验不依赖显卡和驱动。
+如果没有 `py -3.14`，可以先用 `py -0p` 查看 Windows 启动器识别到的解释器。这里选常规的 64 位 x86 版 CPython 3.12、3.13 或 3.14。比如你装的是 3.12，只把建环境那一句换成 `py -3.12 -m venv .venv`。后面都用新建目录里的解释器，不要切回全局的 Python。若只有 3.10 或 3.11，先停在这里：[NumPy 2.5.2 的发布页](https://pypi.org/project/numpy/2.5.2/)要求 Python 至少为 3.12。即使能在 [PyTorch 的 CPU 安装包清单](https://download.pytorch.org/whl/cpu/torch/)找到适合旧解释器的包，整套实验仍装不齐。
+
+两项都安装成功后，执行 `.\.venv\Scripts\python.exe -c "import sys, numpy, torch; print(sys.version, numpy.__version__, torch.__version__)"`，依次核对解释器、NumPy 与 PyTorch 的版本。后两项应为 `2.5.2` 和 `2.13.0+cpu`。如果解释器版本仍然不对，先确认当前目录和虚拟环境，再查安装日志。固定 CPU 版是为了让这次练习不依赖显卡和驱动。
 
 ### NVIDIA GPU 环境
 
@@ -1380,7 +1382,7 @@ checkpoint = {
     "data_version": "metrics-2026-08-13-v1",
     "code_commit": "replace-with-real-git-sha",
 }
-torch.save(checkpoint, "checkpoints/last.pt")
+# 此处只构造状态；保存时交给下文的临时文件写入与替换步骤。
 ```
 
 使用混合精度时还要保存 GradScaler 状态；使用学习率调度器时保存 scheduler；分布式采样时记录能够恢复数据位置的状态。否则“成功加载权重”不等于“从同一个训练步骤继续”。

@@ -899,9 +899,10 @@ async def train_model():
 
 这会让请求长时间挂住。更好的做法是：
 
-- 接收请求。
-- 返回 `202 Accepted`。
-- 把任务丢进队列。
+- 接收请求，检查权限和参数，确定用于重复提交核对的操作编号。
+- 对需要恢复的任务，先把任务与待发送的消息一起可靠登记，或等可靠队列确认已接手。登记失败时不能声称已受理，结果不明时先按编号核对。
+- 确认受理后返回 `202 Accepted`、任务编号和查询入口。这里的可靠登记是我们给业务的额外承诺；[HTTP 对 202 的定义](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)本身不保证任务一定完成。
+- 若采用待发送记录，另由投递程序把消息送入队列，重复送达时按同一业务编号核对，避免重复执行。
 - 后台 worker 执行训练或分析。
 - 用另一个接口查询任务状态。
 
@@ -1098,7 +1099,6 @@ projects/fastapi-aiops-api/
       __init__.py
       health.py
       alerts.py
-      runbooks.py
     services/
       __init__.py
       dedup.py
@@ -1109,19 +1109,20 @@ projects/fastapi-aiops-api/
     test_alerts.py
 ```
 
+下面只接通健康检查和告警路由。目录中的设置、服务和测试文件是后续扩展位置，先不导入尚未实现的模块。把后面四段分别存为 `app/main.py`、`app/routers/health.py`、`app/routers/alerts.py` 和 `app/models/alerts.py`，分别在 `app/`、`app/routers/` 和 `app/models/` 下新建空的 `__init__.py`，从包含 `app` 的上一级目录启动。参看[多文件应用示例](https://fastapi.tiangolo.com/tutorial/bigger-applications/)。这里的 `queued` 只是演示响应形状，没有写入可靠队列。
+
 ### main.py
 
 ```python
 from fastapi import FastAPI
 
-from app.routers import alerts, health, runbooks
+from app.routers import alerts, health
 
 
 def create_app() -> FastAPI:
     app = FastAPI(title="AIOps Lab API")
     app.include_router(health.router, tags=["health"])
     app.include_router(alerts.router, prefix="/alerts", tags=["alerts"])
-    app.include_router(runbooks.router, prefix="/runbooks", tags=["runbooks"])
     return app
 
 
@@ -2102,7 +2103,7 @@ curl http://127.0.0.1:8000/healthz
 
 FastAPI 是一个基于 Python 类型注解的现代 Web API 框架，底层依赖 Starlette 处理 Web 能力，依赖 Pydantic 做数据校验和序列化，通常由 Uvicorn 这类 ASGI server 运行。
 
-在 AIOps 项目中，我会把 FastAPI 放在接口层：接收 Alertmanager webhook、暴露异常检测接口、查询分析结果、触发 runbook 自动化，并提供 OpenAPI 文档、请求校验、响应模型、健康检查和测试。对于耗时分析任务，我不会在请求里直接阻塞执行，而是返回 `202 Accepted`，把任务交给后台任务或 Kafka、Redis 队列，再通过查询接口返回结果。
+在 AIOps 项目中，我会把 FastAPI 放在接口层：接收 Alertmanager webhook、暴露异常检测接口、查询分析结果、触发 runbook 自动化，并提供 OpenAPI 文档、请求校验、响应模型、健康检查和测试。对于耗时分析任务，我不会在请求里直接阻塞执行，而是先核对幂等键与请求内容，确认任务已可靠登记后返回 `202 Accepted`、任务编号和查询入口。另由工作进程执行分析，查询接口反馈执行状态和结果。进程内的 `BackgroundTasks` 只承接允许丢失的轻量后续工作。
 
 我会特别注意 API 合同和生产边界：用 Pydantic 区分请求模型和响应模型，用 `HTTPException` 返回明确状态码，用 `Depends` 统一鉴权和公共依赖，用 `APIRouter` 拆分模块，用 `TestClient` 做接口测试，并为服务接入日志、指标、健康检查和配置管理。
 
@@ -2356,7 +2357,7 @@ with TestClient(app, raise_server_exceptions=False) as client:
 1. **基础复现。**在新目录独立搭起完整内存版，创建 warning 告警，查询它、触发分析、查询分析。判据：创建 201，接受分析 202，结果对应同一个告警编号且最终 completed；建议是规则拼接，不是模型根因结论。HTTP 终端模式必须记录监听地址、实际版本与 Ctrl+C 收回，不能只交 `/docs` 截图。
 2. **改变输入。**先预测 `limit=-1`、`limit=101`、只有空格的 service、额外字段 `approved=true`、字符串 `metric_value="NaN"`。判据：本课五种输入都返回 422，且不得增加告警条数；正常 `limit=1` 返回至多一条，`metric_value=0.23` 被接受。`approved` 被拒绝也不等于系统具有审批功能，类型合同和业务授权是两层边界。答错回到 Query 与模型配置。
 3. **故障证据。**创建告警后正常停止并重启，查旧 ID。判据：健康仍 200，旧 ID 404，说明进程内状态丢失，而不是数据库损坏；重新创建只能恢复课堂可操作状态，不能恢复旧记录。TestClient 可以加载两次应用模块模拟独立内存，但不能把它描述为真实服务器重启或容灾成功。
-4. **生产设计。**三副本各四 worker，每个进程数据库池最多二十连接，下游只允许八十。判据：理论上限为 3×4×20=240，超预算三倍；若正常时每进程降为六，合计72，但发布临时增加一副本会到96，仍超限。应把发布峰值、连接额外开销与恢复余量纳入统一预算，不能只调低一个参数。可靠任务要持久登记、幂等键核对请求摘要、Outbox 恢复与结果未知分支，普通 BackgroundTasks 不满足这些条件。
+4. **生产设计。**三副本各四 worker，每个进程数据库池最多二十连接，下游只允许八十。判据：理论上限为 3×4×20=240，是预算的三倍，超出 160 个连接；若正常时每进程降为六，合计72，但发布临时增加一副本会到96，仍超限。应把发布峰值、连接额外开销与恢复余量纳入统一预算，不能只调低一个参数。可靠任务要持久登记、幂等键核对请求摘要、Outbox 恢复与结果未知分支，普通 BackgroundTasks 不满足这些条件。
 5. **连续追问。**30 秒解释 FastAPI/服务器/校验库分工，3 分钟讲请求→校验与授权→持久任务→执行→查询。追问：异步路径调用阻塞 SDK 为何连健康检查也慢？202 后进程退出是否能保证任务？response_model 能否防止说明字段泄密？判据：分别指出事件循环阻塞、持久状态边界和内容级脱敏，并给出路由模板指标、请求 ID、队列年龄、版本与人工确认的 AIOps 证据链。不能把加 worker、收紧 CORS 或无限重试当作通用修复。
 
 任一项缺预测、可复核证据或失败后的恢复解释，回对应章节返工。若没有运行服务器，只填写 TestClient 的验证范围；不能把当前进程里的成功当作大规模生产能力证明。

@@ -2262,6 +2262,8 @@ Vue 让页面跟随数据变化。把当前选择写在一张卡上，页面标�
 
 [回到课程](../tech-stack/data-ai/dify.md) · 定位一条知识问答工作流的断点
 
+[动手重现实验](../tech-stack/data-ai/dify.md#workshop) · [进入项目答辩](../tech-stack/data-ai/dify.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -2313,6 +2315,8 @@ Vue 让页面跟随数据变化。把当前选择写在一张卡上，页面标�
 ### FastAPI
 
 [回到课程](../tech-stack/data-ai/fastapi.md) · 告警接收接口的错误、并发和可靠性
+
+[动手重现实验](../tech-stack/data-ai/fastapi.md#workshop) · [进入项目答辩](../tech-stack/data-ai/fastapi.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -2732,6 +2736,8 @@ HAWQ 是把一条数据查询拆给多个执行单元共同完成的分析系统
 
 [回到课程](../tech-stack/data-ai/langgraph.md) · 长任务恢复后为什么又发了一封审批邮件
 
+[动手重现实验](../tech-stack/data-ai/langgraph.md#workshop) · [进入项目答辩](../tech-stack/data-ai/langgraph.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -2994,6 +3000,8 @@ MySQL 是用表格保存、查询和修改数据的数据库。表里一行记�
 
 [回到课程](../tech-stack/data-ai/ollama.md) · 区分冷启动、长输入和高并发
 
+[动手重现实验](../tech-stack/data-ai/ollama.md#workshop) · [进入项目答辩](../tech-stack/data-ai/ollama.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -3206,6 +3214,8 @@ pandas 是用 Python 处理表格数据的工具。先在纸上画三列：事�
 
 [回到课程](../tech-stack/data-ai/pytorch.md) · 训练损失时降时升，先检查什么
 
+[动手重现实验](../tech-stack/data-ai/pytorch.md#workshop) · [进入项目答辩](../tech-stack/data-ai/pytorch.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -3309,6 +3319,8 @@ PyTorch 会记录参与计算的运算关系，用自动求导算出参数变化
 ### RAG
 
 [回到课程](../tech-stack/data-ai/rag.md) · 有出处的答案为什么仍然是错的
+
+[动手重现实验](../tech-stack/data-ai/rag.md#workshop) · [进入项目答辩](../tech-stack/data-ai/rag.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -3415,6 +3427,8 @@ PyTorch 会记录参与计算的运算关系，用自动求导算出参数变化
 ### scikit-learn
 
 [回到课程](../tech-stack/data-ai/scikit-learn.md) · 一套异常检测流程怎么防止数据泄漏
+
+[动手重现实验](../tech-stack/data-ai/scikit-learn.md#workshop) · [进入项目答辩](../tech-stack/data-ai/scikit-learn.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -3729,6 +3743,8 @@ Spark 能把大批数据分开计算，再按需要把相关记录放到一起�
 ### 向量数据库
 
 [回到课程](../tech-stack/data-ai/vector-database.md) · 文档库扩容后搜索变快了，答案却变差了
+
+[动手重现实验](../tech-stack/data-ai/vector-database.md#workshop) · [进入项目答辩](../tech-stack/data-ai/vector-database.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
