@@ -62,6 +62,23 @@ describe('App', () => {
     )
   })
 
+  it('locates the workshop interview after a direct link loads its article', async () => {
+    window.history.pushState({}, '', '/tech-stack/foundation/linux/#workshop-interview')
+    const previous = Element.prototype.scrollIntoView
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    try {
+      render(<App />)
+      await waitFor(() => expect(scroll).toHaveBeenCalledTimes(1), { timeout: 5000 })
+      const target = document.getElementById('workshop-interview')
+      expect(scroll.mock.contexts[0]).toBe(target)
+      expect(target?.parentElement?.tagName).toBe('H2')
+      expect(target).toHaveTextContent('面试答辩室')
+    } finally {
+      Element.prototype.scrollIntoView = previous
+    }
+  })
+
   it('loads the search index on demand and navigates to a result', async () => {
     vi.stubGlobal(
       'fetch',

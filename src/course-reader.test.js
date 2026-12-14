@@ -31,6 +31,13 @@ describe('课程和面试题使用同一份讲义', () => {
       expect(search.get(doc.route), doc.route).toContain('模拟面试：')
       const html = await renderMarkdown(raw, doc.route)
       const nav = html.match(/<nav aria-label="本页速查"[^>]*>(.*?)<\/nav>/)?.[1]
+      if (sections.some(title => title.startsWith('实战工作坊：'))) {
+        const practice = html.match(/<h2 [^>]+><span id="workshop-interview">([^<]+)<\/span>/g)
+        expect(practice, doc.route).toHaveLength(1)
+        expect(html.match(/id="workshop"/g), doc.route).toHaveLength(1)
+        expect(nav, doc.route).toContain('项目答辩')
+        expect(html.indexOf('id="workshop"')).toBeLessThan(html.indexOf('id="workshop-interview"'))
+      }
       for (const title of ['动手练习', '模拟面试', '独立通关']) expect(nav, doc.route).toContain(title)
       for (const [, id] of nav.matchAll(/href="#([^"]+)"/g)) expect(html.includes('id="' + id + '"'), doc.route).toBe(true)
       expect(html.match(/<summary>查看参考答案与追问<\/summary>/g), doc.route).toHaveLength(clinic.questions.length)
@@ -45,6 +52,15 @@ describe('课程和面试题使用同一份讲义', () => {
     expect(dom.querySelectorAll('h4').length).toBeGreaterThanOrEqual(courses.length * 3)
     const targets = [...dom.links].filter(a => a.textContent === '回到课程').map(a => a.getAttribute('href'))
     expect(targets.sort()).toEqual(courses.map(c => c.route).sort())
+    const links = [...dom.links].map(a => a.getAttribute('href'))
+    expect(links.filter(href => href?.endsWith('#workshop')).length).toBeGreaterThanOrEqual(10)
+    for (const doc of courses) {
+      const { raw } = await loadDocByRoute(doc.route)
+      const linked = /^## 实战工作坊：/m.test(raw)
+      for (const hash of ['workshop', 'workshop-interview']) {
+        expect(links.filter(href => href === doc.route + '#' + hash), doc.route).toHaveLength(linked ? 1 : 0)
+      }
+    }
     for (const q of dom.querySelectorAll('h4')) {
       const solution = q.nextElementSibling
       expect(solution.tagName).toBe('DETAILS')

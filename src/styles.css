@@ -897,6 +897,10 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+.markdown-body h2 > span[id] {
+  scroll-margin-top: 96px;
+}
+
 .lesson-links {
   line-height: 2.1;
   margin-bottom: 1.5rem;

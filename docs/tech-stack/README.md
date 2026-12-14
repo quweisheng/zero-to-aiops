@@ -8,7 +8,24 @@
 
 第二遍读时，可以直接从目录跳到“模拟面试”。先口述，展开答案后用另一种颜色补上遗漏的条件。最后拿“独立通关”的新输入重做，不照着示例抄。跨课程复习用[模拟面试合辑](../interview/tech-stack-practice.md)。
 
-想练一次长任务，从[WebSphere 发版](./middleware-application-platform/websphere.md)、[FastDFS 附件一致性](./storage-data-protection/fastdfs.md)、[LangChain 告警复核](./data-ai/langchain.md)任挑一门，找到“实战工作坊”。四万汉字是本阶段逐篇扩写目标，实际进展见[篇幅表](./teaching-coverage.md)。
+### 选一个你能从头做完的项目
+
+第一次做项目，挑下面一行就好。先点左边做一次实验，把自己的输出存好，再点右边练答辩。回答时尽量指着自己的记录讲：“这里我本来以为……改了这一个条件，结果却是……所以还要检查……”。
+
+| 你想动手解决的问题 | 做完后，请同学接着问 |
+|---|---|
+| [Linux：进程为什么仍读昨天的报表？](./foundation/linux.md#workshop) | [名字没变，怎样证明读的是哪份内容？](./foundation/linux.md#workshop-interview) |
+| [Python：第二页抓取中断，还能接着做交接吗？](./foundation/python.md#workshop) | [各页都取完，为什么还会漏单？](./foundation/python.md#workshop-interview) |
+| [Java：剧场最后一个座位卖给了两个人](./foundation/java.md#workshop) | [等待超时后能再卖一次吗？](./foundation/java.md#workshop-interview) |
+| [Maven：售票台测试通过，到了车站却不能出票](./automation/maven.md#workshop) | [怎样证明实际交付的程序包含所需组件？](./automation/maven.md#workshop-interview) |
+| [n8n：四张证书的巡检提醒为什么只发出三份？](./automation/n8n.md#workshop) | [总条数对得上，就能说明每份都发对了吗？](./automation/n8n.md#workshop-interview) |
+| [Docker：容器健康，电话却转给昨天的值班人](./cloud-native/docker.md#workshop) | [同一份镜像为什么读出了不同的值班表？](./cloud-native/docker.md#workshop-interview) |
+| [Kubernetes：门店里部分顾客查不到价格](./cloud-native/kubernetes.md#workshop) | [探针通过了，还要看哪些业务回执？](./cloud-native/kubernetes.md#workshop-interview) |
+| [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
+| [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
+| [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |
+
+四万汉字是本阶段逐篇扩写目标，实际进展见[篇幅表](./teaching-coverage.md)。是否学会，用能否独立做出新例子检验。
 
 ## 精讲写作标准
 

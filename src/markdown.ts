@@ -19,16 +19,25 @@ export async function renderMarkdown(raw: string, currentRoute: string): Promise
     const text = textFromInlineTokens(tokens)
     const id = createHeadingId(text)
     const content = this.parser.parseInline(tokens)
+    let anchor = ''
     if (depth === 2 && (course || book)) {
+      const defense = shortcuts.has('实战工作坊') && !shortcuts.has('模拟面试') &&
+        !shortcuts.has('项目答辩') && !text.startsWith('模拟面试：') && /答辩|面试/.test(text)
       const label = book ? text
         : /^(入门实验|基础实验|实验一|最小实验|AIOps 入门实验|入门练习|AIOps 入门项目|Chroma 快速实验|可复现基础实验|零基础本机实验)/.test(text) ? '动手练习'
         : text.startsWith('实战工作坊：') ? '实战工作坊'
+        : defense ? '项目答辩'
         : text.startsWith('模拟面试：') ? '模拟面试'
         : text.includes('独立通关') ? '独立通关' : ''
-      if (label && !shortcuts.has(label)) shortcuts.set(label, id)
+      if (label && !shortcuts.has(label)) {
+        shortcuts.set(label, id)
+        if (course && label === '实战工作坊') anchor = 'workshop'
+        if (course && label === '项目答辩') anchor = 'workshop-interview'
+      }
     }
 
-    return `<h${depth} id="${escapeHtml(id)}">${content}</h${depth}>`
+    const body = anchor ? `<span id="${anchor}">${content}</span>` : content
+    return `<h${depth} id="${escapeHtml(id)}">${body}</h${depth}>`
   }
 
   renderer.link = function link({ href, title, tokens }) {

@@ -170,6 +170,8 @@ Go 是编写程序的语言。程序可以安排几段工作交替或同时推�
 
 [回到课程](../tech-stack/foundation/java.md) · 告警服务没有报错，通知却晚了十分钟
 
+[动手重现实验](../tech-stack/foundation/java.md#workshop) · [进入项目答辩](../tech-stack/foundation/java.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -221,6 +223,8 @@ Go 是编写程序的语言。程序可以安排几段工作交替或同时推�
 ### Linux
 
 [回到课程](../tech-stack/foundation/linux.md) · 日志轮换后一小时再次触发磁盘告警
+
+[动手重现实验](../tech-stack/foundation/linux.md#workshop) · [进入项目答辩](../tech-stack/foundation/linux.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -379,6 +383,8 @@ Markdown 是用普通文本标记文章结构的写法。比如井号加空格�
 ### Python
 
 [回到课程](../tech-stack/foundation/python.md) · 值班日报突然出现大量单字服务
+
+[动手重现实验](../tech-stack/foundation/python.md#workshop) · [进入项目答辩](../tech-stack/foundation/python.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -1021,6 +1027,8 @@ VPLEX 可以把后端存储提供的空间重新组织成主机看到的虚拟�
 ### FastDFS
 
 [回到课程](../tech-stack/storage-data-protection/fastdfs.md) · 一次上传成功后，怎样证明照片可用
+
+[动手重现实验](../tech-stack/storage-data-protection/fastdfs.md#workshop) · [进入项目答辩](../tech-stack/storage-data-protection/fastdfs.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -2665,6 +2673,8 @@ HAWQ 是把一条数据查询拆给多个执行单元共同完成的分析系统
 ### LangChain
 
 [回到课程](../tech-stack/data-ai/langchain.md) · 值班助手为什么反复查同一张工单
+
+[动手重现实验](../tech-stack/data-ai/langchain.md#workshop) · [进入项目答辩](../tech-stack/data-ai/langchain.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -4348,6 +4358,8 @@ OpenStack 可以把服务器、网络和存储组织成可以按需申请的资�
 
 [回到课程](../tech-stack/cloud-native/docker.md) · 一次看似丢数据的容器升级
 
+[动手重现实验](../tech-stack/cloud-native/docker.md#workshop) · [进入项目答辩](../tech-stack/cloud-native/docker.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -4659,6 +4671,8 @@ OpenStack 可以把服务器、网络和存储组织成可以按需申请的资�
 ### Kubernetes
 
 [回到课程](../tech-stack/cloud-native/kubernetes.md) · 扩到三份副本，收银入口仍然超时
+
+[动手重现实验](../tech-stack/cloud-native/kubernetes.md#workshop) · [进入项目答辩](../tech-stack/cloud-native/kubernetes.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -5078,6 +5092,8 @@ Tomcat 能接收网页请求，把它们交给 Java 程序处理。我们先看�
 
 [回到课程](../tech-stack/middleware-application-platform/websphere.md) · 从一次 EAR 更新失败划清修复边界
 
+[动手重现实验](../tech-stack/middleware-application-platform/websphere.md#workshop) · [进入项目答辩](../tech-stack/middleware-application-platform/websphere.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -5392,6 +5408,8 @@ GitLab 里的流水线把测试、打包和发布组织成一份份作业。真�
 
 [回到课程](../tech-stack/automation/maven.md) · 构建成功，为什么线上找不到方法
 
+[动手重现实验](../tech-stack/automation/maven.md#workshop) · [进入项目答辩](../tech-stack/automation/maven.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -5443,6 +5461,8 @@ Java 项目常常会使用别人写好的程序包，这些包叫依赖。别人
 ### n8n
 
 [回到课程](../tech-stack/automation/n8n.md) · 自动化流程里的重复、乱序和失联
+
+[动手重现实验](../tech-stack/automation/n8n.md#workshop) · [进入项目答辩](../tech-stack/automation/n8n.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>

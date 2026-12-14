@@ -102,16 +102,21 @@ export async function readCourses(files) {
 export function interviewBook(courses) {
   const groups = new Map()
   const questions = new Set()
-  for (const { path, title, clinic } of courses) {
+  for (const { path, title, clinic, workshop } of courses) {
     const group = sectionForRoute('/tech-stack/' + path)
     if (!groups.has(group)) groups.set(group, [])
     for (const q of clinic.questions) {
       if (questions.has(q.name)) throw Error('跨课程重复面试题：' + q.name)
       questions.add(q.name)
     }
+    const course = '../tech-stack/' + path
+    const practice = workshop
+      ? '[动手重现实验](' + course + '#workshop) · [进入项目答辩](' + course + '#workshop-interview)'
+      : ''
     groups.get(group).push(join([
       '### ' + title.replace(/(?: 技术栈)?深讲$/, ''),
-      '[回到课程](../tech-stack/' + path + ') · ' + clinic.intro.replace(/^## 模拟面试：/, '').trim(),
+      '[回到课程](' + course + ') · ' + clinic.intro.replace(/^## 模拟面试：/, '').trim(),
+      ...(practice ? [practice] : []),
       '<details>\n<summary>情境与纸笔推演</summary>',
       clinic.start.replace(/^## 第一课：(.+)\n/, '**$1**\n'), '</details>',
       ...answerKey(clinic.questions, 4)

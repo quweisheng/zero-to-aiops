@@ -457,6 +457,19 @@ function DocLayout({ doc, route, onNavigate }: DocLayoutProps) {
   const [html, setHtml] = useState<string | null>(null)
   const [tocItems, setTocItems] = useState<MarkdownHeading[]>([])
 
+  // On a direct link, the browser may have looked for the fragment before
+  // the lazy-loaded article existed. Later in-page clicks stay native.
+  useEffect(() => {
+    if (!html || !window.location.hash) return
+    let id: string
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1))
+    } catch {
+      return
+    }
+    document.getElementById(id)?.scrollIntoView?.()
+  }, [html])
+
   useEffect(() => {
     let cancelled = false
     setHtml(null)
