@@ -11,17 +11,30 @@ export interface MarkdownHeading {
 export async function renderMarkdown(raw: string, currentRoute: string): Promise<string> {
   const renderer = new Renderer()
   const createHeadingId = createHeadingIdFactory()
+  const shortcuts = new Map<string, string>()
+  const course = /^\/tech-stack\/[^/]+\/[^/]+$/.test(currentRoute)
+  const book = currentRoute === '/interview/tech-stack-practice'
 
   renderer.heading = function heading({ tokens, depth }) {
     const text = textFromInlineTokens(tokens)
     const id = createHeadingId(text)
     const content = this.parser.parseInline(tokens)
+    if (depth === 2 && (course || book)) {
+      const label = book ? text
+        : /^(入门实验|基础实验|实验一|最小实验|AIOps 入门实验|入门练习|AIOps 入门项目|Chroma 快速实验|可复现基础实验|零基础本机实验)/.test(text) ? '动手练习'
+        : text.startsWith('实战工作坊：') ? '实战工作坊'
+        : text.startsWith('模拟面试：') ? '模拟面试'
+        : text.includes('独立通关') ? '独立通关' : ''
+      if (label && !shortcuts.has(label)) shortcuts.set(label, id)
+    }
 
     return `<h${depth} id="${escapeHtml(id)}">${content}</h${depth}>`
   }
 
   renderer.link = function link({ href, title, tokens }) {
-    const resolvedHref = markdownLinkToRoute(href, currentRoute)
+    const route = markdownLinkToRoute(href, currentRoute)
+    const resolvedHref = route.startsWith('/') && !route.startsWith('//') && href.includes('.md')
+      ? import.meta.env.BASE_URL + route.slice(1) : route
     const text = this.parser.parseInline(tokens)
     const titleAttribute = title ? ` title="${escapeHtml(title)}"` : ''
     const externalAttributes = /^https?:\/\//.test(resolvedHref)
@@ -37,7 +50,11 @@ export async function renderMarkdown(raw: string, currentRoute: string): Promise
   }
 
   const marked = new Marked({ renderer, gfm: true, breaks: false })
-  return marked.parse(stripBom(raw))
+  const html = await marked.parse(stripBom(raw))
+  if (!shortcuts.size) return html
+  const links = [...shortcuts].map(([label, id]) => `<a href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`)
+  return html.replace('</h1>', () =>
+    '</h1><nav aria-label="本页速查" class="lesson-links">' + links.join(' · ') + '</nav>')
 }
 
 export function extractMarkdownHeadings(raw: string): MarkdownHeading[] {

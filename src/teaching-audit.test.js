@@ -4,7 +4,7 @@ import { inspectTeaching, teachingCoverageStatus } from '../scripts/audit-teachi
 describe('teaching audit counts evidence honestly', () => {
   it('distinguishes incomplete, reached, and empty coverage without claiming runtime verification', () => {
     expect(teachingCoverageStatus(114, 99)).toContain('其余 15 篇')
-    expect(teachingCoverageStatus(114, 114)).toContain('本轮全部文章的万字正文目标已达成')
+    expect(teachingCoverageStatus(114, 114)).toContain('本轮全部文章的四万字正文目标已达成')
     expect(teachingCoverageStatus(114, 114)).toContain('不替代内容审校')
     expect(teachingCoverageStatus(114, 114)).not.toContain('其余')
     expect(teachingCoverageStatus(0, 0)).toContain('不能宣称全站完成')

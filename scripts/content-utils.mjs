@@ -2,6 +2,10 @@ import { relative, sep } from 'node:path'
 
 export const sectionByPrefix = [
   ['/tech-stack/foundation/', '基础工具'],
+  ['/tech-stack/frontend/', '前端开发'],
+  ['/tech-stack/virtualization-private-cloud/', '虚拟化与私有云'],
+  ['/tech-stack/middleware-application-platform/', '中间件与应用平台'],
+  ['/tech-stack/architecture-delivery/', '架构与项目交付'],
   ['/tech-stack/observability/', '可观测性'],
   ['/tech-stack/cloud-native/', '云原生'],
   ['/tech-stack/storage-data-protection/', '存储与数据保护'],

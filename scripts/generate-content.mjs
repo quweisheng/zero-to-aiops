@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { auditTeaching } from './audit-teaching-depth.mjs'
 import { auditTeachingReviews } from './audit-teaching-reviews.mjs'
+import { interviewBook, readCourses, supplementReview } from './course-reader.mjs'
 
 import {
   docImportPath,
@@ -18,14 +19,23 @@ const generatedPath = resolve('src/generated/content-index.ts')
 const searchIndexPath = resolve('public/search-index.json')
 
 // Keep the editorial evidence table consistent with the articles in this build.
-await auditTeaching({ write: true, quiet: true })
+const courseFiles = (await collectMarkdownFiles(resolve('docs/tech-stack')))
+  .filter(file => dirname(file) !== resolve('docs/tech-stack')).sort()
+const courses = await readCourses(courseFiles)
+const review = supplementReview(courses, JSON.parse(await readFile(resolve('docs/clinics/reviews.json'), 'utf8')))
+await writeFile(resolve('docs/tech-stack/clinic-review.md'), review)
+const byFile = new Map(courses.map(course => [course.file, course]))
+await mkdir(resolve('src/generated/lessons'), { recursive: true })
+await Promise.all(courses.map(c => writeFile(resolve('src/generated/lessons', c.id), c.raw)))
+await writeFile(resolve('docs/interview/tech-stack-practice.md'), interviewBook(courses))
+await auditTeaching({ write: true, quiet: true, courses })
 await auditTeachingReviews({ write: true, quiet: true })
 const files = await collectMarkdownFiles(docsDir)
 
 const docs = files
   .filter((file) => !file.includes(`${docsDir}\\superpowers\\`) && !file.includes(`${docsDir}/superpowers/`))
   .map(async (file) => {
-    const raw = await readFile(file, 'utf8')
+    const raw = byFile.get(file)?.raw ?? await readFile(file, 'utf8')
     const path = docImportPath(rootDir, file)
     const route = normalizeDocPath(path)
     const title = extractTitle(raw)
@@ -76,6 +86,7 @@ async function collectMarkdownFiles(dir) {
     entries.map((entry) => {
       const fullPath = join(dir, entry.name)
       if (entry.isDirectory()) {
+        if (['clinics', 'workshops', 'superpowers'].includes(entry.name)) return []
         return collectMarkdownFiles(fullPath)
       }
       return entry.isFile() && entry.name.endsWith('.md') ? [fullPath] : []

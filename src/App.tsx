@@ -318,7 +318,7 @@ function HomePage({ onNavigate }: { onNavigate: (route: string) => void }) {
             从完全零基础开始，跟老师读懂中文知识地图、做实验、学排障，再练习大厂面试中的机制追问和架构取舍。
           </p>
           <p>
-            2026-11-11 全站复评：115 篇技术栈逐篇审读、按问题返工并交叉审校，保留已有合格深度。中文正文均超过万字，代码与输出不计入；实际验证范围与未实跑项目逐篇公开，掌握程度由独立实验和面试追问检验。
+            115 门技术栈都有一堂纸笔第一课。先猜结果，再跟着做实验，最后合上教材答题。卡住时，展开参考答案，看看哪条证据会改变你的判断。
           </p>
           <div className="hero__actions">
             <a
@@ -340,6 +340,16 @@ function HomePage({ onNavigate }: { onNavigate: (route: string) => void }) {
               }}
             >
               查看技术栈
+            </a>
+            <a
+              className="button button--ghost"
+              href={hrefForRoute('/interview/tech-stack-practice')}
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigate('/interview/tech-stack-practice')
+              }}
+            >
+              练习模拟面试
             </a>
             <a
               className="button button--ghost"

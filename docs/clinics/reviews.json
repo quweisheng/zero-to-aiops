@@ -1,0 +1,595 @@
+{
+  "date": "2026-12-14",
+  "items": {
+    "clinics/activemq.md": {
+      "reviewer": "课程编辑",
+      "evidence": "修正投递、建单、确认三列顺序，核对先确认造成丢单与 Classic 重投边界。",
+      "sha256": "f1f5d2d9e943f872c53153153d0e882dd7779e88f43ae1d18e82780368db1161"
+    },
+    "clinics/aiops-loop.md": {
+      "reviewer": "平台组",
+      "evidence": "核对同地区新旧各百笔失败十二、十三不能证明新版独有缺陷，限流后完成量与失败量同时核对。",
+      "sha256": "fcc193f1cdaa6cd80bd3704f8064b98f1adb1c295f2da30d4409330214243e88"
+    },
+    "clinics/aishu-anystorage.md": {
+      "reviewer": "平台组",
+      "evidence": "核对仅接入乙阵列不代表数据已迁移，主机路径冗余与后端数据副本分开判定。",
+      "sha256": "4d72077157d17c16e8553ca6835ed6fc69110d70fe0fa14548938e7ccfa84051"
+    },
+    "clinics/ajax.md": {
+      "reviewer": "基础设施组",
+      "evidence": "复算上海 300 毫秒、北京 900 毫秒，确认完成、错误和加载态都核对当前轮次，204 不强制解码。",
+      "sha256": "0cbde7b621270fc7c3384f2a03fb9f2446afed630da132fcf2ea0df9aae29119"
+    },
+    "clinics/alert-governance.md": {
+      "reviewer": "平台组",
+      "evidence": "复算十次减至两次少八成却漏掉丙；把未提供现场凭据的案例明确改成模拟事件。",
+      "sha256": "83286d307a9ebd6769562f26b62269bba07099db0fe598190605b7de842a6744"
+    },
+    "clinics/alertmanager.md": {
+      "reviewer": "平台组",
+      "evidence": "按服务、服务机房、再加机器名，各得两封、三封、四封，告警身份与通知分组没有混同；抑制考虑了空标签。",
+      "sha256": "d5d410131951c6275c5ec97111a299511b0f2dee919894d66d043bb9a051ad1e"
+    },
+    "clinics/ansible.md": {
+      "reviewer": "数据组",
+      "evidence": "两遍操作验幂等、同处理器多次通知有集中执行限定，失败主机未执行处理器的分支已解释。",
+      "sha256": "96e3de3eebcfc915e34adb5ee69aa6e31e9f99fda1d74579d8781bbbaeb0b35c"
+    },
+    "clinics/apache-pulsar.md": {
+      "reviewer": "课程编辑",
+      "evidence": "两订阅欠七次工作而仅五个编号；九万条按净速度每秒一百五十条消化需十分钟。",
+      "sha256": "508a30d8162533848738d7804567683a14aa511972158b2f621cbcb91d48a22e"
+    },
+    "clinics/architecture-solution-design.md": {
+      "reviewer": "数据组",
+      "evidence": "甲均值 1.4 秒、乙 1.888 秒，达标 90 与 96；失一机房后 2×18<40 的容量边界成立。",
+      "sha256": "c3a45e2a528284949079da98753114391ff307943c4c44224a6fae86001d629f"
+    },
+    "clinics/brocade-6510.md": {
+      "reviewer": "平台组",
+      "evidence": "复算甲端十分钟新增零、乙端新增十，复位和回绕另起基线；未凭接收错误断定单端口损坏。",
+      "sha256": "a4683f40fa3f5e806878acede836f99eb2601abb44a41a81798005829555ecb5"
+    },
+    "clinics/calico.md": {
+      "reviewer": "数据组",
+      "evidence": "8080、9090 入出两端取交集，新增标准允许规则按并集合并，已与 Calico 自定义策略区分。",
+      "sha256": "518f259e7adf12247820de3b6559742b40d40b01c9e698884d286f3db1e2b0a8"
+    },
+    "clinics/ceph.md": {
+      "reviewer": "平台组",
+      "evidence": "核对三十除以三只是理论容量；跨三个主机的放置规则缺一主机时，加现有盘不能补足独立故障域。",
+      "sha256": "09bd5814b9626abf70177b99488c7609cbd23e205c13ee3efa12e0b425c4b1e5"
+    },
+    "clinics/change-management.md": {
+      "reviewer": "平台组",
+      "evidence": "重算两版本整体百分之九与百分之一，按大文件分层都为百分之十；核对变式十八除以九十等于百分之二十。",
+      "sha256": "c3c7ceb33708e84a1fc9e417912cac03e03b69313db7b0465cc6eefd2c133e4d"
+    },
+    "clinics/cicd.md": {
+      "reviewer": "数据组",
+      "evidence": "测试通过与用户读到价格分开取证；同提交不等于同制品，部署互斥外另校验批准目标。",
+      "sha256": "8cae0ab47e8e648b4e96b57da55d73a0de5030d191b704ad7febdfeb4c955866"
+    },
+    "clinics/cilium.md": {
+      "reviewer": "数据组",
+      "evidence": "三张卡按参与身份计算的标签区分两类，不把 Hubble 无记录当成未发包。",
+      "sha256": "bf17e7715b17aeaee13b6b2b51c292c5c7979d97feecdb8e7c885f6e1368a45f"
+    },
+    "clinics/css.md": {
+      "reviewer": "基础设施组",
+      "evidence": "复算 328 整体宽与 border-box 内容宽 272/292；min-width 处理弹性子项不能代替长文本策略。",
+      "sha256": "8c5c8390e51f7acb5d1a148343f5c30e406e46a830685429ef2756a2fae8a63d"
+    },
+    "clinics/dell-emc-vmax.md": {
+      "reviewer": "平台组",
+      "evidence": "复算池余量十格、保留四格、日增两格时三天到预警；检查屏蔽视图及回收不即时的条件。",
+      "sha256": "969fade9e8c89d89bfab286359d1ba8aa9218a0922b47261bcabc1347fd306ed"
+    },
+    "clinics/dell-emc-vplex.md": {
+      "reviewer": "平台组",
+      "evidence": "复算双侧独立支取合计一百四十，明确见证不等于第三份数据，模拟并非设备实际仲裁。",
+      "sha256": "57b75d5c58604a1c066ee22459165e62dc55064dee43f2ca2ef5e76994d808cc"
+    },
+    "clinics/dify.md": {
+      "reviewer": "课程编辑",
+      "evidence": "区分文件入库、检索命中、绑定模型输入和实际引用四个节点，检查依赖回退。",
+      "sha256": "4d5ae19a8b5f064cca88419980d7caecdf58cb22b11f57c5911376a6cbc0ce66"
+    },
+    "clinics/docker-compose.md": {
+      "reviewer": "数据组",
+      "evidence": "宿主 15432 与同一默认网络内的 db:5432 区分准确，健康等待不代替重连。",
+      "sha256": "b0eec1b4c196d1229e60e6188a12d6162bd7bb13100ad50cee0537a6338a2c3a"
+    },
+    "clinics/docker.md": {
+      "reviewer": "数据组",
+      "evidence": "核对停止、移除容器后可写层和卷的不同生命周期，以及新空卷复制默认行为。",
+      "sha256": "5ed4ed0f85e9accebf82fe123fca373a6a84ce592387b6f0a712d0dd42487ed6"
+    },
+    "clinics/elasticsearch.md": {
+      "reviewer": "平台组",
+      "evidence": "逐词核对课堂小写分析器与全文、精确、短语查询差异，默认 match 不保证两词同时满足。",
+      "sha256": "c229720eff851c126fd2e635d340d95458f59eb43fc51d5af4ef8ddcf2fddd43"
+    },
+    "clinics/etcd.md": {
+      "reviewer": "数据组",
+      "evidence": "修订号 18 到 21 可由其他键推进；事务比较与写入原子，历史压缩后需重建快照。",
+      "sha256": "172ceb6ca421b6a68dd50a11f63c51b2709748e487859ab0fed40dac0de8fca7"
+    },
+    "clinics/fastapi.md": {
+      "reviewer": "课程编辑",
+      "evidence": "四组输入仅甲合格；核对非空和非负的额外限制以及固定路径被动态路由先匹配。",
+      "sha256": "73ab68749b25a089879fe3290735b4749828f5a6a8279e0ebd38a7214b27ad21"
+    },
+    "clinics/fastdfs.md": {
+      "reviewer": "平台组",
+      "evidence": "核对本地只读且无回源假设下第二秒甲有乙无、第五秒乙可读；业务登记与上传确认拆分核验。",
+      "sha256": "afcfcd97eee415ebcc99b8f02decd63f914e1b8f9eb6b1a29150edfb62c734d7"
+    },
+    "clinics/flink.md": {
+      "reviewer": "课程编辑",
+      "evidence": "按左闭右开窗口排除整点记录，校对迟到后的总值二不能再加初值一。",
+      "sha256": "2d43e84a60916396d77da8ff58adcfdbed65f407855b153e1338479bd687766f"
+    },
+    "clinics/fusionsphere.md": {
+      "reviewer": "平台组",
+      "evidence": "核对部分预约成功不能证明三主机全正常；按单一宿主容量，六和八不能合并承载需求十的虚拟机。",
+      "sha256": "444102c262b0664546eed4c43c689e975a3ea372dd62b35280676eb4beba7d5e"
+    },
+    "clinics/git.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核对当前提交、暂存区、工作区的 10/30/60 快照与普通提交后 30/30/60；两种 diff 的比较范围一致。",
+      "sha256": "341b7a6cfc55da4c80f7321c928af855cf0a09ac73ccecd8f385087ae68040e9"
+    },
+    "clinics/github-actions.md": {
+      "reviewer": "数据组",
+      "evidence": "needs 只定义依赖，制品才负责文件交接；核实部署提交后仍需页面和索引标记。",
+      "sha256": "10ba10c1472338e5d9287765692d1e19ee6f83448d1dd413ae22ae4f58e98b8f"
+    },
+    "clinics/github.md": {
+      "reviewer": "基础设施组",
+      "evidence": "检查丙虽构建成功但待批准，访客仍见甲的三段推导；回退授权和同环境互斥没有被误当成提交顺序。",
+      "sha256": "c3a412a4e341d19f88f7812a04f3c72f6f38795e475e4f00ee6ba90c1c3cc082"
+    },
+    "clinics/gitlab.md": {
+      "reviewer": "数据组",
+      "evidence": "同一 Runner 必须具备全部标签；needs 制品来源和跨项目资源锁边界未混用。",
+      "sha256": "da56dc81c04b56a80d0e914755fff50d01763e3db0e13738cbcbd6065145a642"
+    },
+    "clinics/golang.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核查三人只接一份后无缓冲仍两人等待；容量一最多再放一份，取消与发送同时就绪无优先承诺。",
+      "sha256": "dee528a062e6414fc1d50c070d3597486af6303ced3799fd54d8ee00e4664042"
+    },
+    "clinics/grafana.md": {
+      "reviewer": "平台组",
+      "evidence": "核对零点八与八十两种百分比显示单位；四点末值八十、均值九十五与按请求量加权不同。",
+      "sha256": "c78e0515978239717165e020398ab49cfc2a1f908c93c1f820824001a0755b90"
+    },
+    "clinics/hadoop.md": {
+      "reviewer": "课程编辑",
+      "evidence": "复算三块和三百块的三份内容均为九百 MiB，补全 HDFS 原名。",
+      "sha256": "261a8db8fbeffeddcd68cdd8911d128e8a586a81cd8cb0b5260f44e238eb1d8d"
+    },
+    "clinics/harbor.md": {
+      "reviewer": "数据组",
+      "evidence": "追查 stable 移动与实际运行摘要，区分多平台索引和单平台清单；回收前有回退保护。",
+      "sha256": "024aa50ab925a7bb7253ee545da95061b4f60e96e9737fabf2d7bd1cde7121d9"
+    },
+    "clinics/hawq.md": {
+      "reviewer": "课程编辑",
+      "evidence": "七十秒由最慢执行单元决定，均分只作理想假设；核对搬运和老系统迁移边界。",
+      "sha256": "ca2b268deaa79c9c0da0e090409c383f748889d2560a94e4dc205bb74d06a760"
+    },
+    "clinics/hbase.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对键范围以字节排序、时间定宽的前提，四桶查找成本与同一设备热写的反例成立。",
+      "sha256": "5ddd2b374df802b9dc3c7611d6584c522327403710e9864bc7a3faf33ee36624"
+    },
+    "clinics/helm.md": {
+      "reviewer": "数据组",
+      "evidence": "首次安装的命令行覆盖到 2，硬编码模板不引用参数；回滚产生新修订，不假定旧数据库仍兼容。",
+      "sha256": "0a5e29df8ef312beef97addfc563881242908bbabe2ab6f2fb59d3d49e604cce"
+    },
+    "clinics/hive.md": {
+      "reviewer": "课程编辑",
+      "evidence": "让标题和三十个目录的题面一致，检查按到达日和按发生日筛选的差异。",
+      "sha256": "2272755b445f5010840790f8b7c4e1c9835bab5cc4d995da417acf2c633cc9f8"
+    },
+    "clinics/html.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核查原生表单仅有第一项进入，禁用与只读不同；id 不等于 name，重复键用 getAll。",
+      "sha256": "e94c34c6f5257f99f926f6abd08ebe0ff43f835a5606039fc0f5ce90de282f4f"
+    },
+    "clinics/huawei-oceanstor.md": {
+      "reviewer": "平台组",
+      "evidence": "区分卷标称容量和文件系统可用空间，复算余两格，明确不能将反向缩容视作通用回退。",
+      "sha256": "71578f18dff39a8d622fda33b48d5b7dd0b624b0ceb555828f9e7a4537c549fd"
+    },
+    "clinics/ibm-storage.md": {
+      "reviewer": "平台组",
+      "evidence": "按十进制复算传输两小时、准备及核验五十分钟，预计八点五十分交付；明确产品家族边界。",
+      "sha256": "179f4d87ad253f0b12ff72e7164d5745bc9bcb7698f263cb8397238e4673e464"
+    },
+    "clinics/incident-response.md": {
+      "reviewer": "平台组",
+      "evidence": "验算西区九百容量承接七百加四百会超两百，最初十次抽测不可推到所有用户。",
+      "sha256": "a21f3b2896e115b43ecb58a999eb013c3a689f5925831e39e44b4de0aa00e66e"
+    },
+    "clinics/istio.md": {
+      "reviewer": "数据组",
+      "evidence": "十个样本两次命中新版本，40/1000 与 40/10000 的错误率口径可复算。",
+      "sha256": "7bd5e9e7b8b71f147d83a43f3a09d89aa6a9bf8e0fd4a5cb7dbd9b1dd4713d7b"
+    },
+    "clinics/it-project-management-pmp.md": {
+      "reviewer": "数据组",
+      "evidence": "关键路径 3+4+2=9 天，五天并行工作留两天浮动；区分审批风险与逾期问题。",
+      "sha256": "6b95082613e68906718da47b9531916565c62567e23896f33b6e3996a64a6e33"
+    },
+    "clinics/java.md": {
+      "reviewer": "基础设施组",
+      "evidence": "复算 2 个常设线程、3 个队列位和 6 个临时线程，共容纳 11 单，第 12 单拒绝；净积压每分钟 120 单。",
+      "sha256": "e7c1db44e191a2cbc1fb7240c055c72e31bdb67454405d39d88ef8cfe727708f"
+    },
+    "clinics/javascript.md": {
+      "reviewer": "基础设施组",
+      "evidence": "确认 Promise.all 快速拒绝不自动取消其他任务，补明固定 15 秒耗时与 10 秒轮询最多并行两个，不能据此推出无限积压。",
+      "sha256": "a02e0c0b2334afe00de99f606cdc5eef96683bc8ebc7f612610ed18d98ce4188"
+    },
+    "clinics/jenkins.md": {
+      "reviewer": "数据组",
+      "evidence": "单签名槽决定 9:20 完成；每小时 12 次各十分钟，目标 70% 占用需至少 3 个位置。",
+      "sha256": "2afb153d4c340d0a5660d825a64e2d9730639ab257be3234a5d1c92110b44c2a"
+    },
+    "clinics/jumpserver.md": {
+      "reviewer": "平台组",
+      "evidence": "核对十点零八分两会话重叠，不能仅凭共享目标账号归因；权限到期时区分既有连接与新连接。",
+      "sha256": "9ab6a648cacd4ffd72754a40c80fb60b2cfe576b697678f2e23aedfa3793ea8b"
+    },
+    "clinics/kafka.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对读取到六、连续落库到四时下一安全位置是五，外部写库不受消息事务自动保护。",
+      "sha256": "c8fcf8a4ecccaeae5e9f2b25e47ee009c8e3c9cbff8ace3c96c1094cc6fd7271"
+    },
+    "clinics/kubeflow.md": {
+      "reviewer": "数据组",
+      "evidence": "四十分钟比两秒为 1200 倍，识别缓存复用不等于训练提速；四卡分散不等于同机两卡。",
+      "sha256": "aac1f26b6c5b694fe228bffa38edfa645277ee935d8c714b33c4d8de8706cbc0"
+    },
+    "clinics/kubernetes.md": {
+      "reviewer": "数据组",
+      "evidence": "标签选中两份、常规可用一份；三份单机 40 笔剩两份仅 80，无法承接 90。",
+      "sha256": "d952bb7ad1fbad82e3915f543ae0a1c6e43892c6b2ddd5791f44daee6ee5733e"
+    },
+    "clinics/kubesphere.md": {
+      "reviewer": "数据组",
+      "evidence": "界面空列表按集群、身份和筛选范围验证；区分缺指标与零错误，未要求借用同事账号。",
+      "sha256": "0c53181113c469b680fb6481de74ac0189c3344eefad1f30c513fb56437d3ab4"
+    },
+    "clinics/kvm.md": {
+      "reviewer": "平台组",
+      "evidence": "核对四核无额外硬件线程时八个并发需求需排队；热迁移的脏页产生速率和有效传输速度比较有条件限定。",
+      "sha256": "61e669ceb6889041cca94b1928bf180287d4a2e149e9fbfd367025ec8e809b7d"
+    },
+    "clinics/langchain.md": {
+      "reviewer": "课程编辑",
+      "evidence": "对照双候选工单的澄清条件、工具回执配对以及限轮终止，不将工具成功等同于答案有效。",
+      "sha256": "5942a708ce282f6d8ab7430a16ccb700c56186f52170f3881ad33475ec3b88f1"
+    },
+    "clinics/langgraph.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核实动态中断恢复会重新进入节点，发送和等待分开仍有外部动作与记账间隙。",
+      "sha256": "80f2ac9dadfba7f7de55f226e2ebfeb529d081ba06a2d734b24509cfa01430bf"
+    },
+    "clinics/linux.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核对文件名、打开引用和链接数三者；df 统计整个文件系统而 du 限定目录，差值不当成泄漏量。",
+      "sha256": "f7f4b2b85503c616e102e0e47a52ce850cc35465acf1db075941597096fcef64"
+    },
+    "clinics/llm-openai.md": {
+      "reviewer": "课程编辑",
+      "evidence": "确认函数调用请求不等于工具执行，按调用标识匹配，检查结构约束和事实验证的差别。",
+      "sha256": "7eeeb0e78bc3bcfcdadd6edf52eb2d850102cbf28725f366a21c673503faed7d"
+    },
+    "clinics/loki.md": {
+      "reviewer": "平台组",
+      "evidence": "核对分流数三、四和一万零四，限定时间选稳定标签再筛正文；历史标签不会随采集配置回退自动改写。",
+      "sha256": "5c4ef52b6134e81dd8ee705a48f87e3b146e238e81d3dba45a444f2965a2f749"
+    },
+    "clinics/machine-learning.md": {
+      "reviewer": "课程编辑",
+      "evidence": "复算百分之四十精确率、百分之八十召回率和二百六十分钟加权成本。",
+      "sha256": "c883e6b30f7f20e9844add4b0ab64c8dcf79b2d4a33419a16acef32aaa6b1b81"
+    },
+    "clinics/markdown.md": {
+      "reviewer": "基础设施组",
+      "evidence": "检查外层四个反引号容纳三个内层反引号、起始围栏缺失影响标题解析，区分正文索引和目录。",
+      "sha256": "14c23fff979f4a37d85bf8c88aac16ad933bac2600cbb75f424194a46e2599eb"
+    },
+    "clinics/maven.md": {
+      "reviewer": "数据组",
+      "evidence": "等标识同作用域前提下，二层近于三层；依赖仲裁、打包结果和运行时类来源分开排查。",
+      "sha256": "570d7c3360c2ca7cdc2da6fedb478de6634dcd364f050571f724ba65e0637b23"
+    },
+    "clinics/microservices.md": {
+      "reviewer": "数据组",
+      "evidence": "最多 3×3=9 次调用，不能推定九次扣减；2 秒总预算扣除 700 毫秒后剩 1300 毫秒。",
+      "sha256": "2678a64bd702f0aabc4a4770d467c87068351b4168866fe0f9078c62d619099b"
+    },
+    "clinics/mlps.md": {
+      "reviewer": "平台组",
+      "evidence": "核对三份凭据中仅一台符合当日条件；明确该内部统计不代表正式测评或法定周期。",
+      "sha256": "865ec1a34f799fa9ed99aceeb07db10cd65186c0db8f485c2e9c24450aaca190"
+    },
+    "clinics/mongodb.md": {
+      "reviewer": "课程编辑",
+      "evidence": "复核单文档原子更新与旧值覆盖差别，版本条件应与更新同一次执行。",
+      "sha256": "f814b98f33969b1c919e8b17e1430999658a36c8a28cdf4cec344d382f7bbd6e"
+    },
+    "clinics/mysql-sql.md": {
+      "reviewer": "课程编辑",
+      "evidence": "检查服务在前的联合索引适用条件以及时间相同时需稳定次序，计划估计未当实测。",
+      "sha256": "786dda626b9164c9b35557f3bd54d955d72e4af1a6d856fce7642b45e21833cf"
+    },
+    "clinics/n8n.md": {
+      "reviewer": "数据组",
+      "evidence": "三次送达只开一张工单；同事件的恢复不能被去重掉，旧消息不应重新打开。",
+      "sha256": "41b8ba89cc543ed3195fc66ae68f70f213a100824fb4b40d836c0430b4eb9856"
+    },
+    "clinics/networking.md": {
+      "reviewer": "基础设施组",
+      "evidence": "把含混的首字节描述改成响应开始，明确不代表下载完成；20、60、140、740 相减得到 20、40、80、600。",
+      "sha256": "279d23dac36ca7dd2bdff2e504cd9d7e93e6f06275e4db387fe1196f4661056d"
+    },
+    "clinics/nexus-repository.md": {
+      "reviewer": "数据组",
+      "evidence": "外网中断按客户端本地、托管、代理缓存区分可用性，回收前核查依赖和恢复。",
+      "sha256": "7eabf55f1d4b39293956b60d531c0b3a2909c7de1bc6e59e4a68d5abfaf7b8da"
+    },
+    "clinics/nginx-ingress.md": {
+      "reviewer": "数据组",
+      "evidence": "限定 location 前缀且无变量/改写，对 proxy_pass 带 URI 与不带 URI 的路径结果复算。",
+      "sha256": "c64c79ae7859c55022be81665325908cda2dedcf7b3ed1d3bbf086cb13e9c179"
+    },
+    "clinics/ollama.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对三十亿纳秒等于三秒，六十词元两次生成速度相同、总时长差在装载。",
+      "sha256": "08188c481361273af732cbc58980d24517346fe26170d3ee723f269e92dba284"
+    },
+    "clinics/openstack.md": {
+      "reviewer": "平台组",
+      "evidence": "甲缺内存乙缺网络，单节点无法落位；核对调度职责与端口、卷残留先查归属再处理。",
+      "sha256": "37d22640c4b27edf372c80e12da11bba986a59850f0fa9c73c470cd224062d1b"
+    },
+    "clinics/opentelemetry.md": {
+      "reviewer": "平台组",
+      "evidence": "核对五秒、三秒、一秒嵌套时长不可相加，父子标识传播与导出缺失分层，采样不等于总量。",
+      "sha256": "3ebb31ea6668dca7711e758c3d34e84f49bfd77a2bc068de2b72ac8cefbcfb70"
+    },
+    "clinics/oracle.md": {
+      "reviewer": "课程编辑",
+      "evidence": "同一语句快照合计一百，跨语句可拼出一百一十；区分撤销与重做记录。",
+      "sha256": "078e997d761f5c751c1e2c8682ac73880b04b0bc5c16d7990138d06dd258f250"
+    },
+    "clinics/pandas.md": {
+      "reviewer": "课程编辑",
+      "evidence": "补出缺失标记与完整对照式，复算四行按分组及列计数后为二、已知耗时均值约五点三三。",
+      "sha256": "62187b68413c7aba566e805a73a1ce2160ef12f4fc8268ba9805cff572f40b7e"
+    },
+    "clinics/postgresql.md": {
+      "reviewer": "课程编辑",
+      "evidence": "区分按语句与同事务快照，清理后空间可复用不等于文件立即缩小。",
+      "sha256": "84dee7642ebd471d36c8ef0fd192eabc2050d2708ed61362a11c013214577b60"
+    },
+    "clinics/prometheus.md": {
+      "reviewer": "平台组",
+      "evidence": "按指定重启点复算甲十四乙三十共四十四，先逐序列求速率再聚合，可见重置和未采集部分分开。",
+      "sha256": "39031d607b05a50223207636f46753cb5b6b443f89844ca9be90b2334dbc0d2b"
+    },
+    "clinics/python.md": {
+      "reviewer": "基础设施组",
+      "evidence": "检查字符串“订单中心”会被按四个元素遍历，空列表 all 返回真需另查非空，逐行解析限于整行记录格式。",
+      "sha256": "94f8e8cb27a2ad4553bce89aadc95316cf2cf09be1528572ad6075e925c4ad91"
+    },
+    "clinics/pytorch.md": {
+      "reviewer": "课程编辑",
+      "evidence": "明确系数为一的求导点，复算梯度负十六、两种步长损失零点六四和七百八十四。",
+      "sha256": "49457de6c69a37634a83f11ae25612bcbc47b27d49c2e3eacf66cbf27c7e5069"
+    },
+    "clinics/rabbitmq.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对不可路由的消息也可能获得发布确认，已投递未确认与待投递分别统计。",
+      "sha256": "1b1311a4d8076f300f8fdba3d722c88201cce09846b5c5792d2862385f5f7d65"
+    },
+    "clinics/rag.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对正式环境手册撤销后应拒答，六除以八的前提明确限定命中集合。",
+      "sha256": "8c067ea191b8af3ab488c76a6fc8c1bf2628b06d6a71268ae19b427b8c19672b"
+    },
+    "clinics/rancher.md": {
+      "reviewer": "数据组",
+      "evidence": "总调度与下游业务可独立，连接配置可能仍经同一代理，管理备份不代表业务恢复。",
+      "sha256": "c4f2862456e936ebae6cb2ea01337e110933d8266d6e264086b98c3f2229254b"
+    },
+    "clinics/rca.md": {
+      "reviewer": "平台组",
+      "evidence": "检查九点五十八分已有异常时十点发布不能作为初始原因；队列未清与独立依赖异常均有区分证据。",
+      "sha256": "6a2391155cbf0c0df8c55d741e33a82a41fb54e2270bfb1ba99f37b01bbb08f6"
+    },
+    "clinics/react.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核对 key 在同父级配合同类组件识别状态，真正卸载不保留草稿；修正标题“串行”与草稿错位的歧义。",
+      "sha256": "72579fa1a514db5d52d1b9467b0cba5a9b756c260f080f89f674e9433f079ae6"
+    },
+    "clinics/redis.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对先读库后回填可跨过删键重建旧值，两千次每秒与百毫秒窗口推算两百次。",
+      "sha256": "e4c49a6c0df55466fa9f8655c621edfeaad1fb281a3703fc30b522a0b3fd3889"
+    },
+    "clinics/restful-api.md": {
+      "reviewer": "基础设施组",
+      "evidence": "确认 PUT 幂等针对预期效果、POST 需业务去重、202 仅说明已受理；重复登记与重复执行分别处置。",
+      "sha256": "8340eac5dc3a1ba8081b7836c11859472bdcb4a0a802dd328780862c0ae9fb72"
+    },
+    "clinics/runbook-automation.md": {
+      "reviewer": "数据组",
+      "evidence": "题干已修为两次提醒与一次审批；执行前已恢复或未知均不得自动写入。",
+      "sha256": "71f09087c9f32b29ad7f9abab6a076c1e9539514fb9bbf9acf0e293ab9d622ea"
+    },
+    "clinics/runbook.md": {
+      "reviewer": "平台组",
+      "evidence": "复算下游每分钟七十、流入六十，净消退十，三百件至少三十分钟；下游上限五十时停止扩容分支。",
+      "sha256": "508577d707a85837d9716e2b54241a846439de4480b8acbd5598f841a7002641"
+    },
+    "clinics/scikit-learn.md": {
+      "reviewer": "课程编辑",
+      "evidence": "复算训练均值二十和混入未来后的五十；切分隔离按时间而非固定行数。",
+      "sha256": "2a9f1155775525b86a0b83d5bb3bae30f00a5546c60670689ea239a5b087d80a"
+    },
+    "clinics/shell-powershell.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核查大于十的 9/10/11/100 样本，区分 Bash 管道退出与 PowerShell 外部程序退出码。",
+      "sha256": "d218432f0345c0b16b3aa4dcd5df15d2b8ce52b239c5d599a8784f128c8c8540"
+    },
+    "clinics/sli-slo-sla.md": {
+      "reviewer": "平台组",
+      "evidence": "核对两千笔允许两次失败、预算速率二十倍；补清后续三千笔的两条起算分支，分别剩一笔或零笔。",
+      "sha256": "4f782b16b8afd636dc3d72ece74658a4a282202997b903558d545b26b0ce655f"
+    },
+    "clinics/sonarqube.md": {
+      "reviewer": "数据组",
+      "evidence": "上传成功不是质量门通过；9:01 未知，9:05 五个问题超出示例上限两个。",
+      "sha256": "ec24ff26de5b23e9da1dc664d97e411d489a89ed1d4ef22dc78f12d05f0446e3"
+    },
+    "clinics/spark.md": {
+      "reviewer": "课程编辑",
+      "evidence": "复算两张三行表关联产生五行；广播不会消除一对多关系。",
+      "sha256": "a0474fc04beed7a85a042bba418c6addbb60b95d784f751e9be78b9203bacac1"
+    },
+    "clinics/systemd.md": {
+      "reviewer": "基础设施组",
+      "evidence": "复核 After 与 Requires 区别、notify 就绪条件，补全 systemctl daemon-reload 和隔离部署前提，区别重读定义与重启应用。",
+      "sha256": "a68e6537fbc8319154b50a74bfb628e9bb1fb92e86d7e81a8f64f3ed3459c716"
+    },
+    "clinics/tce-data-middleware.md": {
+      "reviewer": "课程编辑",
+      "evidence": "核对跨库版本乱序下全量快照与增量的处理不同，不假定现场已交付具体产品。",
+      "sha256": "36e4fad3fcc6b1df09867d7b50d998b24dc7f3e4eb379f9c258194214a17695c"
+    },
+    "clinics/tce-iaas.md": {
+      "reviewer": "平台组",
+      "evidence": "依交替分发设定六次中三次失败；正常节点每秒五百无法直接承接七百，健康页与真实订单区分明确。",
+      "sha256": "fc8dc7d55997297a6fc0539ca435561cc0b8eb4ee576b069914da329998a00c3"
+    },
+    "clinics/tce-operations-security.md": {
+      "reviewer": "平台组",
+      "evidence": "区分受理、完成和审计事件，补重复记录不能替代丙丁，授权与采集异常均有证据分支。",
+      "sha256": "428720775db1b9b2232be36559ca0b526d8d8521fff07cb513df5ac4822ad5ae"
+    },
+    "clinics/tce-storage.md": {
+      "reviewer": "平台组",
+      "evidence": "检查数据库九点记录与九点十分附件错位，复算十万个对象每秒一百次至少一千秒，未将公有云手册当作私有云实证。",
+      "sha256": "9e9ed5db3dcdc400418026da00235181c9be928ce10394cc5af551e20cf8dbc6"
+    },
+    "clinics/tdsql-mysql.md": {
+      "reviewer": "课程编辑",
+      "evidence": "区分新连接可用、只读重试与提交结果未知，产品切换时间未用普通数据库实验替代。",
+      "sha256": "591c47c2bf83a84eb57da0424bf0609bdb5317ddcc9fe936ceebd89cb4e16ffb"
+    },
+    "clinics/tencent-tce.md": {
+      "reviewer": "平台组",
+      "evidence": "复算单区可用每秒五百而峰值八百缺三百；明确本地备份和异地恢复交付证据不同。",
+      "sha256": "9cab445b454f6de7cea7a99c573aa502817c67a45be6aeb01a6f5ec8209e63c4"
+    },
+    "clinics/tensorflow.md": {
+      "reviewer": "课程编辑",
+      "evidence": "复核预处理三十变为一，重复处理会变成负一点九，核对推理字段顺序。",
+      "sha256": "e78fe70ba780a0d8e486d699434f7b24c8e3ff576f1fb1d23283f2d5263f365e"
+    },
+    "clinics/terraform.md": {
+      "reviewer": "数据组",
+      "evidence": "改资源地址与改输入变量名后果分开；moved 声明应经计划确认，状态恢复不等于数据恢复。",
+      "sha256": "f93870e9608221120689c9ea4b2934ae365adb89bb7f8f5824c125a6410fdba2"
+    },
+    "clinics/tke-on-tce.md": {
+      "reviewer": "数据组",
+      "evidence": "物理机共享失效范围明确；每机两份时失一台剩 80，高于示例 60，未外推存储可用。",
+      "sha256": "814eb426f0931cb6d46aadb106a365b0f46c2dfed446a66deb72703d39206cc1"
+    },
+    "clinics/tomcat.md": {
+      "reviewer": "数据组",
+      "evidence": "一百笔分五批各半秒，末批等待两秒；120 个库连接按四、五实例分成 30、24。",
+      "sha256": "954de047652d9d1b3e6564266881016a71abc1f2dce3954aa4c633b84b72d842"
+    },
+    "clinics/traefik.md": {
+      "reviewer": "数据组",
+      "evidence": "/board 与 /boardroom 前缀反例、去前缀后图片再次发起请求的路径推导自洽。",
+      "sha256": "3af119090269141010a37a165a59d9dd8b97d3cd0b75c4d216f6971a365bb72c"
+    },
+    "clinics/transformer.md": {
+      "reviewer": "课程编辑",
+      "evidence": "加权示例分别得到五和三，区分输入两两匹配规模与端到端耗时。",
+      "sha256": "801215d165e80d250d8302e4738442ede5b913a2c4d74f7f4ed89759f955b98a"
+    },
+    "clinics/typescript.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核查非空字符串“0”为真、as 断言不校验运行时输入；编译穷尽检查不能证明未知服务端状态合法。",
+      "sha256": "b5daea0bc5b9b078d542210a7490a412f2afb652b5a050195728684792a63dba"
+    },
+    "clinics/vector-database.md": {
+      "reviewer": "课程编辑",
+      "evidence": "验证两个点按距离和方向会逆序，四个重合邻居对应前五召回百分之八十。",
+      "sha256": "d7cbfc3e301f16a3584a17f73cea87ff2b747a640e3d86c86976f779f1dd68f2"
+    },
+    "clinics/victoriametrics.md": {
+      "reviewer": "平台组",
+      "evidence": "复算断连积压一万两千、净消退三百需四十秒；将上限五百改为稳定实发五百，使精确时长条件成立。",
+      "sha256": "9fee5cc0de0059c9f6fa53d449bc7b86760706f8ef223b1b596b9f9d4617cb73"
+    },
+    "clinics/vitepress.md": {
+      "reviewer": "基础设施组",
+      "evidence": "核对根目录资源与站点前缀，HTTP 200 也可能返回首页而非脚本，实际地址与响应类型须一起核查。",
+      "sha256": "1814be2303414c1d64cf16c3baec8741985e9c2972d74a67193e68709a960ae5"
+    },
+    "clinics/vsphere.md": {
+      "reviewer": "平台组",
+      "evidence": "核对热迁移不等于断电后重启，两台上限二百、维护期再失去一台仅一百，不能承载一百八十。",
+      "sha256": "d45578068aff8c3846d2f8f488e078ed4d9e3d978a1df31fef9ddb3a1182e655"
+    },
+    "clinics/vue.md": {
+      "reviewer": "基础设施组",
+      "evidence": "复核甲乙甲切换后重复订阅数量为三，区分旧甲与新甲需轮次，异步连接建立之前登记清理。",
+      "sha256": "772366888478cdd5d4f5d88fad0ef6ffc3e3dbd84f93e33f3f48c2ec7ad2ab55"
+    },
+    "clinics/websphere.md": {
+      "reviewer": "数据组",
+      "evidence": "四笔请求版本二一一二，配置同步不能证明运行版本；组成单元冲突未直接建议清理目录。",
+      "sha256": "a4c146ef43beaf7d1bbfb872460defd3e1b3dc31796102c0bf601b1d88a245ad"
+    },
+    "clinics/zabbix.md": {
+      "reviewer": "平台组",
+      "evidence": "逐个核对七次回差状态，严格小于三百与包含三百相差一次；六千项提频后每秒从一百增至六百。",
+      "sha256": "1ec556997eeb28f48febc81434fcb37694e0481d55506857bd5b77718ddd1dd6"
+    },
+    "clinics/zookeeper.md": {
+      "reviewer": "课程编辑",
+      "evidence": "区分断线和会话过期，核对新任期生效前的旧请求风险及四票仍只能损失一票。",
+      "sha256": "acac11557cfdaf0cef1dd63ded44c4b2ac76a250be7e5e33e2b080bbc369af4d"
+    },
+    "workshops/fastdfs.md": {
+      "reviewer": "平台组",
+      "evidence": "独立跑两段 Python 程序及只到甲、来源摘要异常变体，验证事务边界与中止。对照 V6.18.1 源码确认先获取调度连接再选址、同步索引与位移分开；复算每日二百五十二吉字节、追赶六十或九十分钟、缓存省八成请求但只省约二成八字节，澄清九点零四分首次失败时间；未实测真实集群。",
+      "sha256": "b1cdd663d13e6edcfc98fe369216199a7318e20d3bd86ffaafa77dc899f5698f"
+    },
+    "workshops/langchain.md": {
+      "reviewer": "基础设施组",
+      "evidence": "通读 7 站，复算 13/1000、20/1000 边界、误送比例 4/40 和 4/60、高峰 600 项积压；从正文提取三段 Python 在独立环境复跑 4 个判定、2 个工具回执及 20 项样例；澄清复制哪行、还原步骤和查询早于数据收齐 55 秒。模拟结果不代表真实模型或生产闭环。",
+      "sha256": "0a286d77c2f7b999bd082fc2c6ca6c0369dcf6057af8de5aa07ac97d04c54412"
+    },
+    "workshops/websphere.md": {
+      "reviewer": "数据组",
+      "evidence": "独立阅读全文并从 Markdown 提取两段 Python，以 Python 3.12.14 实跑四类制品与五组成员检查，逐行输出符合预期；复核 21:10 最迟决策、节点滚动剩余 56 次/秒与预热后 44 次/秒、组合单元关系未知先停写的依据。未操作实际 WebSphere。",
+      "sha256": "371c1dc4711943e551adcbc9023a3430964f521cdc047bd5daa2a1358a0b6bb9"
+    }
+  }
+}

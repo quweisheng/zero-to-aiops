@@ -22,7 +22,10 @@ export interface LoadedDocPage extends DocPage {
 
 import { generatedDocs } from './generated/content-index'
 
-const docLoaders = import.meta.glob(['../docs/**/*.md', '!../docs/superpowers/**/*.md'], {
+const docLoaders = import.meta.glob([
+  '../docs/**/*.md', '!../docs/superpowers/**/*.md', '!../docs/clinics/**',
+  '!../docs/workshops/**', '!../docs/tech-stack/*/*.md', './generated/lessons/*.md'
+], {
   import: 'default',
   query: '?raw'
 }) as Record<string, () => Promise<string>>
@@ -42,6 +45,7 @@ export const navGroups: NavGroup[] = [
       { text: '精讲写作标准', route: '/tech-stack/writing-standard' },
       { text: '零基础实验准备', route: '/tech-stack/experiment-start' },
       { text: '逐篇评测与返工', route: '/tech-stack/teaching-review' },
+      { text: '第一课与面试题复核', route: '/tech-stack/clinic-review' },
       { text: '老师带学复核', route: '/tech-stack/teaching-coverage' },
       { text: '拆分进度', route: '/tech-stack/progress' }
     ]
@@ -298,6 +302,7 @@ export const navGroups: NavGroup[] = [
     text: '面试',
     items: [
       { text: '面试准备', route: '/interview' },
+      { text: '技术栈模拟面试题与答案', route: '/interview/tech-stack-practice' },
       { text: 'FDE 岗位技术栈', route: '/interview/forward-deployed-engineer-role' },
       { text: 'Kubernetes 平台运维岗位', route: '/interview/kubernetes-platform-operations-role' },
       {
@@ -396,7 +401,7 @@ export async function loadDocByRoute(route: string): Promise<LoadedDocPage | und
     return undefined
   }
 
-  const loadRaw = docLoaders[doc.path]
+  const loadRaw = docLoaders[doc.path.replace(/^\.\.\/docs\/tech-stack\/[^/]+\//, './generated/lessons/')]
   if (!loadRaw) {
     return undefined
   }

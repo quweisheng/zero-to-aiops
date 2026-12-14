@@ -110,6 +110,7 @@ export async function auditTeachingReviews({ root = resolve('docs/tech-stack'), 
     const preserved = rows.filter(row => row.record?.disposition === 'reviewed-preserved').length
     const lines = [
       '# 技术栈逐篇评测与返工记录', '',
+      '> 评测范围：下方签名和结论只对应原教材文件，不涵盖 2026-12 新编的第一课、模拟题、实战工作坊及网页重排。完整课程篇幅见[四万字进度表](./teaching-coverage.md)。', '',
       '依据仓库精讲标准逐篇审校。这里记录正文的具体问题、修订或保留理由，以及第二位审校者结论；不是自动关键词评分，也不表示读者已经掌握或全部真实产品已实跑。篇幅另见[正文统计](./teaching-coverage.md)，评测方法见[写作标准](./writing-standard.md#逐篇评测返工与独立通关)。', '',
       `作者复评日期：${reviewDates.length ? reviewDates.join('、') : '尚无有效记录'}。当前 ${summary.total} 篇：${summary.revised} 篇已有逐篇评测记录，${summary.crossReviewed} 篇当前版本通过正文交叉审校，${summary.pending.length} 篇仍待处理。文章内容变化后旧审校自动失效；版本摘要只统一 UTF-8 文件开头标记及 Windows/Linux 换行，不忽略正文修改。未审校条目不会因字数够长而自动通过。`, '',
       `本轮明确记录的正文处理：${changed} 篇修订，${preserved} 篇复评后保留；未记录处理方式的条目不计入这两个数量。已有合格深度予以保留，不为追求修改数量或篇幅重复填充。`, '',

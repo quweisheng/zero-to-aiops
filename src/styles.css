@@ -891,6 +891,38 @@ h3 {
   scroll-margin-top: 96px;
 }
 
+.markdown-body h4 {
+  margin: 1.6rem 0 0.45rem;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+
+.lesson-links {
+  line-height: 2.1;
+  margin-bottom: 1.5rem;
+}
+
+.lesson-links a {
+  white-space: nowrap;
+}
+
+.markdown-body details {
+  border-left: 3px solid var(--line);
+  padding-left: 1rem;
+}
+
+.markdown-body details[open] {
+  border-color: var(--accent);
+}
+
+.markdown-body summary {
+  cursor: pointer;
+  color: var(--accent-strong);
+  font-weight: 700;
+  padding: 0.45rem 0;
+  margin-bottom: 0.6rem;
+}
+
 .markdown-body h1 {
   margin: 0 0 24px;
   font-size: clamp(2.4rem, 5vw, 4.4rem);

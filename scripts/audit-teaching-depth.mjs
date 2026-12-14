@@ -1,7 +1,8 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { readdir, writeFile } from 'node:fs/promises'
 import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { marked } from 'marked'
+import { readCourses } from './course-reader.mjs'
 
 // 字数是编辑提示，不是内容质量或实验真实性的自动认证。
 export function inspectTeaching(raw) {
@@ -69,24 +70,22 @@ async function walk(dir) {
 }
 
 export function teachingCoverageStatus(total, reached) {
-  const prefix = `当前纳入 ${total} 篇技术栈，${reached} 篇中文正文不少于 10,000 字。`
+  const prefix = `当前纳入 ${total} 篇技术栈，${reached} 篇中文正文不少于 40,000 字。`
   if (total === 0) return `${prefix}当前没有纳入文章，不能宣称全站完成。`
   return reached === total
-    ? `${prefix}本轮全部文章的万字正文目标已达成；篇幅统计不替代内容审校、独立练习或真实环境验证。`
-    : `${prefix}其余 ${total - reached} 篇仍应结合知识深度继续扩写，不能把这一轮修订描述成每篇都已完成万字目标。`
+    ? `${prefix}本轮全部文章的四万字正文目标已达成；篇幅统计不替代内容审校、独立练习或真实环境验证。`
+    : `${prefix}其余 ${total - reached} 篇仍需继续扩写，差额逐篇列在下表。`
 }
 
-export async function auditTeaching({ write = false, quiet = false } = {}) {
+export async function auditTeaching({ write = false, quiet = false, courses } = {}) {
   const root = resolve('docs/tech-stack')
   const files = (await walk(root)).filter(file => relative(root, file).includes('\\') || relative(root, file).includes('/'))
-  const rows = await Promise.all(files.map(async file => {
-    const raw = await readFile(file, 'utf8')
-    const title = raw.replace(/^\uFEFF/, '').match(/^#\s+(.+)$/m)?.[1] || relative(root, file)
-    return { path: relative(root, file).replaceAll('\\', '/'), title, ...inspectTeaching(raw) }
-  }))
+  const rows = (courses ?? await readCourses(files)).map(({ raw, path, title, clinic }) =>
+    ({ path, title, questions: clinic.questions.length,
+      ...inspectTeaching(raw.replaceAll('<summary>查看参考答案与追问</summary>', '')) }))
   rows.sort((a, b) => a.path.localeCompare(b.path))
   if (write) {
-    const count = rows.filter(row => row.chineseProse >= 10000).length
+    const count = rows.filter(row => row.chineseProse >= 40000).length
     const output = [
       '# 全站老师带学修订与篇幅复核',
       '',
@@ -94,20 +93,20 @@ export async function auditTeaching({ write = false, quiet = false } = {}) {
       '',
       teachingCoverageStatus(rows.length, count),
       '',
-      '正文是否通过本轮逐篇评测、发现了什么问题、怎样返工及验证范围，另见[逐篇评测与返工记录](./teaching-review.md)。本表不再承担语义质量评级。',
+      '逐篇统计网站合并后的单篇课程，包含第一课、原教材、新增工作坊和模拟面试。另编的[题库](../interview/tech-stack-practice.md)不重复计入。请分别查阅[原教材评测](./teaching-review.md)和[新增讲义复核](./clinic-review.md)。',
       '',
       `中文正文合计 ${rows.reduce((sum, row) => sum + row.chineseProse, 0).toLocaleString('en-US')} 汉字，${rows.filter(row => row.chineseProse >= 8000).length} 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。`,
       '',
       '“结构线索待复核”是关键词扫描提示：出现对应词语不等于实验已执行；没有对应词语也不必然缺内容。英文图及图内英文分支行分别检查，避免只翻译标题就掩盖下级术语；提示仍需人工区分知识地图、合法命令和样例输出，并检查紧邻正文是否已有准确解释。学习路线、面试模块与模板另按能否指导行动复核，不强行套用万字篇幅。',
       '',
-      '| 技术栈 | 中文正文汉字 | 正文总字符 | 代码与图字符 | 目标差额 | 结构线索待复核 |',
-      '|---|---:|---:|---:|---:|---|',
+      '| 技术栈 | 中文正文汉字 | 正文总字符 | 代码与图字符 | 距四万字 | 新增主问题 | 结构线索待复核 |',
+      '|---|---:|---:|---:|---:|---:|---|',
       ...rows.map(row => {
         const gaps = [!row.teachingClues && '带学语气', !row.foundationClues && '基础实验',
           !row.faultClues && '故障演练', !row.interviewClues && '分层口述',
           row.englishMaps.length > 0 && `英文图 ${row.englishMaps.length} 处`,
           row.englishMapLines.length > 0 && `图内英文行 ${row.englishMapLines.length} 处`].filter(Boolean)
-        return `| [${row.title}](./${row.path}) | ${row.chineseProse.toLocaleString('en-US')} | ${row.proseCharacters.toLocaleString('en-US')} | ${row.codeCharacters.toLocaleString('en-US')} | ${Math.max(0, 10000 - row.chineseProse).toLocaleString('en-US')} | ${gaps.join('、') || '人工复核机制、实验与答案'} |`
+        return `| [${row.title}](./${row.path}) | ${row.chineseProse.toLocaleString('en-US')} | ${row.proseCharacters.toLocaleString('en-US')} | ${row.codeCharacters.toLocaleString('en-US')} | ${Math.max(0, 40000 - row.chineseProse).toLocaleString('en-US')} | ${row.questions} | ${gaps.join('、') || '人工复核机制、实验与答案'} |`
       }),
       '',
       '## 学生怎么自测',
@@ -118,6 +117,8 @@ export async function auditTeaching({ write = false, quiet = false } = {}) {
     await writeFile(resolve(root, 'teaching-coverage.md'), output, 'utf8')
   }
   const summary = { total: rows.length, atLeast10000: rows.filter(row => row.chineseProse >= 10000).length,
+    atLeast40000: rows.filter(row => row.chineseProse >= 40000).length,
+    below40000: rows.filter(row => row.chineseProse < 40000).map(row => ({ path: row.path, chineseProse: row.chineseProse })),
     below10000: rows.filter(row => row.chineseProse < 10000).map(row => ({ path: row.path, chineseProse: row.chineseProse })),
     englishMaps: rows.filter(row => row.englishMaps.length).map(row => ({ path: row.path, maps: row.englishMaps })),
     englishMapLines: rows.filter(row => row.englishMapLines.length).map(row => ({ path: row.path, lines: row.englishMapLines })),

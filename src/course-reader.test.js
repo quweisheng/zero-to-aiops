@@ -1,0 +1,63 @@
+import { readFileSync } from 'node:fs'
+import { basename } from 'node:path'
+import { marked } from 'marked'
+import { describe, expect, it } from 'vitest'
+import { composeLesson, parseClinic, supplementReview } from '../scripts/course-reader.mjs'
+import { articleDigest } from '../scripts/audit-teaching-reviews.mjs'
+import { docs, loadDocByRoute } from './content'
+import { renderMarkdown } from './markdown'
+
+const courses = docs.filter(d => /^\/tech-stack\/[^/]+\/[^/]+$/.test(d.route))
+const code = raw => marked.lexer(raw).filter(t => t.type === 'code').map(t => t.text).sort()
+
+describe('课程和面试题使用同一份讲义', () => {
+  it('keeps every original fenced example, with the interview before the final task', async () => {
+    expect(courses.length).toBeGreaterThanOrEqual(115)
+    const search = new Map(JSON.parse(readFileSync('public/search-index.json', 'utf8')).map(d => [d.route, d.text]))
+    for (const doc of courses) {
+      const base = readFileSync(doc.path.slice(3), 'utf8')
+      const { raw } = await loadDocByRoute(doc.route)
+      const clinic = parseClinic(readFileSync('docs/clinics/' + basename(doc.path), 'utf8'))
+      const plain = composeLesson(base, clinic)
+      expect(code(plain), doc.route).toEqual(code(base))
+      expect(raw.split('\n')[2], doc.route).toMatch(/^## 第一课：/)
+      const sections = marked.lexer(raw).filter(t => t.type === 'heading' && t.depth === 2).map(t => t.text)
+      const interview = sections.findIndex(title => title.startsWith('模拟面试：'))
+      expect(interview, doc.route).toBeGreaterThan(0)
+      expect(sections.findIndex(title => title.includes('独立通关')), doc.route).toBeGreaterThan(interview)
+      if (doc.route.startsWith('/tech-stack/frontend/')) {
+        expect(raw.indexOf('## 基础实验'), doc.route).toBeLessThan(raw.indexOf('## 进阶故障实验'))
+      }
+      expect(search.get(doc.route), doc.route).toContain('模拟面试：')
+      const html = await renderMarkdown(raw, doc.route)
+      const nav = html.match(/<nav aria-label="本页速查"[^>]*>(.*?)<\/nav>/)?.[1]
+      for (const title of ['动手练习', '模拟面试', '独立通关']) expect(nav, doc.route).toContain(title)
+      for (const [, id] of nav.matchAll(/href="#([^"]+)"/g)) expect(html.includes('id="' + id + '"'), doc.route).toBe(true)
+      expect(html.match(/<summary>查看参考答案与追问<\/summary>/g), doc.route).toHaveLength(clinic.questions.length)
+    }
+  }, 60000)
+
+  it('contains one scenario per course and independently expandable answers', async () => {
+    const book = await loadDocByRoute('/interview/tech-stack-practice')
+    const html = await renderMarkdown(book.raw, book.route)
+    const dom = new DOMParser().parseFromString(html, 'text/html')
+    expect(dom.querySelectorAll('h3')).toHaveLength(courses.length)
+    expect(dom.querySelectorAll('h4').length).toBeGreaterThanOrEqual(courses.length * 3)
+    const targets = [...dom.links].filter(a => a.textContent === '回到课程').map(a => a.getAttribute('href'))
+    expect(targets.sort()).toEqual(courses.map(c => c.route).sort())
+    for (const q of dom.querySelectorAll('h4')) {
+      const solution = q.nextElementSibling
+      expect(solution.tagName).toBe('DETAILS')
+      expect(solution.open).toBe(false)
+      expect(solution.textContent).toContain('参考答案')
+      expect(solution.textContent).toContain('追问')
+    }
+  }, 15000)
+
+  it('does not silently reuse a review after edits or accept a missing answer', () => {
+    const before = readFileSync('docs/clinics/git.md', 'utf8')
+    expect(() => parseClinic(before.replace('**追问**', '追问'))).toThrow(/追问/)
+    const items = { 'clinics/git.md': { reviewer: '同伴', evidence: '暂存快照', sha256: articleDigest(before) } }
+    expect(() => supplementReview([{ id: 'git.md', supplement: before + '变更' }], { items })).toThrow(/交叉核对/)
+  })
+})

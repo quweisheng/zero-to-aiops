@@ -2,131 +2,131 @@
 
 这张表来自实际文章内容，帮助你看到每篇的篇幅和继续补强的方向。正文汉字数排除代码、终端输出和文字图；英文术语不折算成汉字。数字达到目标只说明篇幅，不证明内容已经掌握或通过人工终审。
 
-当前纳入 115 篇技术栈，115 篇中文正文不少于 10,000 字。本轮全部文章的万字正文目标已达成；篇幅统计不替代内容审校、独立练习或真实环境验证。
+当前纳入 115 篇技术栈，3 篇中文正文不少于 40,000 字。其余 112 篇仍需继续扩写，差额逐篇列在下表。
 
-正文是否通过本轮逐篇评测、发现了什么问题、怎样返工及验证范围，另见[逐篇评测与返工记录](./teaching-review.md)。本表不再承担语义质量评级。
+逐篇统计网站合并后的单篇课程，包含第一课、原教材、新增工作坊和模拟面试。另编的[题库](../interview/tech-stack-practice.md)不重复计入。请分别查阅[原教材评测](./teaching-review.md)和[新增讲义复核](./clinic-review.md)。
 
-中文正文合计 1,492,350 汉字，115 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。
+中文正文合计 1,649,346 汉字，115 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。
 
 “结构线索待复核”是关键词扫描提示：出现对应词语不等于实验已执行；没有对应词语也不必然缺内容。英文图及图内英文分支行分别检查，避免只翻译标题就掩盖下级术语；提示仍需人工区分知识地图、合法命令和样例输出，并检查紧邻正文是否已有准确解释。学习路线、面试模块与模板另按能否指导行动复核，不强行套用万字篇幅。
 
-| 技术栈 | 中文正文汉字 | 正文总字符 | 代码与图字符 | 目标差额 | 结构线索待复核 |
-|---|---:|---:|---:|---:|---|
-| [系统架构与技术方案设计深讲](./architecture-delivery/architecture-solution-design.md) | 11,088 | 13,315 | 1,667 | 0 | 人工复核机制、实验与答案 |
-| [IT 项目管理 / PMP 深讲](./architecture-delivery/it-project-management-pmp.md) | 14,864 | 19,296 | 6,552 | 0 | 人工复核机制、实验与答案 |
-| [Ansible](./automation/ansible.md) | 12,068 | 18,557 | 17,567 | 0 | 人工复核机制、实验与答案 |
-| [CI/CD](./automation/cicd.md) | 11,545 | 18,219 | 11,647 | 0 | 人工复核机制、实验与答案 |
-| [GitHub Actions](./automation/github-actions.md) | 11,734 | 20,238 | 19,839 | 0 | 人工复核机制、实验与答案 |
-| [GitLab 与 GitLab CI/CD 深讲](./automation/gitlab.md) | 11,490 | 15,259 | 2,855 | 0 | 人工复核机制、实验与答案 |
-| [Jenkins 技术栈深讲](./automation/jenkins.md) | 13,731 | 27,099 | 11,367 | 0 | 人工复核机制、实验与答案 |
-| [Apache Maven 技术栈深讲](./automation/maven.md) | 19,506 | 28,523 | 20,059 | 0 | 人工复核机制、实验与答案 |
-| [n8n 技术栈深讲](./automation/n8n.md) | 20,000 | 37,404 | 17,258 | 0 | 人工复核机制、实验与答案 |
-| [Nexus Repository 深讲](./automation/nexus-repository.md) | 11,365 | 14,509 | 3,614 | 0 | 人工复核机制、实验与答案 |
-| [Runbook Automation](./automation/runbook-automation.md) | 12,116 | 18,579 | 17,854 | 0 | 人工复核机制、实验与答案 |
-| [SonarQube 技术栈深讲](./automation/sonarqube.md) | 11,325 | 17,470 | 8,627 | 0 | 人工复核机制、实验与答案 |
-| [Terraform](./automation/terraform.md) | 11,674 | 18,718 | 10,209 | 0 | 人工复核机制、实验与答案 |
-| [Calico 深讲](./cloud-native/calico.md) | 11,405 | 18,413 | 8,163 | 0 | 人工复核机制、实验与答案 |
-| [Cilium 深讲](./cloud-native/cilium.md) | 11,562 | 20,197 | 8,942 | 0 | 人工复核机制、实验与答案 |
-| [Docker Compose 精讲](./cloud-native/docker-compose.md) | 11,312 | 18,382 | 15,974 | 0 | 人工复核机制、实验与答案 |
-| [Docker](./cloud-native/docker.md) | 12,517 | 20,204 | 14,581 | 0 | 人工复核机制、实验与答案 |
-| [etcd 深讲](./cloud-native/etcd.md) | 11,410 | 16,766 | 9,445 | 0 | 人工复核机制、实验与答案 |
-| [Harbor 深讲](./cloud-native/harbor.md) | 11,373 | 16,977 | 6,404 | 0 | 人工复核机制、实验与答案 |
-| [Helm](./cloud-native/helm.md) | 11,763 | 20,222 | 19,696 | 0 | 人工复核机制、实验与答案 |
-| [Istio 深讲](./cloud-native/istio.md) | 11,336 | 16,520 | 6,861 | 0 | 人工复核机制、实验与答案 |
-| [Kubeflow 技术栈深讲](./cloud-native/kubeflow.md) | 17,626 | 35,808 | 21,753 | 0 | 人工复核机制、实验与答案 |
-| [Kubernetes](./cloud-native/kubernetes.md) | 18,196 | 39,506 | 29,722 | 0 | 人工复核机制、实验与答案 |
-| [KubeSphere 深讲](./cloud-native/kubesphere.md) | 11,094 | 16,253 | 4,981 | 0 | 人工复核机制、实验与答案 |
-| [微服务深讲](./cloud-native/microservices.md) | 11,661 | 19,051 | 22,330 | 0 | 人工复核机制、实验与答案 |
-| [NGINX / Ingress / Gateway API](./cloud-native/nginx-ingress.md) | 11,375 | 20,752 | 20,189 | 0 | 人工复核机制、实验与答案 |
-| [Rancher 深讲](./cloud-native/rancher.md) | 11,173 | 16,908 | 4,863 | 0 | 人工复核机制、实验与答案 |
-| [TKE on TCE 技术栈深讲](./cloud-native/tke-on-tce.md) | 11,251 | 15,376 | 4,160 | 0 | 人工复核机制、实验与答案 |
-| [Traefik 技术栈深讲](./cloud-native/traefik.md) | 15,269 | 32,483 | 27,482 | 0 | 人工复核机制、实验与答案 |
-| [Apache ActiveMQ 技术栈深讲：Classic 与 Artemis](./data-ai/activemq.md) | 12,904 | 22,758 | 8,615 | 0 | 人工复核机制、实验与答案 |
-| [Apache Pulsar 技术栈深讲](./data-ai/apache-pulsar.md) | 12,027 | 15,789 | 4,697 | 0 | 人工复核机制、实验与答案 |
-| [Dify 技术栈深讲](./data-ai/dify.md) | 18,566 | 27,688 | 17,179 | 0 | 人工复核机制、实验与答案 |
-| [FastAPI](./data-ai/fastapi.md) | 13,103 | 18,592 | 27,727 | 0 | 人工复核机制、实验与答案 |
-| [Apache Flink 深讲](./data-ai/flink.md) | 11,974 | 17,960 | 8,958 | 0 | 人工复核机制、实验与答案 |
-| [Apache Hadoop 深讲](./data-ai/hadoop.md) | 15,214 | 31,519 | 13,678 | 0 | 人工复核机制、实验与答案 |
-| [Apache HAWQ 存量运维与迁移深讲](./data-ai/hawq.md) | 12,180 | 16,954 | 5,671 | 0 | 人工复核机制、实验与答案 |
-| [Apache HBase 深讲](./data-ai/hbase.md) | 11,945 | 17,855 | 7,507 | 0 | 人工复核机制、实验与答案 |
-| [Apache Hive 深讲](./data-ai/hive.md) | 12,625 | 17,403 | 5,922 | 0 | 人工复核机制、实验与答案 |
-| [Kafka](./data-ai/kafka.md) | 11,727 | 17,473 | 15,387 | 0 | 人工复核机制、实验与答案 |
-| [LangChain 技术栈深讲](./data-ai/langchain.md) | 19,275 | 34,491 | 25,469 | 0 | 人工复核机制、实验与答案 |
-| [LangGraph](./data-ai/langgraph.md) | 12,172 | 17,107 | 11,759 | 0 | 人工复核机制、实验与答案 |
-| [LLM / OpenAI API](./data-ai/llm-openai.md) | 12,681 | 16,869 | 24,343 | 0 | 人工复核机制、实验与答案 |
-| [机器学习](./data-ai/machine-learning.md) | 11,717 | 14,164 | 8,275 | 0 | 人工复核机制、实验与答案 |
-| [MongoDB 技术栈深讲](./data-ai/mongodb.md) | 11,722 | 17,574 | 12,521 | 0 | 人工复核机制、实验与答案 |
-| [MySQL / SQL](./data-ai/mysql-sql.md) | 12,898 | 17,850 | 21,392 | 0 | 人工复核机制、实验与答案 |
-| [Ollama 技术栈深讲](./data-ai/ollama.md) | 18,509 | 27,984 | 27,330 | 0 | 人工复核机制、实验与答案 |
-| [Oracle Database 深讲](./data-ai/oracle.md) | 12,672 | 20,729 | 7,647 | 0 | 人工复核机制、实验与答案 |
-| [pandas](./data-ai/pandas.md) | 11,719 | 15,920 | 18,410 | 0 | 人工复核机制、实验与答案 |
-| [PostgreSQL 深讲](./data-ai/postgresql.md) | 12,214 | 15,738 | 6,042 | 0 | 人工复核机制、实验与答案 |
-| [PyTorch 技术栈深讲](./data-ai/pytorch.md) | 18,409 | 29,250 | 32,452 | 0 | 人工复核机制、实验与答案 |
-| [RabbitMQ 深讲](./data-ai/rabbitmq.md) | 17,959 | 25,542 | 21,185 | 0 | 人工复核机制、实验与答案 |
-| [RAG](./data-ai/rag.md) | 11,822 | 15,927 | 16,819 | 0 | 人工复核机制、实验与答案 |
-| [Redis](./data-ai/redis.md) | 14,491 | 20,613 | 12,832 | 0 | 人工复核机制、实验与答案 |
-| [scikit-learn](./data-ai/scikit-learn.md) | 11,798 | 16,065 | 15,229 | 0 | 人工复核机制、实验与答案 |
-| [Apache Spark 深讲](./data-ai/spark.md) | 12,903 | 19,121 | 6,380 | 0 | 人工复核机制、实验与答案 |
-| [Tencent TCE 数据库、缓存、消息与数据平台技术地图](./data-ai/tce-data-middleware.md) | 11,250 | 14,228 | 4,521 | 0 | 人工复核机制、实验与答案 |
-| [Tencent TDSQL-C MySQL 技术栈深讲](./data-ai/tdsql-mysql.md) | 11,011 | 13,551 | 4,470 | 0 | 人工复核机制、实验与答案 |
-| [TensorFlow 深讲](./data-ai/tensorflow.md) | 12,148 | 19,592 | 20,104 | 0 | 人工复核机制、实验与答案 |
-| [Transformer 技术栈深讲](./data-ai/transformer.md) | 17,289 | 27,860 | 14,855 | 0 | 人工复核机制、实验与答案 |
-| [向量数据库](./data-ai/vector-database.md) | 11,990 | 17,005 | 15,813 | 0 | 人工复核机制、实验与答案 |
-| [Apache ZooKeeper 深讲](./data-ai/zookeeper.md) | 13,766 | 17,775 | 6,022 | 0 | 人工复核机制、实验与答案 |
-| [Git 深讲](./foundation/git.md) | 11,026 | 14,496 | 7,982 | 0 | 人工复核机制、实验与答案 |
-| [GitHub](./foundation/github.md) | 11,022 | 17,563 | 7,257 | 0 | 人工复核机制、实验与答案 |
-| [Go（Golang）深讲](./foundation/golang.md) | 14,903 | 27,982 | 26,685 | 0 | 人工复核机制、实验与答案 |
-| [Java 技术栈深讲](./foundation/java.md) | 18,818 | 31,333 | 22,782 | 0 | 人工复核机制、实验与答案 |
-| [Linux 深讲](./foundation/linux.md) | 10,983 | 14,572 | 7,114 | 0 | 人工复核机制、实验与答案 |
-| [Markdown](./foundation/markdown.md) | 11,136 | 14,943 | 6,065 | 0 | 人工复核机制、实验与答案 |
-| [网络基础](./foundation/networking.md) | 11,512 | 16,944 | 11,291 | 0 | 人工复核机制、实验与答案 |
-| [Python](./foundation/python.md) | 11,921 | 16,114 | 20,296 | 0 | 人工复核机制、实验与答案 |
-| [RESTful API 技术栈深讲](./foundation/restful-api.md) | 17,259 | 23,220 | 22,469 | 0 | 人工复核机制、实验与答案 |
-| [Shell / PowerShell](./foundation/shell-powershell.md) | 11,376 | 15,955 | 11,754 | 0 | 人工复核机制、实验与答案 |
-| [systemd](./foundation/systemd.md) | 11,947 | 18,186 | 20,426 | 0 | 英文图 1 处、图内英文行 2 处 |
-| [VitePress](./foundation/vitepress.md) | 11,207 | 15,956 | 9,352 | 0 | 人工复核机制、实验与答案 |
-| [Ajax 技术栈深讲](./frontend/ajax.md) | 11,202 | 15,816 | 9,377 | 0 | 人工复核机制、实验与答案 |
-| [CSS 技术栈深讲](./frontend/css.md) | 11,163 | 15,098 | 7,324 | 0 | 人工复核机制、实验与答案 |
-| [HTML 技术栈深讲](./frontend/html.md) | 11,118 | 14,698 | 6,940 | 0 | 人工复核机制、实验与答案 |
-| [JavaScript 技术栈深讲](./frontend/javascript.md) | 11,384 | 15,303 | 8,279 | 0 | 人工复核机制、实验与答案 |
-| [React 技术栈深讲](./frontend/react.md) | 11,249 | 18,584 | 7,614 | 0 | 人工复核机制、实验与答案 |
-| [TypeScript 技术栈深讲](./frontend/typescript.md) | 11,054 | 14,986 | 13,330 | 0 | 人工复核机制、实验与答案 |
-| [Vue 技术栈深讲](./frontend/vue.md) | 10,857 | 16,504 | 9,566 | 0 | 人工复核机制、实验与答案 |
-| [Apache Tomcat 技术栈深讲](./middleware-application-platform/tomcat.md) | 13,767 | 22,050 | 14,943 | 0 | 人工复核机制、实验与答案 |
-| [IBM WebSphere 技术栈深讲](./middleware-application-platform/websphere.md) | 21,145 | 37,407 | 19,729 | 0 | 人工复核机制、实验与答案 |
-| [Alertmanager](./observability/alertmanager.md) | 12,920 | 20,467 | 15,858 | 0 | 人工复核机制、实验与答案 |
-| [Elasticsearch](./observability/elasticsearch.md) | 14,798 | 21,876 | 17,788 | 0 | 人工复核机制、实验与答案 |
-| [Grafana 精讲](./observability/grafana.md) | 12,622 | 21,550 | 9,587 | 0 | 人工复核机制、实验与答案 |
-| [Grafana Loki](./observability/loki.md) | 12,671 | 18,890 | 10,595 | 0 | 人工复核机制、实验与答案 |
-| [OpenTelemetry](./observability/opentelemetry.md) | 13,594 | 22,905 | 12,818 | 0 | 人工复核机制、实验与答案 |
-| [Prometheus 精讲](./observability/prometheus.md) | 12,697 | 19,464 | 17,003 | 0 | 人工复核机制、实验与答案 |
-| [VictoriaMetrics](./observability/victoriametrics.md) | 15,217 | 19,776 | 7,456 | 0 | 人工复核机制、实验与答案 |
-| [Zabbix 深讲](./observability/zabbix.md) | 14,340 | 22,923 | 11,955 | 0 | 人工复核机制、实验与答案 |
-| [JumpServer 技术栈深讲](./security-compliance/jumpserver.md) | 16,248 | 23,117 | 8,386 | 0 | 人工复核机制、实验与答案 |
-| [网络安全等级保护（等保 2.0）深讲](./security-compliance/mlps.md) | 15,781 | 18,677 | 6,541 | 0 | 人工复核机制、实验与答案 |
-| [AIOps 闭环](./sre-aiops/aiops-loop.md) | 12,132 | 15,850 | 5,608 | 0 | 人工复核机制、实验与答案 |
-| [告警治理](./sre-aiops/alert-governance.md) | 12,003 | 15,778 | 5,116 | 0 | 人工复核机制、实验与答案 |
-| [变更管理](./sre-aiops/change-management.md) | 11,822 | 14,413 | 4,638 | 0 | 人工复核机制、实验与答案 |
-| [事件响应](./sre-aiops/incident-response.md) | 11,591 | 14,342 | 4,609 | 0 | 人工复核机制、实验与答案 |
-| [RCA 根因分析](./sre-aiops/rca.md) | 11,848 | 14,956 | 4,629 | 0 | 人工复核机制、实验与答案 |
-| [Runbook](./sre-aiops/runbook.md) | 12,541 | 15,430 | 6,663 | 0 | 人工复核机制、实验与答案 |
-| [SLI / SLO / SLA](./sre-aiops/sli-slo-sla.md) | 11,473 | 14,867 | 5,427 | 0 | 人工复核机制、实验与答案 |
-| [爱数 AnyStorage 深讲](./storage-data-protection/aishu-anystorage.md) | 11,660 | 17,054 | 8,103 | 0 | 人工复核机制、实验与答案 |
-| [Brocade 6510 光纤交换机深讲](./storage-data-protection/brocade-6510.md) | 10,496 | 17,166 | 7,229 | 0 | 人工复核机制、实验与答案 |
-| [Ceph 深讲](./storage-data-protection/ceph.md) | 11,367 | 19,283 | 10,548 | 0 | 人工复核机制、实验与答案 |
-| [Dell EMC VMAX 深讲](./storage-data-protection/dell-emc-vmax.md) | 10,955 | 16,914 | 6,617 | 0 | 人工复核机制、实验与答案 |
-| [Dell EMC VPLEX 深讲](./storage-data-protection/dell-emc-vplex.md) | 10,607 | 16,024 | 7,158 | 0 | 人工复核机制、实验与答案 |
-| [FastDFS 深讲](./storage-data-protection/fastdfs.md) | 20,466 | 24,641 | 7,620 | 0 | 人工复核机制、实验与答案 |
-| [华为 OceanStor 深讲](./storage-data-protection/huawei-oceanstor.md) | 11,949 | 18,821 | 8,553 | 0 | 人工复核机制、实验与答案 |
-| [IBM Storage 深讲](./storage-data-protection/ibm-storage.md) | 11,654 | 18,462 | 10,312 | 0 | 人工复核机制、实验与答案 |
-| [Tencent TCE 存储与数据保护技术栈深讲](./storage-data-protection/tce-storage.md) | 11,131 | 13,641 | 782 | 0 | 人工复核机制、实验与答案 |
-| [华为 FusionSphere / FusionCompute 技术栈深讲](./virtualization-private-cloud/fusionsphere.md) | 11,821 | 15,616 | 2,764 | 0 | 人工复核机制、实验与答案 |
-| [KVM 虚拟化深讲](./virtualization-private-cloud/kvm.md) | 15,754 | 23,642 | 16,204 | 0 | 人工复核机制、实验与答案 |
-| [OpenStack 深讲](./virtualization-private-cloud/openstack.md) | 11,225 | 14,918 | 4,604 | 0 | 人工复核机制、实验与答案 |
-| [Tencent TCE IaaS 技术栈深讲](./virtualization-private-cloud/tce-iaas.md) | 11,153 | 14,400 | 3,836 | 0 | 人工复核机制、实验与答案 |
-| [Tencent TCE 运营、运维与安全技术栈深讲](./virtualization-private-cloud/tce-operations-security.md) | 11,050 | 13,113 | 1,744 | 0 | 人工复核机制、实验与答案 |
-| [腾讯专有云 TCE 全栈技术地图](./virtualization-private-cloud/tencent-tce.md) | 11,307 | 15,161 | 3,292 | 0 | 人工复核机制、实验与答案 |
-| [VMware vSphere 深讲](./virtualization-private-cloud/vsphere.md) | 13,899 | 23,875 | 10,604 | 0 | 人工复核机制、实验与答案 |
+| 技术栈 | 中文正文汉字 | 正文总字符 | 代码与图字符 | 距四万字 | 新增主问题 | 结构线索待复核 |
+|---|---:|---:|---:|---:|---:|---|
+| [系统架构与技术方案设计深讲](./architecture-delivery/architecture-solution-design.md) | 11,927 | 14,252 | 1,667 | 28,073 | 3 | 人工复核机制、实验与答案 |
+| [IT 项目管理 / PMP 深讲](./architecture-delivery/it-project-management-pmp.md) | 15,714 | 20,253 | 6,552 | 24,286 | 3 | 人工复核机制、实验与答案 |
+| [Ansible](./automation/ansible.md) | 12,904 | 19,503 | 17,614 | 27,096 | 3 | 人工复核机制、实验与答案 |
+| [CI/CD](./automation/cicd.md) | 12,394 | 19,221 | 11,647 | 27,606 | 3 | 人工复核机制、实验与答案 |
+| [GitHub Actions](./automation/github-actions.md) | 12,570 | 21,206 | 19,859 | 27,430 | 3 | 人工复核机制、实验与答案 |
+| [GitLab 与 GitLab CI/CD 深讲](./automation/gitlab.md) | 12,324 | 16,222 | 2,882 | 27,676 | 3 | 人工复核机制、实验与答案 |
+| [Jenkins 技术栈深讲](./automation/jenkins.md) | 14,598 | 28,076 | 11,367 | 25,402 | 3 | 人工复核机制、实验与答案 |
+| [Apache Maven 技术栈深讲](./automation/maven.md) | 20,340 | 29,473 | 20,098 | 19,660 | 3 | 人工复核机制、实验与答案 |
+| [n8n 技术栈深讲](./automation/n8n.md) | 20,849 | 38,369 | 17,258 | 19,151 | 3 | 人工复核机制、实验与答案 |
+| [Nexus Repository 深讲](./automation/nexus-repository.md) | 12,217 | 15,459 | 3,614 | 27,783 | 3 | 人工复核机制、实验与答案 |
+| [Runbook Automation](./automation/runbook-automation.md) | 12,993 | 19,562 | 17,854 | 27,007 | 3 | 人工复核机制、实验与答案 |
+| [SonarQube 技术栈深讲](./automation/sonarqube.md) | 12,173 | 18,422 | 8,627 | 27,827 | 3 | 人工复核机制、实验与答案 |
+| [Terraform](./automation/terraform.md) | 12,538 | 19,685 | 10,234 | 27,462 | 3 | 人工复核机制、实验与答案 |
+| [Calico 深讲](./cloud-native/calico.md) | 12,306 | 19,453 | 8,163 | 27,694 | 3 | 人工复核机制、实验与答案 |
+| [Cilium 深讲](./cloud-native/cilium.md) | 12,449 | 21,227 | 8,942 | 27,551 | 3 | 人工复核机制、实验与答案 |
+| [Docker Compose 精讲](./cloud-native/docker-compose.md) | 12,179 | 19,368 | 16,070 | 27,821 | 3 | 人工复核机制、实验与答案 |
+| [Docker](./cloud-native/docker.md) | 13,399 | 21,195 | 14,635 | 26,601 | 3 | 人工复核机制、实验与答案 |
+| [etcd 深讲](./cloud-native/etcd.md) | 12,291 | 17,759 | 9,457 | 27,709 | 3 | 人工复核机制、实验与答案 |
+| [Harbor 深讲](./cloud-native/harbor.md) | 12,233 | 17,937 | 6,416 | 27,767 | 3 | 人工复核机制、实验与答案 |
+| [Helm](./cloud-native/helm.md) | 12,606 | 21,189 | 19,728 | 27,394 | 3 | 人工复核机制、实验与答案 |
+| [Istio 深讲](./cloud-native/istio.md) | 12,186 | 17,517 | 6,861 | 27,814 | 3 | 人工复核机制、实验与答案 |
+| [Kubeflow 技术栈深讲](./cloud-native/kubeflow.md) | 18,520 | 36,828 | 21,753 | 21,480 | 3 | 人工复核机制、实验与答案 |
+| [Kubernetes](./cloud-native/kubernetes.md) | 19,084 | 40,558 | 29,722 | 20,916 | 3 | 人工复核机制、实验与答案 |
+| [KubeSphere 深讲](./cloud-native/kubesphere.md) | 11,935 | 17,219 | 4,981 | 28,065 | 3 | 人工复核机制、实验与答案 |
+| [微服务深讲](./cloud-native/microservices.md) | 12,512 | 19,999 | 22,330 | 27,488 | 3 | 人工复核机制、实验与答案 |
+| [NGINX / Ingress / Gateway API](./cloud-native/nginx-ingress.md) | 12,155 | 21,662 | 20,335 | 27,845 | 3 | 人工复核机制、实验与答案 |
+| [Rancher 深讲](./cloud-native/rancher.md) | 12,011 | 17,877 | 4,863 | 27,989 | 3 | 人工复核机制、实验与答案 |
+| [TKE on TCE 技术栈深讲](./cloud-native/tke-on-tce.md) | 12,147 | 16,380 | 4,160 | 27,853 | 3 | 人工复核机制、实验与答案 |
+| [Traefik 技术栈深讲](./cloud-native/traefik.md) | 16,062 | 33,393 | 27,603 | 23,938 | 3 | 人工复核机制、实验与答案 |
+| [Apache ActiveMQ 技术栈深讲：Classic 与 Artemis](./data-ai/activemq.md) | 13,763 | 23,756 | 8,615 | 26,237 | 3 | 人工复核机制、实验与答案 |
+| [Apache Pulsar 技术栈深讲](./data-ai/apache-pulsar.md) | 12,853 | 16,727 | 4,697 | 27,147 | 3 | 人工复核机制、实验与答案 |
+| [Dify 技术栈深讲](./data-ai/dify.md) | 19,415 | 28,630 | 17,179 | 20,585 | 3 | 人工复核机制、实验与答案 |
+| [FastAPI](./data-ai/fastapi.md) | 13,934 | 19,533 | 27,736 | 26,066 | 3 | 人工复核机制、实验与答案 |
+| [Apache Flink 深讲](./data-ai/flink.md) | 12,792 | 18,909 | 8,958 | 27,208 | 3 | 人工复核机制、实验与答案 |
+| [Apache Hadoop 深讲](./data-ai/hadoop.md) | 16,006 | 32,480 | 13,678 | 23,994 | 3 | 人工复核机制、实验与答案 |
+| [Apache HAWQ 存量运维与迁移深讲](./data-ai/hawq.md) | 13,030 | 17,910 | 5,671 | 26,970 | 3 | 人工复核机制、实验与答案 |
+| [Apache HBase 深讲](./data-ai/hbase.md) | 12,760 | 18,757 | 7,515 | 27,240 | 3 | 人工复核机制、实验与答案 |
+| [Apache Hive 深讲](./data-ai/hive.md) | 13,453 | 18,317 | 5,922 | 26,547 | 3 | 人工复核机制、实验与答案 |
+| [Kafka](./data-ai/kafka.md) | 12,562 | 18,422 | 15,387 | 27,438 | 3 | 人工复核机制、实验与答案 |
+| [LangChain 技术栈深讲](./data-ai/langchain.md) | 40,893 | 58,499 | 35,614 | 0 | 3 | 人工复核机制、实验与答案 |
+| [LangGraph](./data-ai/langgraph.md) | 12,997 | 18,033 | 11,777 | 27,003 | 3 | 人工复核机制、实验与答案 |
+| [LLM / OpenAI API](./data-ai/llm-openai.md) | 13,528 | 17,822 | 24,343 | 26,472 | 3 | 人工复核机制、实验与答案 |
+| [机器学习](./data-ai/machine-learning.md) | 12,560 | 15,094 | 8,275 | 27,440 | 3 | 人工复核机制、实验与答案 |
+| [MongoDB 技术栈深讲](./data-ai/mongodb.md) | 12,571 | 18,521 | 12,521 | 27,429 | 3 | 人工复核机制、实验与答案 |
+| [MySQL / SQL](./data-ai/mysql-sql.md) | 13,750 | 18,804 | 21,399 | 26,250 | 3 | 人工复核机制、实验与答案 |
+| [Ollama 技术栈深讲](./data-ai/ollama.md) | 19,328 | 28,896 | 27,386 | 20,672 | 3 | 人工复核机制、实验与答案 |
+| [Oracle Database 深讲](./data-ai/oracle.md) | 13,523 | 21,688 | 7,656 | 26,477 | 3 | 人工复核机制、实验与答案 |
+| [pandas](./data-ai/pandas.md) | 12,516 | 16,833 | 18,512 | 27,484 | 3 | 人工复核机制、实验与答案 |
+| [PostgreSQL 深讲](./data-ai/postgresql.md) | 13,074 | 16,708 | 6,048 | 26,926 | 3 | 人工复核机制、实验与答案 |
+| [PyTorch 技术栈深讲](./data-ai/pytorch.md) | 19,207 | 30,147 | 32,539 | 20,793 | 3 | 人工复核机制、实验与答案 |
+| [RabbitMQ 深讲](./data-ai/rabbitmq.md) | 18,796 | 26,488 | 21,194 | 21,204 | 3 | 人工复核机制、实验与答案 |
+| [RAG](./data-ai/rag.md) | 12,622 | 16,864 | 16,819 | 27,378 | 3 | 人工复核机制、实验与答案 |
+| [Redis](./data-ai/redis.md) | 15,314 | 21,529 | 12,832 | 24,686 | 3 | 人工复核机制、实验与答案 |
+| [scikit-learn](./data-ai/scikit-learn.md) | 12,632 | 17,001 | 15,249 | 27,368 | 3 | 人工复核机制、实验与答案 |
+| [Apache Spark 深讲](./data-ai/spark.md) | 13,739 | 20,059 | 6,380 | 26,261 | 3 | 人工复核机制、实验与答案 |
+| [Tencent TCE 数据库、缓存、消息与数据平台技术地图](./data-ai/tce-data-middleware.md) | 12,130 | 15,209 | 4,521 | 27,870 | 3 | 人工复核机制、实验与答案 |
+| [Tencent TDSQL-C MySQL 技术栈深讲](./data-ai/tdsql-mysql.md) | 11,861 | 14,529 | 4,470 | 28,139 | 3 | 人工复核机制、实验与答案 |
+| [TensorFlow 深讲](./data-ai/tensorflow.md) | 13,003 | 20,555 | 20,110 | 26,997 | 3 | 人工复核机制、实验与答案 |
+| [Transformer 技术栈深讲](./data-ai/transformer.md) | 18,165 | 28,853 | 14,855 | 21,835 | 3 | 人工复核机制、实验与答案 |
+| [向量数据库](./data-ai/vector-database.md) | 12,825 | 17,926 | 15,828 | 27,175 | 3 | 人工复核机制、实验与答案 |
+| [Apache ZooKeeper 深讲](./data-ai/zookeeper.md) | 14,593 | 18,704 | 6,022 | 25,407 | 3 | 人工复核机制、实验与答案 |
+| [Git 深讲](./foundation/git.md) | 11,821 | 15,429 | 8,140 | 28,179 | 3 | 人工复核机制、实验与答案 |
+| [GitHub](./foundation/github.md) | 11,843 | 18,489 | 7,257 | 28,157 | 3 | 人工复核机制、实验与答案 |
+| [Go（Golang）深讲](./foundation/golang.md) | 15,763 | 28,940 | 26,716 | 24,237 | 3 | 人工复核机制、实验与答案 |
+| [Java 技术栈深讲](./foundation/java.md) | 19,703 | 32,330 | 22,800 | 20,297 | 3 | 人工复核机制、实验与答案 |
+| [Linux 深讲](./foundation/linux.md) | 11,948 | 15,664 | 7,152 | 28,052 | 3 | 人工复核机制、实验与答案 |
+| [Markdown](./foundation/markdown.md) | 11,986 | 15,898 | 6,075 | 28,014 | 3 | 人工复核机制、实验与答案 |
+| [网络基础](./foundation/networking.md) | 12,422 | 17,965 | 11,295 | 27,578 | 3 | 人工复核机制、实验与答案 |
+| [Python](./foundation/python.md) | 12,757 | 17,107 | 20,335 | 27,243 | 3 | 人工复核机制、实验与答案 |
+| [RESTful API 技术栈深讲](./foundation/restful-api.md) | 18,136 | 24,211 | 22,488 | 21,864 | 3 | 人工复核机制、实验与答案 |
+| [Shell / PowerShell](./foundation/shell-powershell.md) | 12,201 | 16,976 | 11,815 | 27,799 | 3 | 人工复核机制、实验与答案 |
+| [systemd](./foundation/systemd.md) | 12,768 | 19,121 | 20,598 | 27,232 | 3 | 英文图 1 处、图内英文行 2 处 |
+| [VitePress](./foundation/vitepress.md) | 12,009 | 16,865 | 9,406 | 27,991 | 3 | 人工复核机制、实验与答案 |
+| [Ajax 技术栈深讲](./frontend/ajax.md) | 12,010 | 16,742 | 9,393 | 27,990 | 3 | 人工复核机制、实验与答案 |
+| [CSS 技术栈深讲](./frontend/css.md) | 11,995 | 16,068 | 7,358 | 28,005 | 3 | 人工复核机制、实验与答案 |
+| [HTML 技术栈深讲](./frontend/html.md) | 11,956 | 15,651 | 6,992 | 28,044 | 3 | 人工复核机制、实验与答案 |
+| [JavaScript 技术栈深讲](./frontend/javascript.md) | 12,285 | 16,320 | 8,308 | 27,715 | 3 | 人工复核机制、实验与答案 |
+| [React 技术栈深讲](./frontend/react.md) | 12,102 | 19,549 | 7,617 | 27,898 | 3 | 人工复核机制、实验与答案 |
+| [TypeScript 技术栈深讲](./frontend/typescript.md) | 11,847 | 15,933 | 13,351 | 28,153 | 3 | 人工复核机制、实验与答案 |
+| [Vue 技术栈深讲](./frontend/vue.md) | 11,722 | 17,470 | 9,603 | 28,278 | 3 | 人工复核机制、实验与答案 |
+| [Apache Tomcat 技术栈深讲](./middleware-application-platform/tomcat.md) | 14,635 | 23,038 | 14,953 | 25,365 | 3 | 人工复核机制、实验与答案 |
+| [IBM WebSphere 技术栈深讲](./middleware-application-platform/websphere.md) | 40,930 | 59,836 | 24,040 | 0 | 3 | 人工复核机制、实验与答案 |
+| [Alertmanager](./observability/alertmanager.md) | 13,771 | 21,442 | 15,897 | 26,229 | 3 | 人工复核机制、实验与答案 |
+| [Elasticsearch](./observability/elasticsearch.md) | 15,674 | 22,872 | 17,864 | 24,326 | 3 | 人工复核机制、实验与答案 |
+| [Grafana 精讲](./observability/grafana.md) | 13,470 | 22,568 | 9,587 | 26,530 | 3 | 人工复核机制、实验与答案 |
+| [Grafana Loki](./observability/loki.md) | 13,522 | 19,842 | 10,649 | 26,478 | 3 | 人工复核机制、实验与答案 |
+| [OpenTelemetry](./observability/opentelemetry.md) | 14,488 | 23,919 | 12,818 | 25,512 | 3 | 人工复核机制、实验与答案 |
+| [Prometheus 精讲](./observability/prometheus.md) | 13,521 | 20,434 | 17,067 | 26,479 | 3 | 人工复核机制、实验与答案 |
+| [VictoriaMetrics](./observability/victoriametrics.md) | 16,066 | 20,778 | 7,463 | 23,934 | 3 | 人工复核机制、实验与答案 |
+| [Zabbix 深讲](./observability/zabbix.md) | 15,176 | 23,923 | 11,963 | 24,824 | 3 | 人工复核机制、实验与答案 |
+| [JumpServer 技术栈深讲](./security-compliance/jumpserver.md) | 17,144 | 24,149 | 8,386 | 22,856 | 3 | 人工复核机制、实验与答案 |
+| [网络安全等级保护（等保 2.0）深讲](./security-compliance/mlps.md) | 16,685 | 19,684 | 6,541 | 23,315 | 3 | 人工复核机制、实验与答案 |
+| [AIOps 闭环](./sre-aiops/aiops-loop.md) | 13,034 | 16,919 | 5,608 | 26,966 | 3 | 人工复核机制、实验与答案 |
+| [告警治理](./sre-aiops/alert-governance.md) | 12,846 | 16,713 | 5,116 | 27,154 | 3 | 人工复核机制、实验与答案 |
+| [变更管理](./sre-aiops/change-management.md) | 12,684 | 15,399 | 4,638 | 27,316 | 3 | 人工复核机制、实验与答案 |
+| [事件响应](./sre-aiops/incident-response.md) | 12,444 | 15,340 | 4,609 | 27,556 | 3 | 人工复核机制、实验与答案 |
+| [RCA 根因分析](./sre-aiops/rca.md) | 12,726 | 15,976 | 4,629 | 27,274 | 3 | 人工复核机制、实验与答案 |
+| [Runbook](./sre-aiops/runbook.md) | 13,400 | 16,416 | 6,663 | 26,600 | 3 | 人工复核机制、实验与答案 |
+| [SLI / SLO / SLA](./sre-aiops/sli-slo-sla.md) | 12,289 | 15,949 | 5,427 | 27,711 | 3 | 人工复核机制、实验与答案 |
+| [爱数 AnyStorage 深讲](./storage-data-protection/aishu-anystorage.md) | 12,513 | 18,031 | 8,103 | 27,487 | 3 | 人工复核机制、实验与答案 |
+| [Brocade 6510 光纤交换机深讲](./storage-data-protection/brocade-6510.md) | 11,321 | 18,134 | 7,229 | 28,679 | 3 | 人工复核机制、实验与答案 |
+| [Ceph 深讲](./storage-data-protection/ceph.md) | 12,234 | 20,246 | 10,548 | 27,766 | 3 | 人工复核机制、实验与答案 |
+| [Dell EMC VMAX 深讲](./storage-data-protection/dell-emc-vmax.md) | 11,802 | 17,888 | 6,617 | 28,198 | 3 | 人工复核机制、实验与答案 |
+| [Dell EMC VPLEX 深讲](./storage-data-protection/dell-emc-vplex.md) | 11,469 | 16,995 | 7,158 | 28,531 | 3 | 人工复核机制、实验与答案 |
+| [FastDFS 深讲](./storage-data-protection/fastdfs.md) | 40,916 | 47,277 | 13,263 | 0 | 3 | 人工复核机制、实验与答案 |
+| [华为 OceanStor 深讲](./storage-data-protection/huawei-oceanstor.md) | 12,792 | 19,818 | 8,553 | 27,208 | 3 | 人工复核机制、实验与答案 |
+| [IBM Storage 深讲](./storage-data-protection/ibm-storage.md) | 12,482 | 19,454 | 10,312 | 27,518 | 3 | 人工复核机制、实验与答案 |
+| [Tencent TCE 存储与数据保护技术栈深讲](./storage-data-protection/tce-storage.md) | 11,988 | 14,628 | 782 | 28,012 | 3 | 人工复核机制、实验与答案 |
+| [华为 FusionSphere / FusionCompute 技术栈深讲](./virtualization-private-cloud/fusionsphere.md) | 12,684 | 16,652 | 2,764 | 27,316 | 3 | 人工复核机制、实验与答案 |
+| [KVM 虚拟化深讲](./virtualization-private-cloud/kvm.md) | 16,583 | 24,632 | 16,209 | 23,417 | 3 | 人工复核机制、实验与答案 |
+| [OpenStack 深讲](./virtualization-private-cloud/openstack.md) | 12,084 | 15,930 | 4,604 | 27,916 | 3 | 人工复核机制、实验与答案 |
+| [Tencent TCE IaaS 技术栈深讲](./virtualization-private-cloud/tce-iaas.md) | 12,036 | 15,410 | 3,836 | 27,964 | 3 | 人工复核机制、实验与答案 |
+| [Tencent TCE 运营、运维与安全技术栈深讲](./virtualization-private-cloud/tce-operations-security.md) | 11,915 | 14,071 | 1,744 | 28,085 | 3 | 人工复核机制、实验与答案 |
+| [腾讯专有云 TCE 全栈技术地图](./virtualization-private-cloud/tencent-tce.md) | 12,167 | 16,140 | 3,292 | 27,833 | 3 | 人工复核机制、实验与答案 |
+| [VMware vSphere 深讲](./virtualization-private-cloud/vsphere.md) | 14,770 | 24,869 | 10,604 | 25,230 | 3 | 人工复核机制、实验与答案 |
 
 ## 学生怎么自测
 

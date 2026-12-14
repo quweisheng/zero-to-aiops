@@ -11,5 +11,6 @@ Thumbs.db
 !.env.example
 *.log
 *.tsbuildinfo
+src/generated/lessons/
 __pycache__/
 *.py[cod]
