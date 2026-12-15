@@ -1,0 +1,222 @@
+[
+  {
+    "from": "- [Go 官方下载]",
+    "to": "- [Go 官方下载：按平台选工具链并核对校验值]",
+    "matches": 1
+  },
+  {
+    "from": "[Go Documentation]",
+    "to": "[官方文档入口（Go Documentation）]",
+    "matches": 1
+  },
+  {
+    "from": "- [Go User Manual](https://go.dev/doc/)",
+    "to": "- [工具链按项目选择版本（Go Toolchains）](https://go.dev/doc/toolchain)",
+    "matches": 1
+  },
+  {
+    "from": "[A Tour of Go]",
+    "to": "[在线语言练习（A Tour of Go）]",
+    "matches": 1
+  },
+  {
+    "from": "[Go Tutorials]",
+    "to": "[分主题小教程（Go Tutorials）]",
+    "matches": 1
+  },
+  {
+    "from": "[Go Language Specification]",
+    "to": "[语言规则与语法（Go Language Specification）]",
+    "matches": 1
+  },
+  {
+    "from": "[Effective Go]",
+    "to": "[习惯写法与示例（Effective Go）]",
+    "matches": 1
+  },
+  {
+    "from": "[Go Modules Reference]",
+    "to": "[模块版本选择（Go Modules Reference）]",
+    "matches": 1
+  },
+  {
+    "from": "[go.mod Reference]",
+    "to": "[模块文件字段（go.mod Reference）]",
+    "matches": 1
+  },
+  {
+    "from": "[Go Command]",
+    "to": "[构建及测试命令（Go Command）]",
+    "matches": 1
+  },
+  {
+    "from": "[Standard Library]",
+    "to": "[标准库索引（Standard Library）]",
+    "matches": 1
+  },
+  {
+    "from": "[The Go Memory Model]",
+    "to": "[并发可见性与顺序（The Go Memory Model）]",
+    "matches": 1
+  },
+  {
+    "from": "[A Guide to the Go Garbage Collector]",
+    "to": "[垃圾回收与资源取舍（A Guide to the Go Garbage Collector）]",
+    "matches": 1
+  },
+  {
+    "from": "[Diagnostics]",
+    "to": "[诊断工具指南（Diagnostics）]",
+    "matches": 1
+  },
+  {
+    "from": "[Data Race Detector]",
+    "to": "[共享数据竞争检测（Data Race Detector）]",
+    "matches": 1
+  },
+  {
+    "from": "[Fuzzing]",
+    "to": "[模糊测试入门（Fuzzing）]",
+    "matches": 1
+  },
+  {
+    "from": "[Go Security Best Practices]",
+    "to": "[依赖与安全维护（Go Security Best Practices）]",
+    "matches": 1
+  },
+  {
+    "from": "- [Go runtime HACKING：G、M、P]",
+    "to": "- [阅读运行时调度实现：工作、线程与调度资源（G、M、P）]",
+    "matches": 1
+  },
+  {
+    "from": "[`net/http`]",
+    "to": "[网页服务端和客户端（`net/http`）]",
+    "matches": 1
+  },
+  {
+    "from": "[`context`]",
+    "to": "[请求控制与取消（`context`）]",
+    "matches": 1
+  },
+  {
+    "from": "[`runtime/metrics`]",
+    "to": "[运行时指标（`runtime/metrics`）]",
+    "matches": 1
+  },
+  {
+    "from": "1. Go 的编译与运行主线是什么？\n2. module、package、GOROOT 和 GOPATH 分别是什么？\n3. go.mod 的 `go` directive 表示什么？\n4. go.sum 是不是传统 lock file？\n5. Go 为什么说所有参数都是值传递？\n6. pointer 一定会逃逸到 heap 吗？\n7. string、`[]byte`、rune 有什么区别？\n8. slice 的 len 和 cap 分别是什么？\n9. append 什么时候影响原 slice？\n10. 子切片为什么可能让大数组不能回收？\n11. map 当前实现与旧版面试答案有什么变化？\n12. map 为什么不能无同步并发读写？\n13. struct embedding 是不是继承？\n14. value receiver 和 pointer receiver 的方法集有什么区别？\n15. interface 的动态类型与动态值是什么？\n16. typed nil 为什么不等于 nil interface？\n17. `%w`、errors.Is 和 errors.As 怎样配合？\n18. defer 的参数什么时候求值？\n19. panic 能否跨 goroutine recover？\n20. unbuffered 和 buffered channel 的同步差异是什么？\n21. nil、open、closed channel 的发送/接收行为是什么？\n22. 为什么通常由 sender 关闭 channel？\n23. select 多个 case 就绪时会怎样？\n24. Mutex、RWMutex、channel、atomic 如何选择？\n25. 什么是 happens-before？\n26. race detector 的能力边界是什么？\n27. G、M、P 分别是什么？\n28. work stealing 和 netpoll 解决什么问题？\n29. GOMAXPROCS 是不是线程数上限？\n30. goroutine stack 为什么可以很小？\n31. 常见 goroutine 泄漏模式有哪些？\n32. 怎样设计 worker pool 背压？\n33. escape analysis 在优化中怎样使用？\n34. Go GC 的标记、barrier 和清扫主线是什么？\n35. GOGC 与 GOMEMLIMIT 有什么区别？\n36. RSS 大于 Go heap 的原因有哪些？\n37. HTTP Client 为什么应该复用？\n38. response body 不关闭会怎样？\n39. graceful shutdown 为什么不只是 Server.Shutdown？\n40. CPU、内存、锁竞争和调度问题各选什么 profile？\n41. benchmark 怎样避免被编译器优化和环境噪声误导？\n42. fuzz、race、vet 和 govulncheck 各解决什么问题？\n43. cgo 对构建和运行带来什么复杂度？\n44. 如何在 Kubernetes 容器中设置 GOMAXPROCS 和 GOMEMLIMIT？\n45. 怎样设计一个高可用 Go AIOps 告警服务？",
+    "to": "按五道一组来练。答完再看解释；若只背下名字，拿告警服务或后面的盘点项目举出一个能让错误说法露馅的反例。\n\n**1. Go 的编译与运行主线是什么？**\n\n工具先根据模块和导入找齐源码，解析、检查类型并生成目标代码，链接依赖和运行时，操作系统再加载程序。运行时完成必要初始化后进入主包入口。构建成功不保证目标系统有它需要的动态库，也不保证运行时能绑定端口。\n\n**2. module、package、GOROOT 和 GOPATH 分别是什么？**\n\n模块是一组共同管理版本的包，包组织一起编译使用的代码。前一个目录变量指工具链和标准库所在位置，后一个在模块模式仍常用于模块缓存与工具安装等默认位置。先看实际环境与当前模块文件，别把源码硬塞进工具安装目录。\n\n**3. go.mod 的 `go` directive 表示什么？**\n\n它表明该模块所要求的最低 Go 版本并影响相应的语言语义。当前工具链能否自动切换还取决于选择策略和环境。进到项目目录后再核对 `go version`，不要拿另一目录里的版本解释这次构建。\n\n**4. go.sum 是不是传统 lock file？**\n\n不是。它记录用过的模块内容或模块声明等对应校验值，帮助核实取得的内容是否一致，并非一份逐项冻结最终依赖选择的清单。版本要求、替换规则和模块选择算法要一起看；还要留意工作区是否改变了解析结果。\n\n**5. Go 为什么说所有参数都是值传递？**\n\n函数得到实参值的一份副本。数字改副本通常不影响原变量，指针复制的是地址，切片复制的是描述，因此仍可能通过副本改到同一块底层内容。解释副作用要问“复制了什么，哪些东西仍共享”。\n\n**6. pointer 一定会逃逸到 heap 吗？**\n\n不一定。编译器分析一个值在当前调用结束后是否仍需要存活，以及是否适合放在当前栈上等条件。传地址本身不是决定依据。先看编译诊断，再按真实调用量量分配变化，不为省一次想象中的分配把程序写得难读。\n\n**7. string、`[]byte`、rune 有什么区别？**\n\n字符串是不可直接改写的字节序列，字节切片可以修改元素，符文是用来表达码点的整数类型别名。字符串长度按字节计，按范围遍历能取到码点和对应起始字节位置。一个人眼看到的字符还可能由几个码点组合。\n\n**8. slice 的 len 和 cap 分别是什么？**\n\n长度是当前能按普通下标访问的元素数，容量是从这个起始位置到所能扩展边界的元素数。做一个长度零、容量四的切片，第一下不能直接写下标零，要先追加或在允许范围内重新切片。\n\n**9. append 什么时候影响原 slice？**\n\n容量够时追加可能复用原来的数组，对其他共享同一位置的切片产生影响。容量不够会取得新的底层数组。调用者自己的切片长度不会因为你在函数里给形参重新赋值而同步增长，所以要接住返回值。\n\n**10. 子切片为什么可能让大数组不能回收？**\n\n小切片仍引用那块底层数组，回收器看它可达，不能因为只读了前十个字节就释放剩下的整块存储。需要长期保存小段时可复制；单纯把切片容量截小通常仍不能切断这个引用。\n\n**11. map 当前实现与旧版面试答案有什么变化？**\n\n语言规范规定可见语义，不保证内部布局。标准运行时从一点二十四起引入基于瑞士表的设计，分组和控制信息帮助快速筛候选，再探测和比较。早期桶与溢出桶的说法要注明版本，更不该把任何布局当成并发保护。\n\n**12. map 为什么不能无同步并发读写？**\n\n普通映射没有提供写入与其他冲突访问之间所需的同步。即便读写的是不同名字，也可能涉及共同的内部结构。按不变量用同一把锁、专人接收后修改或合适的并发容器；只读共享也要先完成安全发布。\n\n**13. struct embedding 是不是继承？**\n\n嵌入是组合，某些字段和方法可以通过外层名字提升访问，不等于另一类语言中的继承和动态覆写。若两个嵌入成员提供了同名且无法确定的选择，明确写出要使用的那一层。\n\n**14. value receiver 和 pointer receiver 的方法集有什么区别？**\n\n普通命名类型的方法集包含值接收者方法，对应指针类型通常还包括指针接收者方法。可取地址的变量调用方法时有些简写能成功，不表示把这个值赋给需要指针方法的接口也行。用编译期赋值检查验证。\n\n**15. interface 的动态类型与动态值是什么？**\n\n接口值可以理解为实际装进来的具体类型和对应值。两个不同实现只要有需要的方法就能交给同一个使用方。接口变量的静态类型没有告诉你里面那份实现是否已经初始化、是否允许并发使用。\n\n**16. typed nil 为什么不等于 nil interface？**\n\n把带类型的空指针交给接口，动态类型仍然是那个具体指针类型，只有值为空。要表达没有错误，明确返回空错误接口，别把一个没有实际对象的错误指针装进去。遇到比较结果反常，先查构造处和动态类型。\n\n**17. `%w`、errors.Is 和 errors.As 怎样配合？**\n\n包装时保留原错误，外层加上下文。按约定类别判断使用前者，想取得特定类型的错误及其字段用后者，并传入合适的目标指针。单用字符串格式打印不会保留可供继续解开的关系，盘点灰架的反例可以验证。\n\n**18. defer 的参数什么时候求值？**\n\n走到延迟调用这行时就求值并保存调用对象与相应参数，真正调用在所属函数返回过程中逆序完成。闭包若在执行时才读取外部变量，看到的可能是后来内容。长循环中不要把每轮资源都拖到整个函数末尾。\n\n**19. panic 能否跨 goroutine recover？**\n\n不能依靠另一段并发工作里的恢复动作拦截本段恐慌。恢复要在发生恐慌的同一段工作中，由合适的延迟函数直接调用。恢复后还得交代当前请求失败、共享状态是否完整和资源怎样处理，并非所有运行时致命错误都可恢复。\n\n**20. unbuffered 和 buffered channel 的同步差异是什么？**\n\n没有缓冲的交接需要发送和接收相遇，有空位的缓冲通道可以先存，直到没有空位才等。发送完成只能按对应的同步规则理解，不能当成消费后的业务操作已经完成。想要处理确认需要另外的协议。\n\n**21. nil、open、closed channel 的发送/接收行为是什么？**\n\n没有初始化的空通道，收发都会一直等，关闭会恐慌。正常开放的通道按有无对方和缓冲空间决定能否前进。关闭后仍能取完已有值，随后立即得到元素零值和假；再发或再次关闭会恐慌。\n\n**22. 为什么通常由 sender 关闭 channel？**\n\n能保证未来没人再发的一方才适合关闭。一个发送者可以在退出前关；多人时让协调者等所有发送者完成，再关结果。接收端不想继续时应通知上游而不是抢先关闭仍有人要写的通道。\n\n**23. select 多个 case 就绪时会怎样？**\n\n多个通信操作都可以继续时，规范要求从可行者中做均匀伪随机选择，没有源码排第一就优先的保证。若业务强调截止时刻，明确哪个位置对结果做最终有效性判断，并测试前后两种时序。\n\n**24. Mutex、RWMutex、channel、atomic 如何选择？**\n\n多项状态要共同变化先看互斥锁。大量读且读区域有合适成本时评估读写锁；需要交接和限制节奏可以用通道。简单计数或经过证明的条件替换可以用原子操作。不要用两个原子字段冒充一次整体更新。\n\n**25. 什么是 happens-before？**\n\n这是用程序内部的顺序和不同工作间的同步关系推导出的先后关系，可以用来解释哪次写在某次读之前得到保证。经过正确的通道交接、锁或等待机制可以建立关系；墙上时钟早几秒和故意休眠都不是替代品。\n\n**26. race detector 的能力边界是什么？**\n\n它在实际执行的路径上检查不符合要求的并发访问。没有覆盖的分支、错误的业务累加、程序互相等待、结果缺行都可能绕过它。把竞争报告和结果断言分别保留，并说明测试平台、输入与轮数。\n\n**27. G、M、P 分别是什么？**\n\n第一项代表待调度的执行工作，第二项可理解为系统线程，第三项是执行普通 Go 代码需要的一组调度资源。工作在阻塞和重新变为可运行时可能换到其他执行位置。这个模型不能推出每个任务都有独占线程。\n\n**28. work stealing 和 netpoll 解决什么问题？**\n\n工作窃取帮助较空闲的执行资源从其他队列分担可运行任务。网络轮询让不少受支持的网络等待不必每条永久占着一条执行线程。它们不会减少实际网络延迟，也不保证每一种外部阻塞调用都有相同行为。\n\n**29. GOMAXPROCS 是不是线程数上限？**\n\n不是。它主要约束同时执行普通 Go 代码的并行规模，系统调用、运行时与外部代码仍可能涉及更多线程。看线程数量增长时先区分等待类型、外部库和锁定线程的行为，别拿这个数字作硬上限。\n\n**30. goroutine stack 为什么可以很小？**\n\n运行时不必一开始就给每条工作承诺一大块固定栈，需要时可以调整。起步成本低不等于没有成本，深调用、栈上的引用、关闭前仍能触及的对象和调度开销会随并发量累积。\n\n**31. 常见 goroutine 泄漏模式有哪些？**\n\n常见有没人接的发送、没有发送也不会关闭的接收、忽略通知的远端调用、忘记解除的等待和永远不退出的后台循环。比较工作量回落前后的栈样本，确认哪个退出条件消失，再补可观测的收尾测试。\n\n**32. 怎样设计 worker pool 背压？**\n\n先限制入口接受量与每项大小，再限制同时工作人数、等待位置和单项时间。满时按合同拒绝、限时等待或转可靠待办，告诉调用者允许不允许再次尝试。记录排队时间、工作中数量、最老任务年龄、拒绝与完成量。\n\n**33. escape analysis 在优化中怎样使用？**\n\n先用真实输入测出分配热点，再看编译器的逃逸与内联诊断解释为什么分配。调整对象生命周期或减少不必要的保留后，在同版本同负载下复测分配和时间。逃逸到堆不是逻辑错误，堆分配少也不一定总体更快。\n\n**34. Go GC 的标记、barrier 和清扫主线是什么？**\n\n在标准运行时的简化模型里，从仍被程序持有的根追踪可达对象；标记期间程序还会改指针，写屏障帮助维护追踪需要的关系；随后回收不可达对象对应空间。并发执行仍有短暂停顿和计算成本。不要把一次回收等同于进程驻留立刻下降。\n\n**35. GOGC 与 GOMEMLIMIT 有什么区别？**\n\n前者主要影响相对的回收目标与空间换计算的取舍，后者给运行时管理的内存一个软目标。限制太紧且存活数据太大时，频繁回收仍不能凭空释放有用对象。先减不必要的长期保留，再考虑调节。\n\n**36. RSS 大于 Go heap 的原因有哪些？**\n\n进程驻留还可能包括栈、运行时元数据、映射内容、外部库使用的内存，以及已经可以复用但尚未交还系统的页。先核对比较的是存活对象、已申请空间还是驻留页，同时观察容器和进程统计，再判断是不是泄漏。\n\n**37. HTTP Client 为什么应该复用？**\n\n复用合适的客户端及底层传输对象，能利用连接池减少反复建连和握手。设置总等待、连接池与空闲边界，完成初始化后不要在并发使用中无协调地改配置。不同信任和代理要求也不能为了复用强行混成一份。\n\n**38. response body 不关闭会怎样？**\n\n资源不能按时释放，尤其会影响一些连接的后续复用。正常拿到响应后安排关闭，按协议和大小上限读取所需内容，同时检查状态和读取错误。面对无限或过大内容，不应为了复用盲目把所有数据读进内存。\n\n**39. graceful shutdown 为什么不只是 Server.Shutdown？**\n\n它处理服务器接收新连接和正常活动连接等收尾，不替你保证内存任务排空、独立协程退出、已经移交的特殊连接或外部写入完成。明确停止接收、登记仍在发送的工作、等消费者和保存结果的次序，超预算时知道怎样留存与恢复。\n\n**40. CPU、内存、锁竞争和调度问题各选什么 profile？**\n\n忙于计算先看处理器样本，保留对象看堆中仍存活的部分，大量临时分配看累计分配。锁持有导致的争用和等待地点分别查互斥和阻塞样本，调度时序用短窗口执行轨迹。先确认相应采样已按需启用，并限制持续时间。\n\n**41. benchmark 怎样避免被编译器优化和环境噪声误导？**\n\n固定工具链、输入、并发与机器条件，排除不属于目标动作的一次性准备，确认循环中真正完成了工作。可用支持版本的 `b.Loop`，比较多轮分布和每次分配；还要核对结果未被优化成别的行为，并用实际路径复验。\n\n**42. fuzz、race、vet 和 govulncheck 各解决什么问题？**\n\n模糊测试让教学函数面对多种输入并检查应保持的规则，竞争检测关注运行中没有同步的冲突访问，静态检查找代码里常见的可疑用法，依赖检查工具辅助维护者判断项目与已公布问题的关系。它们都不能证明业务结果一定正确。\n\n**43. cgo 对构建和运行带来什么复杂度？**\n\n调用外部语言代码会牵涉匹配平台的编译器、链接器、头文件、动态库与运行镜像。跨平台构建尤其要确认目标工具链与库。外部内存、线程及阻塞也可能改变观察结果；不能保证关掉它所有包仍能按原行为工作。\n\n**44. 如何在 Kubernetes 容器中设置 GOMAXPROCS 和 GOMEMLIMIT？**\n\n核查实际工具链、模块语义、默认策略与容器能用的处理资源。并行度按实测节流、吞吐和延迟校准；内存软目标给外部库、映射和峰值留空间。用真实流量回放并对照容器限制事件，不能把宿主核数和硬上限照抄进去。\n\n**45. 怎样设计一个高可用 Go AIOps 告警服务？**\n\n先说清接收确认、允许丢失与重复的边界。入口多实例做校验和限流，重要事件可靠接收后再确认，按业务编号去重，消费有界且可重放。展示积压年龄、拒绝、延迟和保存结果。按单节点失效、慢依赖与升级中断演练，验证回退不重复处理。",
+    "matches": 1
+  },
+  {
+    "from": "当前 Go 1.26 继承 Go 1.24 起的 Swiss Table 实现",
+    "to": "这里以 Go 1.26 系列为例，标准运行时沿用了从 Go 1.24 起的 Swiss Table 设计",
+    "matches": 1
+  },
+  {
+    "from": "1. 从[官方下载页](https://go.dev/dl/)下载 `go1.26.5.windows-amd64.msi` 或符合机器架构的安装包。",
+    "to": "1. 从[官方下载页](https://go.dev/dl/)按操作系统和处理器选择受维护版本的安装包，核对官网列出的文件校验值。`go1.26.5.windows-amd64.msi` 只是帮你认文件名的历史例子，别为了复现截图而降级。已有开发环境时，先在项目目录检查实际工具链。",
+    "matches": 1
+  },
+  {
+    "from": "解析语法和构建 AST",
+    "to": "解析语法和构建 AST（抽象语法树，把源代码表示为有层次的结构）",
+    "matches": 1
+  },
+  {
+    "from": "## GOROOT、GOPATH、GOMODCACHE 和 GOCACHE",
+    "to": "**为什么同一台机器会看见两个版本？** 我在工作目录看到 Go 1.23.5，在本课告警模块里却得到 Go 1.26.0。较新的 Go 启动工具在允许自动选择时会看模块或工作区要求，必要时可能获取另一套工具链。请对照 `go env GOTOOLCHAIN GOMOD GOWORK` 和所在目录的 `go version`，确认你想用的环境，受限网络提前准备获准工具。不要把本机旧版本当成安全建议，也不要为了绕过缺工具的提示随意降低正式项目的最低要求。[官方工具链选择说明](https://go.dev/doc/toolchain)\n\n## GOROOT、GOPATH、GOMODCACHE 和 GOCACHE",
+    "matches": 1
+  },
+  {
+    "from": "type SafeCounter struct {\n\tmu     sync.Mutex\n\tcounts map[string]int\n}\n\nfunc (c *SafeCounter) Inc(service string) {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.counts[service]++\n}",
+    "to": "type SafeCounter struct {\n\tmu     sync.Mutex\n\tcounts map[string]int\n}\n\nfunc (c *SafeCounter) Inc(service string) {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tif c.counts == nil {\n\t\tc.counts = make(map[string]int)\n\t}\n\tc.counts[service]++\n}",
+    "matches": 1
+  },
+  {
+    "from": "临界区应短小，不在持锁时执行不可控网络调用。",
+    "to": "为什么这里连创建账本也放在锁内？`var c SafeCounter` 得到的锁可以用，但里面的映射还没有可写的存储。原来只加锁就写入的版本在这个起点会报 `assignment to entry in nil map`。先检查空值再创建，检查与创建共同受保护，才不会让首次到达的两个人各建一本账。\n\n请用一个独立空模块练习。在 `counter.go` 顶部写 `package counter` 和 `import \"sync\"`，接上刚才的类型与方法；另建 `counter_test.go`，保存下面内容。命令是 `go mod init example.com/counter`、`go test -count=1 .`，环境支持时再执行 `go test -race -count=20 .`。我用故障前的副本复现空映射写入报错，修复后重复二十轮竞争检测通过。八次写完再读取，不能在等待完成前偷偷读一次。\n\n```go\npackage counter\n\nimport (\n\t\"sync\"\n\t\"testing\"\n)\n\nfunc TestZeroCounter(t *testing.T) {\n\tvar c SafeCounter\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 8; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tc.Inc(\"order\")\n\t\t}()\n\t}\n\twg.Wait()\n\tif got := c.counts[\"order\"]; got != 8 {\n\t\tt.Fatalf(\"got %d, want 8\", got)\n\t}\n}\n```\n\n临界区应短小，不在持锁时执行不可控网络调用。",
+    "matches": 1
+  },
+  {
+    "from": "func queryDependency(ctx context.Context, client *http.Client, url string) error {\n\trequest, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"create request: %w\", err)\n\t}\n\n\tresponse, err := client.Do(request)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"call dependency: %w\", err)\n\t}\n\tdefer response.Body.Close()\n\n\treturn nil\n}\n\nctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)\ndefer cancel() // 及时释放 timer 等资源，即使操作提前完成",
+    "to": "func queryDependency(ctx context.Context, client *http.Client, url string) error {\n\trequest, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"create request: %w\", err)\n\t}\n\n\tresponse, err := client.Do(request)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"call dependency: %w\", err)\n\t}\n\tdefer response.Body.Close()\n\n\tif response.StatusCode != http.StatusOK {\n\t\treturn fmt.Errorf(\"unexpected HTTP status: %d\", response.StatusCode)\n\t}\n\tdata, err := io.ReadAll(io.LimitReader(response.Body, 33))\n\tif err != nil {\n\t\treturn fmt.Errorf(\"read health: %w\", err)\n\t}\n\tif len(data) > 32 || strings.TrimSpace(string(data)) != \"ok\" {\n\t\treturn errors.New(\"unexpected health response\")\n\t}\n\treturn nil\n}\n\nfunc checkOnce(client *http.Client, url string) error {\n\tctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)\n\tdefer cancel()\n\treturn queryDependency(ctx, client, url)\n}",
+    "matches": 1
+  },
+  {
+    "from": "`context.Value` 只放请求范围且跨 API 边界的数据",
+    "to": "上面两段是函数定义，所用标准包为 `context`、`errors`、`fmt`、`io`、`net/http`、`strings` 和 `time`。`checkOnce` 给一次获准的简单健康读取安排两秒上限。连接成功仍要检查网页状态，这里还要求不超过三十二字节，去掉两边空白才等于 `ok`。多读一个字节能发现超长，避免把超长内容截成看起来合格的一小段。它不是任意地址的通用探测器，真实接口还要约束目标、跳转和业务内容。\n\n`context.Value` 只放请求范围且跨 API 边界的数据",
+    "matches": 1
+  },
+  {
+    "from": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"io\"\n\t\"log/slog\"\n\t\"net/http\"\n\t\"os\"\n\t\"os/signal\"\n\t\"regexp\"\n\t\"strings\"\n\t\"sync\"\n\t\"syscall\"\n\t\"time\"\n)\n\ntype Alert struct {\n\tService  string `json:\"service\"`\n\tSeverity string `json:\"severity\"`\n}\n\ntype Aggregator struct {\n\tmu     sync.RWMutex\n\tcounts map[string]int\n}\n\nfunc NewAggregator() *Aggregator {\n\treturn &Aggregator{counts: make(map[string]int)}\n}\n\nfunc (a *Aggregator) Add(alert Alert) {\n\tkey := alert.Service + \":\" + alert.Severity\n\ta.mu.Lock()\n\ta.counts[key]++\n\ta.mu.Unlock()\n}\n\nfunc (a *Aggregator) Snapshot() map[string]int {\n\ta.mu.RLock()\n\tdefer a.mu.RUnlock()\n\n\tresult := make(map[string]int, len(a.counts))\n\tfor key, value := range a.counts {\n\t\tresult[key] = value\n\t}\n\treturn result\n}\n\nvar serviceName = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,63}$`)\n\nfunc normalize(alert Alert) (Alert, error) {\n\talert.Service = strings.TrimSpace(alert.Service)\n\talert.Severity = strings.ToLower(strings.TrimSpace(alert.Severity))\n\tif !serviceName.MatchString(alert.Service) {\n\t\treturn Alert{}, errors.New(\"service must be 1-64 lowercase letters, digits, dots, underscores or hyphens\")\n\t}\n\tif alert.Severity != \"warning\" && alert.Severity != \"critical\" {\n\t\treturn Alert{}, errors.New(\"severity must be warning or critical\")\n\t}\n\treturn alert, nil\n}\n\nfunc runWorker(ctx context.Context, jobs <-chan Alert, aggregator *Aggregator) {\n\tfor {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn\n\t\tcase alert, ok := <-jobs:\n\t\t\tif !ok {\n\t\t\t\treturn\n\t\t\t}\n\t\t\taggregator.Add(alert)\n\t\t}\n\t}\n}\n\nfunc newHandler(jobs chan<- Alert, aggregator *Aggregator) http.Handler {\n\tmux := http.NewServeMux()\n\n\tmux.HandleFunc(\"GET /healthz\", func(writer http.ResponseWriter, request *http.Request) {\n\t\twriter.WriteHeader(http.StatusOK)\n\t\t_, _ = writer.Write([]byte(\"ok\\n\"))\n\t})\n\n\tmux.HandleFunc(\"GET /readyz\", func(writer http.ResponseWriter, request *http.Request) {\n\t\twriter.WriteHeader(http.StatusOK)\n\t\t_, _ = writer.Write([]byte(\"ready\\n\"))\n\t})\n\n\tmux.HandleFunc(\"POST /alerts\", func(writer http.ResponseWriter, request *http.Request) {\n\t\tdefer request.Body.Close()\n\t\tdecoder := json.NewDecoder(http.MaxBytesReader(writer, request.Body, 1<<20))\n\t\tdecoder.DisallowUnknownFields()\n\n\t\tvar alert Alert\n\t\tif err := decoder.Decode(&alert); err != nil {\n\t\t\thttp.Error(writer, \"invalid JSON\", http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\t\tvar extra any\n\t\tif err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {\n\t\t\thttp.Error(writer, \"exactly one JSON value is required\", http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\n\t\talert, err := normalize(alert)\n\t\tif err != nil {\n\t\t\thttp.Error(writer, err.Error(), http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\n\t\tif request.Context().Err() != nil { // 已知取消就不再尝试入队\n\t\t\treturn\n\t\t}\n\t\tselect {\n\t\tcase jobs <- alert:\n\t\t\twriter.WriteHeader(http.StatusAccepted)\n\t\tcase <-request.Context().Done():\n\t\t\treturn // 客户端可能已经断开，不能承诺还能送回某个 HTTP 状态\n\t\tdefault:\n\t\t\thttp.Error(writer, \"alert queue is full\", http.StatusTooManyRequests)\n\t\t}\n\t})\n\n\tmux.HandleFunc(\"GET /summary\", func(writer http.ResponseWriter, request *http.Request) {\n\t\twriter.Header().Set(\"Content-Type\", \"application/json\")\n\t\tif err := json.NewEncoder(writer).Encode(aggregator.Snapshot()); err != nil {\n\t\t\tslog.ErrorContext(request.Context(), \"encode summary\", \"error\", err)\n\t\t}\n\t})\n\n\treturn mux\n}\n\nfunc main() {\n\tlogger := slog.New(slog.NewJSONHandler(os.Stdout, nil))\n\tslog.SetDefault(logger)\n\n\tctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)\n\tdefer stop()\n\n\taggregator := NewAggregator()\n\tjobs := make(chan Alert, 100)\n\n\tvar workers sync.WaitGroup\n\tfor workerID := 0; workerID < 4; workerID++ {\n\t\tworkers.Add(1)\n\t\tgo func() {\n\t\t\tdefer workers.Done()\n\t\t\trunWorker(ctx, jobs, aggregator)\n\t\t}()\n\t}\n\n\tserver := &http.Server{\n\t\tAddr:              \"127.0.0.1:8080\", // 无鉴权的入门实验只监听本机\n\t\tHandler:           newHandler(jobs, aggregator),\n\t\tReadHeaderTimeout: 5 * time.Second,\n\t\tReadTimeout:       10 * time.Second,\n\t\tWriteTimeout:      10 * time.Second,\n\t\tIdleTimeout:       60 * time.Second,\n\t}\n\n\tserverErrors := make(chan error, 1)\n\tgo func() {\n\t\tslog.Info(\"server listening\", \"address\", server.Addr)\n\t\tserverErrors <- server.ListenAndServe()\n\t}()\n\n\texitCode := 0\n\tselect {\n\tcase <-ctx.Done():\n\t\tslog.Info(\"shutdown requested\")\n\tcase err := <-serverErrors:\n\t\tif err != nil && !errors.Is(err, http.ErrServerClosed) {\n\t\t\tslog.Error(\"server failed\", \"error\", err)\n\t\t\texitCode = 1\n\t\t}\n\t\tstop()\n\t}\n\n\tshutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)\n\tdefer cancel()\n\tif err := server.Shutdown(shutdownCtx); err != nil {\n\t\tslog.Error(\"graceful shutdown failed\", \"error\", err)\n\t\texitCode = 1\n\t}\n\n\tstop()\n\tworkers.Wait()\n\tslog.Info(\"server stopped\")\n\tif exitCode != 0 { os.Exit(exitCode) } // 已收回 worker；把启动/收尾失败交给调用方\n}",
+    "to": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"io\"\n\t\"log/slog\"\n\t\"net\"\n\t\"net/http\"\n\t\"os\"\n\t\"os/signal\"\n\t\"regexp\"\n\t\"strings\"\n\t\"sync\"\n\t\"syscall\"\n\t\"time\"\n)\n\ntype Alert struct {\n\tService  string `json:\"service\"`\n\tSeverity string `json:\"severity\"`\n}\n\ntype Aggregator struct {\n\tmu     sync.RWMutex\n\tcounts map[string]int\n}\n\nfunc NewAggregator() *Aggregator {\n\treturn &Aggregator{counts: make(map[string]int)}\n}\n\nfunc (a *Aggregator) Add(alert Alert) {\n\tkey := alert.Service + \":\" + alert.Severity\n\ta.mu.Lock()\n\ta.counts[key]++\n\ta.mu.Unlock()\n}\n\nfunc (a *Aggregator) Snapshot() map[string]int {\n\ta.mu.RLock()\n\tdefer a.mu.RUnlock()\n\n\tresult := make(map[string]int, len(a.counts))\n\tfor key, value := range a.counts {\n\t\tresult[key] = value\n\t}\n\treturn result\n}\n\nvar serviceName = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,63}$`)\n\nfunc normalize(alert Alert) (Alert, error) {\n\talert.Service = strings.TrimSpace(alert.Service)\n\talert.Severity = strings.ToLower(strings.TrimSpace(alert.Severity))\n\tif !serviceName.MatchString(alert.Service) {\n\t\treturn Alert{}, errors.New(\"service must be 1-64 lowercase letters, digits, dots, underscores or hyphens\")\n\t}\n\tif alert.Severity != \"warning\" && alert.Severity != \"critical\" {\n\t\treturn Alert{}, errors.New(\"severity must be warning or critical\")\n\t}\n\treturn alert, nil\n}\n\nfunc runWorker(ctx context.Context, jobs <-chan Alert, aggregator *Aggregator) {\n\tfor {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn\n\t\tcase alert, ok := <-jobs:\n\t\t\tif !ok {\n\t\t\t\treturn\n\t\t\t}\n\t\t\taggregator.Add(alert)\n\t\t}\n\t}\n}\n\nfunc newHandler(jobs chan<- Alert, aggregator *Aggregator) http.Handler {\n\tmux := http.NewServeMux()\n\n\tmux.HandleFunc(\"GET /healthz\", func(writer http.ResponseWriter, request *http.Request) {\n\t\twriter.WriteHeader(http.StatusOK)\n\t\t_, _ = writer.Write([]byte(\"ok\\n\"))\n\t})\n\n\tmux.HandleFunc(\"GET /readyz\", func(writer http.ResponseWriter, request *http.Request) {\n\t\twriter.WriteHeader(http.StatusOK)\n\t\t_, _ = writer.Write([]byte(\"ready\\n\"))\n\t})\n\n\tmux.HandleFunc(\"POST /alerts\", func(writer http.ResponseWriter, request *http.Request) {\n\t\tdefer request.Body.Close()\n\t\tdecoder := json.NewDecoder(http.MaxBytesReader(writer, request.Body, 1<<20))\n\t\tdecoder.DisallowUnknownFields()\n\n\t\tvar alert Alert\n\t\tif err := decoder.Decode(&alert); err != nil {\n\t\t\thttp.Error(writer, \"invalid JSON\", http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\t\tvar extra any\n\t\tif err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {\n\t\t\thttp.Error(writer, \"exactly one JSON value is required\", http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\n\t\talert, err := normalize(alert)\n\t\tif err != nil {\n\t\t\thttp.Error(writer, err.Error(), http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\n\t\tif request.Context().Err() != nil { // 已知取消就不再尝试入队\n\t\t\treturn\n\t\t}\n\t\tselect {\n\t\tcase jobs <- alert:\n\t\t\twriter.WriteHeader(http.StatusAccepted)\n\t\tcase <-request.Context().Done():\n\t\t\treturn // 客户端可能已经断开，不能承诺还能送回某个 HTTP 状态\n\t\tdefault:\n\t\t\thttp.Error(writer, \"alert queue is full\", http.StatusTooManyRequests)\n\t\t}\n\t})\n\n\tmux.HandleFunc(\"GET /summary\", func(writer http.ResponseWriter, request *http.Request) {\n\t\twriter.Header().Set(\"Content-Type\", \"application/json\")\n\t\tif err := json.NewEncoder(writer).Encode(aggregator.Snapshot()); err != nil {\n\t\t\tslog.ErrorContext(request.Context(), \"encode summary\", \"error\", err)\n\t\t}\n\t})\n\n\treturn mux\n}\n\nfunc main() {\n\tlogger := slog.New(slog.NewJSONHandler(os.Stdout, nil))\n\tslog.SetDefault(logger)\n\n\tctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)\n\tdefer stop()\n\n\taggregator := NewAggregator()\n\tjobs := make(chan Alert, 100)\n\n\tvar workers sync.WaitGroup\n\tfor workerID := 0; workerID < 4; workerID++ {\n\t\tworkers.Add(1)\n\t\tgo func() {\n\t\t\tdefer workers.Done()\n\t\t\trunWorker(ctx, jobs, aggregator)\n\t\t}()\n\t}\n\n\tserver := &http.Server{\n\t\tAddr:              \"127.0.0.1:8080\", // 无鉴权的入门实验只监听本机\n\t\tHandler:           newHandler(jobs, aggregator),\n\t\tReadHeaderTimeout: 5 * time.Second,\n\t\tReadTimeout:       10 * time.Second,\n\t\tWriteTimeout:      10 * time.Second,\n\t\tIdleTimeout:       60 * time.Second,\n\t}\n\n\tserverErrors := make(chan error, 1)\n\tgo func() {\n\t\tlistener, err := net.Listen(\"tcp\", server.Addr)\n\t\tif err != nil {\n\t\t\tserverErrors <- err\n\t\t\treturn\n\t\t}\n\t\tslog.Info(\"server listening\", \"address\", listener.Addr().String(), \"pid\", os.Getpid())\n\t\tserverErrors <- server.Serve(listener)\n\t}()\n\n\texitCode := 0\n\tselect {\n\tcase <-ctx.Done():\n\t\tslog.Info(\"shutdown requested\")\n\tcase err := <-serverErrors:\n\t\tif err != nil && !errors.Is(err, http.ErrServerClosed) {\n\t\t\tslog.Error(\"server failed\", \"error\", err)\n\t\t\texitCode = 1\n\t\t}\n\t\tstop()\n\t}\n\n\tshutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)\n\tdefer cancel()\n\tif err := server.Shutdown(shutdownCtx); err != nil {\n\t\tslog.Error(\"graceful shutdown failed\", \"error\", err)\n\t\texitCode = 1\n\t}\n\n\tstop()\n\tworkers.Wait()\n\tslog.Info(\"server stopped\")\n\tif exitCode != 0 { os.Exit(exitCode) } // 已收回 worker；把启动/收尾失败交给调用方\n}",
+    "matches": 1
+  },
+  {
+    "from": "启动日志 `server listening` 是调用 ListenAndServe 前打印的意图，不是端口已绑定的证据。必须再核对本次进程、HTTP 响应和错误日志。",
+    "to": "示例先用 `net.Listen` 请求绑定，成功后才打印 `server listening`、实际地址和进程号，再交给 `Serve` 接待请求。绑定失败的第二份程序不应该冒领这句日志；已经绑定也仍需核对本次进程、网页响应和错误日志。",
+    "matches": 1
+  },
+  {
+    "from": "预期日志显示 address=127.0.0.1:8080",
+    "to": "日志为 JSON，核对 address 是 127.0.0.1:8080 和实际 pid",
+    "matches": 1
+  },
+  {
+    "from": "`/readyz` 表示服务可接流量。",
+    "to": "`/readyz` 演示就绪入口；这里始终返回固定值，不足以判断真实接流能力。",
+    "matches": 1
+  },
+  {
+    "from": "读报告时找两处 `n++` 的访问位置",
+    "to": "读报告时找同一行 `n++` 对应的冲突访问（可能是同一份匿名函数在两个协程中执行）",
+    "matches": 1
+  },
+  {
+    "from": "func TestNormalizeSeverity(t *testing.T) {\n\ttests := []struct {\n\t\tname  string\n\t\tinput string\n\t\twant  string\n\t}{\n\t\t{name: \"upper case\", input: \"CRITICAL\", want: \"critical\"},\n\t\t{name: \"spaces\", input: \" warning \", want: \"warning\"},\n\t}\n\n\tfor _, test := range tests {\n\t\tt.Run(test.name, func(t *testing.T) {\n\t\t\tgot := NormalizeSeverity(test.input)\n\t\t\tif got != test.want {\n\t\t\t\tt.Fatalf(\"NormalizeSeverity(%q)=%q, want %q\", test.input, got, test.want)\n\t\t\t}\n\t\t})\n\t}\n}",
+    "to": "package main\n\nimport \"testing\"\n\nfunc TestNormalizeSeverity(t *testing.T) {\n\ttests := []struct {\n\t\tname  string\n\t\tinput string\n\t\twant  string\n\t}{\n\t\t{name: \"upper case\", input: \"CRITICAL\", want: \"critical\"},\n\t\t{name: \"spaces\", input: \" warning \", want: \"warning\"},\n\t}\n\n\tfor _, test := range tests {\n\t\tt.Run(test.name, func(t *testing.T) {\n\t\t\tresult, err := normalize(Alert{Service: \"order-api\", Severity: test.input})\n\t\t\tif err != nil {\n\t\t\t\tt.Fatal(err)\n\t\t\t}\n\t\t\tgot := result.Severity\n\t\t\tif got != test.want {\n\t\t\t\tt.Fatalf(\"severity(%q)=%q, want %q\", test.input, got, test.want)\n\t\t\t}\n\t\t})\n\t}\n}",
+    "matches": 1
+  },
+  {
+    "from": "Go 测试文件以 `_test.go` 结尾，test function 以 `TestXxx` 命名：",
+    "to": "Go 测试文件以 `_test.go` 结尾，测试函数通常写成 `TestXxx`。这一段和接下来两段都依赖后面完整的告警项目，请先把那个项目的 `main.go` 与 `go.mod` 准备好，再回这里各建一份单独的测试文件。不要放在还没有 `Alert` 类型的空目录里。下面保存为 `normalize_test.go`，运行 `go test -run TestNormalizeSeverity -v .`，应分别看见大写和前后有空格的等级通过检查：",
+    "matches": 1
+  },
+  {
+    "from": "func BenchmarkAggregate(b *testing.B) {\n\talerts := []Alert{{Service: \"order-api\", Severity: \"critical\"}}\n\tb.ReportAllocs() // 报告每次操作的分配次数和字节数\n\n\tfor b.Loop() { // Go 1.24+ 推荐的 benchmark 循环\n\t\t_ = Aggregate(alerts)\n\t}\n}",
+    "to": "package main\n\nimport \"testing\"\n\nfunc BenchmarkAggregate(b *testing.B) {\n\ta := NewAggregator()\n\talert := Alert{Service: \"order-api\", Severity: \"critical\"}\n\tb.ReportAllocs()\n\tfor b.Loop() {\n\t\ta.Add(alert)\n\t}\n}",
+    "matches": 1
+  },
+  {
+    "from": "## benchmark\n",
+    "to": "## benchmark\n\n在同一个告警项目里建 `aggregate_test.go`。这段用 `b.Loop()`，需要 Go 1.24 或更新的相应工具链。它只反复做一件事：把同一个服务、同一等级的告警加进内存计数器。构造示例数据不是计时目标，也没有把网络、读取正文和写回响应算进去。看到 `ns/op` 读作平均每次用了多少纳秒，`B/op` 是平均每次分配多少字节，`allocs/op` 是平均每次分配次数。这些数字不能当成整个接口的生产吞吐量。\n",
+    "matches": 1
+  },
+  {
+    "from": "func FuzzParseAlert(f *testing.F) {\n\tf.Add([]byte(`{\"service\":\"order-api\",\"severity\":\"critical\"}`)) // seed corpus\n\n\tf.Fuzz(func(t *testing.T, data []byte) {\n\t\t_, _ = ParseAlert(data) // 目标：任意输入都不应出现未预期 panic\n\t})\n}",
+    "to": "package main\n\nimport (\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc FuzzSeverity(f *testing.F) {\n\tf.Add(\" warning \")\n\tf.Add(\"CRITICAL\")\n\tf.Add(\"\")\n\tf.Fuzz(func(t *testing.T, text string) {\n\t\ta, err := normalize(Alert{Service: \"order-api\", Severity: text})\n\t\tif err != nil {\n\t\t\treturn\n\t\t}\n\t\tagain, err := normalize(a)\n\t\tif err != nil || again != a || a.Severity != strings.ToLower(strings.TrimSpace(text)) {\n\t\t\tt.Fatalf(\"unstable normalization: %q\", text)\n\t\t}\n\t})\n}",
+    "matches": 1
+  },
+  {
+    "from": "## fuzz\n",
+    "to": "## fuzz\n\n在告警项目中另建 `severity_test.go`。用大小写、空白和空串做三份起始材料，再让测试工具尝试变化。规则是：若一份输入通过检查，整理后的等级应与去掉两端空白并转为小写的要求一致，而且再送进去整理一次仍然应当不变。这个性质不能替代对错样本；一个把所有东西都拒绝的实现会绕过这条检查，所以要和刚才的明确成功样本一起跑。\n",
+    "matches": 1
+  },
+  {
+    "from": "go test -fuzz=FuzzParseAlert -fuzztime=30s ./internal/alert # 运行 30 秒覆盖引导 fuzz",
+    "to": "go test -run FuzzSeverity -v . # 只核对给定的起始样本\ngo test -run '^$' -fuzz '^FuzzSeverity$' -parallel=1 -fuzztime=3s . # 单个工作者短时练习",
+    "matches": 1
+  },
+  {
+    "from": "发现失败输入后，Go 会保存到 testdata/fuzz corpus",
+    "to": "我在这份独立教学服务中先核对三份起始材料，再做了三秒本地运行，没有出现这个性质被破坏的样本；这不是对全部输入的证明。测试若遇到导致失败的输入且能写入项目，Go 会尝试保存到 `testdata/fuzz` 对应的样本目录",
+    "matches": 1
+  },
+  {
+    "from": "完成安装后重新打开 PowerShell。",
+    "to": "获准完成安装后重新打开 PowerShell；若机器已有满足要求的工具链，跳过安装。",
+    "matches": 1
+  }
+]

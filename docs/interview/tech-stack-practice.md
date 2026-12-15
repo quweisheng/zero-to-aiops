@@ -68,6 +68,8 @@
 
 [回到课程](../tech-stack/foundation/github.md) · 流水线一片绿色，用户却说页面没更新
 
+[动手重现实验](../tech-stack/foundation/github.md#workshop) · [进入项目答辩](../tech-stack/foundation/github.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -119,6 +121,8 @@ Git 是给文件留存版本的工具。GitHub 帮团队在网上保管这些版
 ### Go（Golang）
 
 [回到课程](../tech-stack/foundation/golang.md) · 并行探测器上线后，协程数量只升不降
+
+[动手重现实验](../tech-stack/foundation/golang.md#workshop) · [进入项目答辩](../tech-stack/foundation/golang.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -282,6 +286,8 @@ Go 是编写程序的语言。程序可以安排几段工作交替或同时推�
 
 [回到课程](../tech-stack/foundation/markdown.md) · 运维手册发布后，最关键的回退步骤不见了
 
+[动手重现实验](../tech-stack/foundation/markdown.md#workshop) · [进入项目答辩](../tech-stack/foundation/markdown.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -333,6 +339,8 @@ Markdown 是用普通文本标记文章结构的写法。比如井号加空格�
 ### 网络基础
 
 [回到课程](../tech-stack/foundation/networking.md) · 只有办公网访问业务域名慢
+
+[动手重现实验](../tech-stack/foundation/networking.md#workshop) · [进入项目答辩](../tech-stack/foundation/networking.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -494,6 +502,8 @@ Python 可以让电脑按你的规则处理一批记录。请先当一回电脑�
 
 [回到课程](../tech-stack/foundation/shell-powershell.md) · 自动巡检每天都报正常，手工查看却发现异常
 
+[动手重现实验](../tech-stack/foundation/shell-powershell.md#workshop) · [进入项目答辩](../tech-stack/foundation/shell-powershell.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -546,6 +556,8 @@ Shell 是接收并解释命令的程序。管道符 `|` 让前一条命令的输
 
 [回到课程](../tech-stack/foundation/systemd.md) · 机器重启后第一次查询总是失败
 
+[动手重现实验](../tech-stack/foundation/systemd.md#workshop) · [进入项目答辩](../tech-stack/foundation/systemd.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -597,6 +609,8 @@ Linux 机器开机后，需要有人按约定启动、管理后台程序。syste
 ### VitePress
 
 [回到课程](../tech-stack/foundation/vitepress.md) · 文档预览可用，部署到项目站点后页面空白
+
+[动手重现实验](../tech-stack/foundation/vitepress.md#workshop) · [进入项目答辩](../tech-stack/foundation/vitepress.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>

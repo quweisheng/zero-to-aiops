@@ -1,0 +1,212 @@
+[
+  {
+    "from": "| 示例 | `ps aux | grep nginx` | `Get-Process | Sort-Object CPU -Descending` |",
+    "to": "| 示例 | `ps aux \\| grep nginx` | `Get-Process \\| Sort-Object CPU -Descending` |",
+    "matches": 1
+  },
+  {
+    "from": "| 示例 | `echo ok > report.txt` | `\"ok\" | Set-Content report.txt -Encoding UTF8` |",
+    "to": "| 示例 | `echo ok > report.txt` | `\"ok\" \\| Set-Content report.txt -Encoding UTF8` |",
+    "matches": 1
+  },
+  {
+    "from": "| 进程排序 | `ps aux --sort=-pcpu | sed -n '1,11p'`，按 CPU 百分比排序后取表头和前十行 | `Get-Process | Sort-Object CPU -Descending`，按累计处理器时间排序，不是瞬时 CPU 百分比 |",
+    "to": "| 进程排序 | `ps aux --sort=-pcpu \\| sed -n '1,11p'`，按 CPU 百分比排序后取表头和前十行 | `Get-Process \\| Sort-Object CPU -Descending`，按累计处理器时间排序，不是瞬时 CPU 百分比 |",
+    "matches": 1
+  },
+  {
+    "from": "[GNU Bash Reference Manual]",
+    "to": "[解释器语法与运行规则（GNU Bash Reference Manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[GNU Coreutils Manual]",
+    "to": "[常见文件和文本工具（GNU Coreutils Manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[PowerShell documentation]",
+    "to": "[脚本环境文档入口（PowerShell documentation）]",
+    "matches": 1
+  },
+  {
+    "from": "[What is PowerShell?]",
+    "to": "[解释器与自动化平台定位（What is PowerShell?）]",
+    "matches": 1
+  },
+  {
+    "from": "[PowerShell 101: Discovering objects, properties, and methods]",
+    "to": "[辨认对象的属性和方法（PowerShell 101: Discovering objects, properties, and methods）]",
+    "matches": 1
+  },
+  {
+    "from": "[PowerShell 101: One-liners and the pipeline]",
+    "to": "[单行命令如何交接对象（PowerShell 101: One-liners and the pipeline）]",
+    "matches": 1
+  },
+  {
+    "from": "[about_Quoting_Rules]",
+    "to": "[引号与转义规则（about_Quoting_Rules）]",
+    "matches": 1
+  },
+  {
+    "from": "[about_Redirection]",
+    "to": "[输出流怎样改道（about_Redirection）]",
+    "matches": 1
+  },
+  {
+    "from": "[about_Execution_Policies]",
+    "to": "[脚本执行的策略范围（about_Execution_Policies）]",
+    "matches": 1
+  },
+  {
+    "from": "- `Name`\n- `Id`\n- `CPU`\n- `WorkingSet`\n- `StartTime`",
+    "to": "- `Name` 是进程名，可能有多个同名实例，不能只凭名字认定是哪一个。\n- `Id` 是这次运行的进程标识；进程结束后编号可能再次使用，复核时配合开始时间和实际归属。\n- `CPU` 在这里指累计使用的处理器时间，不是此刻占整机百分之几。\n- `WorkingSet` 是工作集大小，反映当前驻留在物理内存中的一组页面，不等于程序独占或申请过的全部内存。\n- `StartTime` 是本次进程启动的时刻。遇到读不到的属性，先确认权限、进程是否已结束和平台支持，不用零替代未知。",
+    "matches": 1
+  },
+  {
+    "from": "环境变量用于把配置传给进程。不要把 token 写死在脚本里，优先从环境变量读取。",
+    "to": "环境变量可以把配置交给当前进程及按规则继承它的子进程。这里仅学习如何检查一个演示值是否存在，不需要任何真实账号、令牌或联网操作。下方的检查都用虚构变量名，请在个人练习子进程里观察。演示中的退出指令只保存在独立脚本内运行，不能直接拿来关闭日常工作窗口。\n\n真实访问令牌按所在组织的凭据管理规则提供。即便通过环境传递，也要控制继承范围、调试输出、错误报告和留存时间，不把真实值放入脚本、命令历史或课堂截图。",
+    "matches": 1
+  },
+  {
+    "from": "rm *.tmp",
+    "to": "printf '临时文件候选：%s\\n' ./*.tmp",
+    "matches": 1
+  },
+  {
+    "from": "`*.log` 会由 shell 展开为匹配的文件列表。",
+    "to": "这里仅列出候选，不删除。Bash 会尝试把通配模式展开为匹配的名字。若没有命中，默认设置下模式可能原样保留，打印出星号并不证明真有一个文件。需要准确统计时还要核对实际匹配项和所用选项。",
+    "matches": 1
+  },
+  {
+    "from": "Remove-Item *.tmp",
+    "to": "Get-ChildItem -File -Filter '*.tmp'",
+    "matches": 1
+  },
+  {
+    "from": "| 示例 | `rm old.log` | `Remove-Item .\\old.log` |",
+    "to": "| 只读核对，不执行删除 | `ls -l ./old.log` | `Get-Item -LiteralPath .\\old.log` |",
+    "matches": 1
+  },
+  {
+    "from": "| 示例 | `kill 1234` | `Stop-Process -Id 1234` |",
+    "to": "| 只读查看当前解释器，不发送终止信号 | `ps -p \"$$\"` | `Get-Process -Id $PID` |",
+    "matches": 1
+  },
+  {
+    "from": "| AIOps 场景 | 停止卡死进程 | 同左 |",
+    "to": "| AIOps 场景 | 先确认进程身份、所属服务与停止影响；本课不终止进程 | 同左 |",
+    "matches": 1
+  },
+  {
+    "from": "`*>` 会重定向所有流。",
+    "to": "`*>` 在这里汇集可重定向的各条输出流，进度流不支持这种重定向。混在一起方便读过程，却不适合作为只含业务数据的机器接口。前面的重定向片段是相互独立的语法示意，普通输出重定向可能覆盖目标，实际练习只使用确认不存在的新文件。PowerShell 7.4 起，对外部程序标准输出直接重定向到文件的字节处理与早期版本不同，不能把它推广成所有对象管道都原样保留二进制。参看[微软的输出重定向说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_redirection)。",
+    "matches": 1
+  },
+  {
+    "from": "GITHUB_TOKEN",
+    "to": "RETURN_LAB_MARK",
+    "matches": 8
+  },
+  {
+    "from": "token is configured",
+    "to": "practice value is set",
+    "matches": 1
+  },
+  {
+    "from": "0     success\nnon-0 failure",
+    "to": "0     success（按程序约定正常结束）\nnon-0 failure（非零；具体是业务结果还是程序失败，查对应命令与调用约定）",
+    "matches": 1
+  },
+  {
+    "from": "| `-e` | 命令失败时退出 |",
+    "to": "| `-e` | 一些未处理的失败会触发退出，条件语句与逻辑组合等有例外 |",
+    "matches": 1
+  },
+  {
+    "from": "| `pipefail` | 管道中任一命令失败时让管道失败 |",
+    "to": "| `pipefail` | 有非零状态时取最右侧的非零值；全部成功才返回零，另需考虑管道前显式取反 |",
+    "matches": 1
+  },
+  {
+    "from": "```bash\nexit 1\n```",
+    "to": "```bash\n# 仅作为独立练习脚本中的一行，别在用着的窗口中直接执行\nexit 1\n```",
+    "matches": 1
+  },
+  {
+    "from": "## 退出码和错误",
+    "to": "## 退出码和错误\n\n这一节的退出动作、错误偏好和后面的网络调用都是独立脚本片段。网络例子仅面向你已确认存在且获准使用的本机练习接口；本章不自动启动接口。若没有相应服务，跳过实际访问，先做下方文件实验。`-TimeoutSec` 用于给请求设置等待限制，`-UseBasicParsing` 照顾旧版 Windows PowerShell 的解析行为，不要求读者接受旧版完整解析的风险提示。可核对 [Windows PowerShell 5.1 网页请求说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-5.1)。",
+    "matches": 1
+  },
+  {
+    "from": "Invoke-WebRequest -Uri ",
+    "to": "Invoke-WebRequest -UseBasicParsing -Uri ",
+    "matches": 3
+  },
+  {
+    "from": "check_url \"localhost:8000/health\"",
+    "to": "check_url \"http://127.0.0.1:8000/health\"",
+    "matches": 1
+  },
+  {
+    "from": "| 示例 | `curl -fsS localhost:8000/health` | `Test-NetConnection github.com -Port 443` |",
+    "to": "| 本机获准的练习服务示例 | `curl -fsS --connect-timeout 2 --max-time 5 http://127.0.0.1:8000/health` | `Test-NetConnection 127.0.0.1 -Port 8000` |",
+    "matches": 1
+  },
+  {
+    "from": "| AIOps 场景 | 测健康检查、端口连通性 | 同左 |",
+    "to": "| AIOps 场景 | 请求指定页面，仍需核对返回内容 | 在有此命令的 Windows 环境测试端口；连通不证明接口内容正确 |",
+    "matches": 1
+  },
+  {
+    "from": "## 脚本文件",
+    "to": "这里的两个小函数只是教学用的请求演示。命令行客户端中，`-f` 让部分网页错误状态反映成失败，`-sS` 组合用于减少进度输出而仍显示错误，`--connect-timeout` 约束连接阶段，`--max-time` 约束整次传输。丢弃正文之后，只能按工具报告的情况作有限判断，不能声称已经读到了健康标志。PowerShell 版也没有核验返回正文。正式判断前还要确认目标、状态码、内容、身份条件、超时预算和重定向行为；两个客户端的默认做法未必一致。参看 [curl 参数说明](https://curl.se/docs/manpage.html)。\n\n## 脚本文件",
+    "matches": 1
+  },
+  {
+    "from": "| 常见坑 | alias `ll` 不一定存在 | `ls` 是 alias，脚本中建议写完整 cmdlet |",
+    "to": "| 常见坑 | 别名 `ll` 不一定存在 | `ls` 在不同系统和配置下可能指向别名或外部工具，脚本建议写出所需的完整命令 |",
+    "matches": 1
+  },
+  {
+    "from": "| Bash 脚本 Permission denied | 没执行权限 | `ls -l script.sh` | `chmod +x script.sh` |",
+    "to": "| Bash 脚本 Permission denied | 文件或目录权限、挂载限制等 | `ls -l script.sh` | 核对归属和策略，仅在确认是个人练习脚本且获准时设置自己的执行权限 |",
+    "matches": 1
+  },
+  {
+    "from": "chmod +x scripts/local-health-check.sh",
+    "to": "chmod u+x scripts/local-health-check.sh",
+    "matches": 2
+  },
+  {
+    "from": "chmod +x check.sh",
+    "to": "chmod u+x check.sh",
+    "matches": 1
+  },
+  {
+    "from": "确保终端和文件使用 UTF-8。",
+    "to": "先核实源文件使用哪一种编码、读取时采用哪一种、结果由哪个工具写出以及接收方怎样解码。相同的 `UTF8` 参数在不同代 PowerShell 命令中与文件头的关系可能不同。用中文和基本英文字母混排的小副本先试，写到新的练习文件，避免在原始证据上直接重存。",
+    "matches": 1
+  },
+  {
+    "from": "| 路径有空格失败 | 没加引号 | 打印路径 | Bash 双引号，PowerShell 引号或 `-LiteralPath` |",
+    "to": "| 路径含空格或方括号时读错文件 | 参数被拆开或按模式选取了其他文件 | 核对参数和实际对象 | 普通 Bash 路径引用完整变量；PowerShell 构造完整字符串后，精确文件名还要用支持的 `-LiteralPath` |",
+    "matches": 1
+  },
+  {
+    "from": "-Pattern \"ERROR\" | Select-Object -Last 20",
+    "to": "-Pattern \"ERROR\" -SimpleMatch -CaseSensitive | Select-Object -Last 20",
+    "matches": 1
+  },
+  {
+    "from": "1. Shell、Terminal、Bash、PowerShell 分别是什么？\n2. Bash builtin 和外部命令有什么区别？\n3. Bash 文本管道和 PowerShell 对象管道有什么区别？\n4. PowerShell 为什么要用 `Get-Member`？\n5. Bash 中单引号和双引号有什么区别？\n6. PowerShell 中单引号和双引号有什么区别？\n7. Bash 变量赋值为什么等号两边不能有空格？\n8. `set -euo pipefail` 分别是什么意思？\n9. `$?` 和 `$LASTEXITCODE` 在 PowerShell 中有什么区别？\n10. PowerShell 执行策略解决什么问题？\n11. 如何查看 Linux 日志最后 100 行？\n12. 如何用 PowerShell 搜索日志中的 ERROR？\n13. 如何测试某个 HTTP 健康检查接口？\n14. 为什么脚本中路径变量要加引号？\n15. 为什么脚本中不要明文写 token？\n16. 如何把脚本输出保存成 Markdown 报告？\n17. 如何排查 PowerShell 管道结果不符合预期？\n18. `curl` 在 PowerShell 中有什么坑？\n19. 一份健康检查脚本应该包含哪些信息？\n20. Shell/PowerShell 如何进入 AIOps 自动化闭环？",
+    "to": "先按手边的解释器回答，再说换到另一套工具时要重查哪条规则。以下答案给出一个起点，需要把实际命令、输入和输出补成自己的例子。\n\n**1. Shell、Terminal、Bash、PowerShell 分别是什么？**\n\n终端是输入和看输出的窗口，命令解释器负责解析并安排执行。Bash 和 PowerShell 是两套具体的解释器和脚本环境。前者常与许多独立的类 Unix 小工具配合，后者的命令单元之间可以直接传对象。看到同一个窗口图标，不代表里面能运行同样的语法。\n\n**2. Bash builtin 和外部命令有什么区别？**\n\n内建命令由当前解释器提供，外部命令通常来自系统中的另一个程序。改变当前目录要影响这个解释器自己，所以单独派一个子进程去改它自己的目录，回来后原窗口不会跟着变。用 `type` 和 `command -v` 检查实际解析结果，留意函数和别名也可能占用同一个名字。\n\n**3. Bash 文本管道和 PowerShell 对象管道有什么区别？**\n\n常见 Bash 管道连接上下游的输出与输入，传输的是字节流，通常按约定解释成文字，字段含义要由程序协商。PowerShell 命令单元可以传保留类型的对象，按属性筛选和排序。遇到外部程序或已经做过格式化的结果，不能再假定原业务属性都还在。\n\n**4. PowerShell 为什么要用 `Get-Member`？**\n\n它能告诉我手里对象的类型、属性和可用方法。看到屏幕上有一列数字时，先确认那一列背后究竟是整数、文本、计算出来的显示值，还是已经成为排版指令。再用一条已知样本查看实际属性值。空管道没有对象给它分析，应先核实上一步有没有输出。\n\n**5. Bash 中单引号和双引号有什么区别？**\n\nBash 中单引号里的内容通常按字面保留，双引号能让变量等展开，同时保护大多数普通参数的边界。传一个有空格的文件名时，常用双引号围住变量展开。若目标是在正则条件中解释一个模式，就要按相应语法决定引用范围，不能把用来匹配的符号全变成普通文字。\n\n**6. PowerShell 中单引号和双引号有什么区别？**\n\n单引号更适合原样保存一段普通文字，双引号能在构造字符串时读出变量和子表达式。若要输出某个对象的属性而不是把属性名也当作普通文字，可在双引号内使用子表达式。字符串构造正确后仍要看接收命令如何解释路径、模式与普通文本。\n\n**7. Bash 变量赋值为什么等号两边不能有空格？**\n\n解释器先识别一项是否是赋值语句。名字、等号和值按规定连起来才能表达这个意图。中间随意加空格会让它把前面的词当作需要查找的命令，后边变成参数。若名字碰巧对应系统里真有的程序，就不只是得到一条简单的语法提醒，因此不要随便试执行错误写法。\n\n**8. `set -euo pipefail` 分别是什么意思？**\n\n未定义变量检查能及早发现部分拼写和传参错误；遇错退出会在符合条件的失败处停止，但条件判断、逻辑组合等存在例外；管道选项让前段失败有机会反映到整条管道状态，多个失败时看最右侧的非零。涉及已知业务分支仍要显式判断，别把正常空结果一概当作故障。\n\n**9. `$?` 和 `$LASTEXITCODE` 在 PowerShell 中有什么区别？**\n\n前者是最近操作是否成功的布尔提示，后者记录外部程序或相应脚本留下的数值状态。执行另一条命令可能改变前者，又未必刷新后者。先核实外部程序真正启动，再及时保存数字。两个非零都能让布尔提示为假，一个却可能是确定短缺，另一个是缺少证据。\n\n**10. PowerShell 执行策略解决什么问题？**\n\n执行策略影响哪些脚本在当前条件下允许载入和运行，能减少无意执行某些文件的机会，但不是完整的安全隔离。先检查各个范围的来源、签名和设备的组织要求。遇到限制先按规则查来源并使用经批准的运行环境，不为了完成练习永久放宽整机设置。\n\n**11. 如何查看 Linux 日志最后 100 行？**\n\n已获准读取的普通文件可以先用 `tail -n 100 app.log`，拿到的是当前文件末尾至多一百行，不一定是最近一百个请求。多行异常可能只是一件事。要跟踪持续写入，需要考虑日志轮转和所用实现对文件名、已打开文件的跟随规则；系统日志服务还要按实际来源选择工具。\n\n**12. 如何用 PowerShell 搜索日志中的 ERROR？**\n\n对练习文件可以运行 `Select-String -LiteralPath .\\app.log -Pattern 'ERROR' -SimpleMatch -CaseSensitive`。这是按字面和指定大小写找包含该词的行，结果还能取行号与原文。若要求只匹配日志级别而不是消息正文中碰巧出现的词，就按真实记录结构筛选；读文件失败和没有命中必须分开。\n\n**13. 如何测试某个 HTTP 健康检查接口？**\n\n只对自己获准的测试地址发起有明确时限的只读请求。分别核对能否连接、是否返回预期状态、类型和约定的内容、耗时是否合理。访问被引到登录页也可能得到成功状态，不等于健康。接口无法访问时先说明从哪个位置观察、哪一步失败，不把网络故障直接算成应用停机。\n\n**14. 为什么脚本中路径变量要加引号？**\n\n路径里的空格会改变参数边界，通配规则还可能把一项变成多个文件。普通 Bash 命令中引用完整的路径变量，PowerShell 还要留意接收端的路径参数是否按模式解释。需要精确目标时先检查解析后的实际位置与对象类型，尤其不要凭一个匹配成功就决定可以修改。\n\n**15. 为什么脚本中不要明文写 token？**\n\n脚本经常被复制、进入版本历史、在调试时打印，写死的访问令牌很难限制传播范围。按组织批准的凭据管理方案提供必要权限和时效，日志只记录是否满足条件，不输出内容。即使改从环境读取，也要看哪些进程能够继承和记录这些信息；发生暴露及时按流程停用并核查影响。\n\n**16. 如何把脚本输出保存成 Markdown 报告？**\n\n先整理时间、范围、样本数、异常和未知理由，再把展示用的章节与内容按固定编码写入本轮独立文件。代码和日志用合适的围栏，避免表格里的竖线切坏字段。写完核对状态、文件归属、关键章节以及可能的脱敏问题；把可继续计算的数据另外保留，不依赖人眼报告反向解析。\n\n**17. 如何排查 PowerShell 管道结果不符合预期？**\n\n从第一个命令开始，每加一段看一次数量、类型和一个有代表性的属性。零项、一项与多项分别测。检查是否提前排版、比较时把数值当文字、调用了同名别名，或函数顺手把提示也写入成功输出。必要时用明确的正常与异常各一条，确认走进了预期的分支。\n\n**18. `curl` 在 PowerShell 中有什么坑？**\n\n先用 `Get-Command curl -All` 了解当前环境把这个名字解析成了什么。有的环境可能映射到网页请求命令，参数和返回对象与真正的外部程序不同。明确需要外部实现时在有它的 Windows 主机上使用 `curl.exe`，并核实版本；使用命令单元时按对应参数与错误模型处理。\n\n**19. 一份健康检查脚本应该包含哪些信息？**\n\n至少交代检查对象、采样时间和范围、动作和超时、预期状态、可复核的实际结果、异常原因、未获得数据的对象和本轮身份。再说明输出通道和退出码由谁解释，哪些信息不能进入日志。对批量检查特别注意本该查多少与真正获得多少，避免抽到一个成功样本就宣布全部正常。\n\n**20. Shell/PowerShell 如何进入 AIOps 自动化闭环？**\n\n先做只读采集和校验，带着时间、对象和规则产生结构化结果，再送给告警、关联分析和操作手册。自动动作需要单独的授权、去重、范围限制、恢复验证和失败后的人工接管。把执行后证据和误判回到样本库，下一轮验证既能发现异常，也不会把未采集到数据当成正常。",
+    "matches": 1
+  },
+  {
+    "from": "### 你应该学到什么",
+    "to": "### 你应该学到什么\n\n两个版本的日志筛选都明确以大写错误标志为准。找不到这类行，并没有检查小写、其他级别或跨文件的同一次请求。请用一条大写和另一条小写的练习内容对照。进程部分也不是两张能直接按名次互换的表：常见 Linux `ps` 的处理器百分比涉及进程存活期间累计处理器时间与经过时长的关系，Windows 的排序示例取累计处理器时间。它们都不能直接证明刚才那一秒谁造成了尖峰。先讲清工具、观察窗口和口径，再设计相同时段的采样。可对照 [Linux 进程查询手册](https://man7.org/linux/man-pages/man1/ps.1.html) 与 [PowerShell 进程属性](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process)。",
+    "matches": 1
+  }
+]

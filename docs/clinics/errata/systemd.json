@@ -1,0 +1,142 @@
+[
+  {
+    "from": "[systemd official site]",
+    "to": "[官方项目入口（systemd official site）]",
+    "matches": 1
+  },
+  {
+    "from": "[systemd upstream man page source: systemd(1)]",
+    "to": "[系统管理器的职责（systemd upstream man page source: systemd(1)）]",
+    "matches": 1
+  },
+  {
+    "from": "[systemd upstream man page source: systemd.unit(5)]",
+    "to": "[通用单元和依赖规则（systemd upstream man page source: systemd.unit(5)）]",
+    "matches": 1
+  },
+  {
+    "from": "[systemd upstream man page source: systemd.service(5)]",
+    "to": "[服务的执行与退出（systemd upstream man page source: systemd.service(5)）]",
+    "matches": 1
+  },
+  {
+    "from": "[systemd upstream man page source: systemctl(1)]",
+    "to": "[控制工具的操作说明（systemd upstream man page source: systemctl(1)）]",
+    "matches": 1
+  },
+  {
+    "from": "[systemd upstream man page source: journalctl(1)]",
+    "to": "[按时间和服务查日志（systemd upstream man page source: journalctl(1)）]",
+    "matches": 1
+  },
+  {
+    "from": "[systemd upstream man page source: systemd.timer(5)]",
+    "to": "[安排计时与补触发（systemd upstream man page source: systemd.timer(5)）]",
+    "matches": 1
+  },
+  {
+    "from": "[freedesktop.org systemd manual pages]",
+    "to": "[上游手册总目录（freedesktop.org systemd manual pages）]",
+    "matches": 1
+  },
+  {
+    "from": "[Red Hat: Managing systemd]",
+    "to": "[红帽系统管理实务（Red Hat: Managing systemd）]",
+    "matches": 1
+  },
+  {
+    "from": "你 SSH 到服务器后看到：",
+    "to": "你通过 SSH（Secure Shell，用来加密连接远端主机的协议）进入获准的练习环境。请先只看示例，不在值班机上尝试重启。这里的 `aiops-api` 是虚构的服务名，后面省略服务后缀的地方也指这项工作。你可能看到：",
+    "matches": 1
+  },
+  {
+    "from": "这时候新手容易只做一件事：",
+    "to": "上面第一行说服务进入失败状态，原因类别是退出码；第二行说主要进程的编号是 18244，它自己以状态一结束。这个数字还没告诉你代码哪一处错了。下面只是读一读常见的冲动操作，**不要执行**：",
+    "matches": 1
+  },
+  {
+    "from": "查看 unit 文件搜索路径：",
+    "to": "想看管理器可能从哪些目录找文件，可用 `systemd-analyze unit-paths`。它列候选位置，不表示每个目录都存在，更不表示某个服务用了全部位置。用户范围要另选 `--user`，见[分析工具的目录查询](https://manpages.debian.org/bookworm/systemd/systemd-analyze.1.en.html)。\n\n想查这一个服务实际被识别的主定义和补充文件路径，再用下面两条。若刚改过磁盘文件，还要比较重读前后，让实际生效的参数和你的意图对得上：",
+    "matches": 1
+  },
+  {
+    "from": "错误示例：\n\n```ini\nExecStart=python app.py",
+    "to": "不够稳妥的写法（并非仅用程序短名就一定语法错误，管理器可以按适用的搜索规则解析不含斜杠的简单文件名）：\n\n```ini\nExecStart=python app.py",
+    "matches": 1
+  },
+  {
+    "from": "`python` 可能不在 systemd 的 PATH 里。",
+    "to": "这里可能根本没有 `python` 这个名字，或者找到的不是你在终端选择的解释器。控制工具不会因为你在个人终端激活过某套环境就照搬它。",
+    "matches": 1
+  },
+  {
+    "from": "如果依赖启动失败，当前启动事务也会受影响。",
+    "to": "在这组配有 `After` 的规则中，所需服务的有序启动工作失败，可以阻止当前服务启动。但仅仅因为普通条件没满足而跳过，通常没有相同的阻断效果；更不能据此保证某个文件已经是今天的版本。",
+    "matches": 1
+  },
+  {
+    "from": "如果存在，通常表示持久化日志目录可用。也可以检查 journald 配置：",
+    "to": "目录存在只是线索，先别下结论。下面的查找只显示主文件中写在行首的对应项，会连注释行也一起列出。行首有井号的内容不表示已实际设置；没有匹配也可能只是采用默认值或另有补充文件：",
+    "matches": 1
+  },
+  {
+    "from": "修改 journald 配置后：\n\n```bash\nsudo systemctl restart systemd-journald\n```",
+    "to": "你只是在确认留存时，不需要重启日志服务。可在支持的版本中用 `systemd-analyze cat-config systemd/journald.conf` 看主文件及补充项，再用 `journalctl --list-boots` 核实自己能看到哪些启动周期，挑一次确实发生过的旧事件交叉检查。即使要求写盘，早期启动、磁盘不可写、可用空间和轮换策略都可能影响保留下来的内容。`none` 指这里不落本地日志，不代表其他转发渠道也一定没有记录。[日志存储规则](https://man7.org/linux/man-pages/man5/journald.conf.5.html)",
+    "matches": 1
+  },
+  {
+    "from": "if curl --noproxy '*' -fsS --connect-timeout 1 --max-time 3 \"$target\" >/dev/null; then\n  printf '%s status=ok target=%s\\n' \"$timestamp\" \"$target\"\nelse",
+    "to": "if response=$(curl --noproxy '*' -fsS --connect-timeout 1 --max-time 3 --write-out '\\n%{http_code}' \"$target\"); then\n  status=${response##*$'\\n'}\n  body=${response%$'\\n'*}\n  if [[ \"$status\" != 200 || ( \"$body\" != classroom-ok && \"$body\" != $'classroom-ok\\n' ) ]]; then\n    printf '%s status=failed http=%s reason=unexpected_response\\n' \"$timestamp\" \"$status\" >&2\n    exit 45\n  fi\n  printf '%s status=ok target=%s\\n' \"$timestamp\" \"$target\"\nelse",
+    "matches": 1
+  },
+  {
+    "from": "sudo mkdir -p /opt/aiops/bin\nsudo mkdir -p /var/log/aiops",
+    "to": "sudo mkdir -p /opt/aiops/bin",
+    "matches": 1
+  },
+  {
+    "from": "授权：\n\n```bash\nsudo chmod +x /opt/aiops/bin/healthcheck.sh\n```",
+    "to": "先像收信一样读这段脚本。我们只接收本机已知的极短纯文本，不用它处理任意外部响应、二进制文件或敏感正文。`-f` 让常见的网页错误产生失败返回，`-sS` 隐去进度而保留错误信息，连接和总等待分别设上限。`--write-out` 在响应末尾再加一个换行和网页状态码，像把回执夹到信封最后。即使正文里原本有换行，最后一段仍是工具单独附上的号码。[请求工具参数说明](https://curl.se/docs/manpage.html#-w)\n\n下一行用两个井号从前面去掉尽量长的、结尾是换行的片段，剩下最后的号码。再下一行用百分号从尾部去掉最短的“换行加后续文字”，留下原正文。这里 `$'\\n'` 在 Bash 中代表一个换行。初学时可以在纸上画两行，上面写 `classroom-ok`，下面写 `200`，先把最后一行折过去，再把上面折过去，就知道两次截取各在做什么了。\n\n现在验收两件事：号码必须是二百，正文必须是指定的文字，允许它带一个结尾换行。正文不合格时只打印原因，不泄露实际内容，脚本自己选用四十五。请求工具先失败时就走另一支，记下它自己的返回码。两种记录可能都叫失败，解释时请看 `reason` 或 `curl_exit` 来区分来源。\n\n确认脚本属于练习管理员、普通用户不能改写它，在此机检查语法，再赋予执行权限：\n\n```bash\nsudo bash -n /opt/aiops/bin/healthcheck.sh\nsudo chmod 0755 /opt/aiops/bin/healthcheck.sh\n```",
+    "matches": 1
+  },
+  {
+    "from": "- 真正要看 `Result` 和退出码。",
+    "to": "- 结合本次时间、`Result`、进程结束方式、退出码和对应日志。完成后不再被引用的工作可能已经释放运行记录，再查到空时间和零值不能单独证明成功。",
+    "matches": 1
+  },
+  {
+    "from": "把 URL 改成不存在的端口：",
+    "to": "先用 `ss -ltn 'sport = :65530'` 确认这个练习端口没有监听；若已占用，另选一个未使用的端口并同步替换，不要干扰其他程序。把本练习服务文件中原来那行地址改到这个已核实没有监听者的位置：",
+    "matches": 1
+  },
+  {
+    "from": "### 2. 创建 oneshot service",
+    "to": "**先别急着交给定时器。** 在刚才那台只提供练习文件的本地服务器目录里，用编辑器再建一个 `invalid.txt`，只写一行 `not-approved`，确认 `missing` 这个名字不存在。在第二个普通终端逐行执行下面的对照，第一行只影响本次调用使用的地址，下一条立即看上一次命令退出了多少。第三行换成一个不存在的路径。\n\n```bash\nAIOPS_HEALTH_URL=http://127.0.0.1:18086/invalid.txt /opt/aiops/bin/healthcheck.sh\nprintf 'wrong-body=%s\\n' \"$?\"\nAIOPS_HEALTH_URL=http://127.0.0.1:18086/missing /opt/aiops/bin/healthcheck.sh\nprintf 'missing=%s\\n' \"$?\"\n/opt/aiops/bin/healthcheck.sh\n```\n\n我的隔离机中，第一份错误正文仍收到网页状态二百，却被脚本以四十五拒绝；第二次服务器给四百零四，请求工具返回二十二；最后一次恢复正确目标，状态为零。停掉这台练习服务器后再单独请求，我还得到过七，表示当时连接没有建立。你现在先保持服务器运行，后面还要用它。注意不同故障可能表现为超时等其他返回，不能把这组数字套成所有机器上的固定预言。\n\n如果两次都成功，先核对保存的是不是刚才那一版脚本、变量名是否拼对，再分别请求对应地址，看服务器终端实际收到哪条路径。若连正确目标也得到四十五，先检查是否多了一行空白、保存成另一种换行或者带入不可见的文件头。不要直接放宽成只要含有某个词就算过关。\n\n### 2. 创建 oneshot service",
+    "matches": 1
+  },
+  {
+    "from": "只删除本次 `health` 文件与确认空的临时目录",
+    "to": "只删除本次 `health` 和用于对照的 `invalid.txt` 文件，再移除确认空的临时目录",
+    "matches": 1
+  },
+  {
+    "from": "1. systemd 在 Linux 中负责什么？\n2. 为什么说 systemd 通常是 PID 1？\n3. unit 是什么？常见 unit 类型有哪些？\n4. `.service` 文件的 `[Unit]`、`[Service]`、`[Install]` 分别做什么？\n5. `systemctl start` 和 `systemctl enable` 有什么区别？\n6. 修改 unit 文件后为什么要执行 `daemon-reload`？\n7. `After` 和 `Requires` 有什么区别？\n8. `Wants` 和 `Requires` 有什么区别？\n9. `Type=simple`、`Type=exec`、`Type=oneshot` 有什么区别？\n10. `Restart=on-failure` 和 `Restart=always` 有什么区别？\n11. `Start request repeated too quickly` 可能是什么原因？\n12. 如何查看某个服务最近 100 行日志？\n13. 如何查看某个服务是否开机自启？\n14. `masked` 和 `disabled` 有什么区别？\n15. 为什么服务手工启动正常，systemd 启动失败？\n16. `journalctl -b` 和 `journalctl -b -1` 有什么区别？\n17. 如何查看一个服务的 unit 文件和 drop-in override？\n18. systemd timer 和 cron 有什么区别？\n19. systemd 如何帮助 AIOps 做自动化恢复？\n20. 自动化重启服务前应该采集哪些证据？",
+    "to": "先把每道题当作接班时的一次追问。遮住答案，用自己的实验举例；说到某个状态时，补一句它不能证明什么。\n\n**1. systemd 在 Linux 中负责什么？**\n\n它把系统里的各种工作描述为可管理的单元，组织启动与停止，跟踪状态与相关进程。它可以知道程序是否退出，却需要应用或外部观察者告诉它这笔订单究竟有没有完成。若要跨机器重新选择负责人，还要另有协调机制。\n\n**2. 为什么说 systemd 通常是 PID 1？**\n\n在使用它作为系统初始化程序的环境里，内核启动用户空间，通常由它以一号进程的身份承担系统启动和管理职责。进程编号的英文缩写是 PID。容器里的一号可能就是业务程序，用户自己的管理器也不是系统一号，先看实际环境。\n\n**3. unit 是什么？常见 unit 类型有哪些？**\n\n单元是管理器认识的一份工作或一种状态。有的负责运行程序，有的代表时钟、监听入口、路径监视、挂载或一组启动目标。看到同名前缀先问后缀：时钟正在活动，说明它可以安排工作，不等于对应脚本已经完成。\n\n**4. `.service` 文件的 `[Unit]`、`[Service]`、`[Install]` 分别做什么？**\n\n第一段回答和谁有关、按什么次序、是否满足启动条件；第二段决定服务怎样执行和监督；第三段主要交代启用时如何建立安装关系。把启动命令写在安装段不会交给服务执行，写了安装段也不会自己产生一次启动请求。\n\n**5. `systemctl start` 和 `systemctl enable` 有什么区别？**\n\n启动是请求现在进入相应状态，启用主要是按说明建立以后被拉起的关系。需要两者可以在明确获准后考虑带 `--now`。确认时分别看当前活动情况、启用状态以及下次确实走到的目标，不能拿一份结果回答三个问题。\n\n**6. 修改 unit 文件后为什么要执行 `daemon-reload`？**\n\n管理器可能仍持有原来读过的定义。重读让它重新处理单元及依赖，却不会把已经运行的进程自动换成新程序。修改只影响后续执行的工作目录时，还要计划新的一次运行并检查新进程和业务结果。应用自己的配置重载则是另一条路径。\n\n**7. `After` 和 `Requires` 有什么区别？**\n\n排序只在双方都参与相应工作时约束次序。强依赖把需要的对象也请来，配合适当的排序，前者启动失败可以挡住后者。若前者只是条件不符而被略过，不能假设一定阻断。用有旧成品、缺候选稿的例子就能说明差别。\n\n**8. `Wants` 和 `Requires` 有什么区别？**\n\n前者允许所需程度较低的同伴准备失败时自己仍可能继续，后者约束更强；两者都不替你决定先后。可选台标拿不到能否用本地版本，和必须收到批准清单才能出门，是选择关系前要问的两个业务问题。\n\n**9. `Type=simple`、`Type=exec`、`Type=oneshot` 有什么区别？**\n\n第一种在派生进程后就可能继续；第二种能等主要程序的执行步骤成功；第三种适用于要等一次工作命令做完。前两种都不能自动证明缓存已热好；第三种若只是投递远程作业，也不能直接证明远程作业完成。\n\n**10. `Restart=on-failure` 和 `Restart=always` 有什么区别？**\n\n失败重启按管理器归类的故障处理，后者连正常退出也可能再次拉起。显式停止不能简单按程序自行退出解释。一次性类型不允许用 `always` 或 `on-success` 让成功收尾变成无限循环。先找失败是否值得重试，再选间隔与上限。\n\n**11. `Start request repeated too quickly` 可能是什么原因？**\n\n这说明启动频率触碰了限制，不一定只有自动重启才会消耗尝试机会。回看最早的一次失败、手动调用和外部控制器的重复请求，修复起因后才评估等待或针对性重置。反复重置会让错误任务继续占用资源。\n\n**12. 如何查看某个服务最近 100 行日志？**\n\n以示例服务为例，`journalctl -u demo.service -n 100 --no-pager` 取最近至多一百条可见记录。如果问题发生在上一次开机，先定位正确的启动与时间窗口。空结果还要排除权限、留存和日志去向，不能直接报告没有发生故障。\n\n**13. 如何查看某个服务是否开机自启？**\n\n`systemctl is-enabled demo.service` 看安装关系的状态，再看链接挂到哪个目标、目标是否参与实际引导、启动时条件是否满足。即便没有独立的启用规则，也可能被别的工作拉起。要证明上次开机真跑过，还要查相应开机记录。\n\n**14. `masked` 和 `disabled` 有什么区别？**\n\n禁用主要移去相应的启用关系，不阻止所有手动或依赖请求。屏蔽会让正常加载和启动该单元受阻。两者本身都不等于此前运行的工作已停止。碰到屏蔽先核对维护原因、配置位置和审批，不把解除它当作第一步。\n\n**15. 为什么服务手工启动正常，systemd 启动失败？**\n\n优先对照实际运行身份、工作目录、解释器路径、输入和输出权限、挂载、应用参数与依赖到达时机。终端可能正好站在正确目录并加载了个人环境。在同等限制的练习环境一次只改一个差异，先看程序有没有进入自己的第一行。\n\n**16. `journalctl -b` 和 `journalctl -b -1` 有什么区别？**\n\n前者通常看本次开机，后者按可见的启动记录回看前一次。先用 `journalctl --list-boots` 看可用范围和标识。若没有所需那一次，查保留时间、存储方式和集中采集；重新设置持久保存也不会补回已经丢失的过去。\n\n**17. 如何查看一个服务的 unit 文件和 drop-in override？**\n\n先用 `systemctl cat demo.service` 看磁盘上的主文件与补充配置，再看 `systemctl show demo.service -p FragmentPath -p DropInPaths -p ExecStart` 核实管理器认识的文件和启动参数。对可能含敏感值的参数只在授权环境检查；还要区分重读后的定义与旧进程实际使用的版本。\n\n**18. systemd timer 和 cron 有什么区别？**\n\n传统定时表擅长用简短规则排工作；这类定时单元能把时间安排和具体服务分开，复用依赖、执行环境、资源与日志。它也有日历时间与相对间隔之分。选择依据是要不要利用这些管理能力，不能许诺由一个计时器自动保证每个时段恰好完成一次。\n\n**19. systemd 如何帮助 AIOps 做自动化恢复？**\n\n把状态、退出分类、尝试数与日志当作候选线索，结合真实请求或产物先验证影响。仅对已知且可逆的故障开放受控操作，限定主机、批次、次数和人工接手条件。若缺少一个必要的交付确认，应请求核查，不应默认再发送一次。\n\n**20. 自动化重启服务前应该采集哪些证据？**\n\n记录机器与时区、受影响实例和版本、最近变更、工作及进程的起止、当前失败分类、重启次数、资源与依赖变化、业务错误和已交付编号。若现有进程仍持有未完成工作，停前先决定怎么交接。只收必要的脱敏片段，操作后用同一业务动作复验。",
+    "matches": 1
+  },
+  {
+    "from": "├─1234 nginx: master process",
+    "to": "├─1234 nginx: master process（主进程，管理配置和工作进程）",
+    "matches": 1
+  },
+  {
+    "from": "└─1235 nginx: worker process",
+    "to": "└─1235 nginx: worker process（工作进程，实际接收和处理连接）",
+    "matches": 1
+  },
+  {
+    "from": "上面保留原始输出形式。",
+    "to": "上面是教学示意。最后两条分支括号内为中文旁注，不是终端输出。编号和进程数量会随现场变化。",
+    "matches": 1
+  }
+]

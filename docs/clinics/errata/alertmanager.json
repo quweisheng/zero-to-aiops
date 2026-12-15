@@ -1,0 +1,12 @@
+[
+  {
+    "from": "| `severity=~\"warning|critical\"` | 正则匹配 |",
+    "to": "| `severity=~\"warning\\|critical\"` | 正则匹配 |",
+    "matches": 1
+  },
+  {
+    "from": "| `env!~\"dev|test\"` | 正则不匹配 |",
+    "to": "| `env!~\"dev\\|test\"` | 正则不匹配 |",
+    "matches": 1
+  }
+]

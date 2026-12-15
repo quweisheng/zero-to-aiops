@@ -56,6 +56,13 @@
 | [AIOps 闭环：字幕落后半分钟，申请的处理位究竟加上了吗？](./sre-aiops/aiops-loop.md#workshop) | [两项申请都写着结果未知，为什么一项已生效、一项没发生？](./sre-aiops/aiops-loop.md#workshop-interview) |
 | [变更管理：琴房改约半小时，哪一张单让旧版回不去了？](./sre-aiops/change-management.md#workshop) | [两份确认、一次超时、后台说零行，谁能拿到琴房？](./sre-aiops/change-management.md#workshop-interview) |
 | [Runbook：图书馆西门的活动时间为何对调？](./sre-aiops/runbook.md#workshop) | [收件号查不到，能否补发？](./sre-aiops/runbook.md#workshop-interview) |
+| [Markdown：借伞处的“待擦干”怎么丢了？](./foundation/markdown.md#workshop) | [六项检查全过，为什么还不能交班？](./foundation/markdown.md#workshop-interview) |
+| [GitHub：两份通过的改动合在一起，为什么只剩十五分钟参观？](./foundation/github.md#workshop) | [两份申请都通过了，怎么证明合并后还能用，而且真的已经发布？](./foundation/github.md#workshop-interview) |
+| [VitePress：小岛观测簿有正文，为什么交班书签失灵了？](./foundation/vitepress.md#workshop) | [为什么能看到构建成功的提示，网页里却只剩标题？](./foundation/vitepress.md#workshop-interview) |
+| [Shell / PowerShell：少了三只周转箱，为什么脚本说已经收齐？](./foundation/shell-powershell.md#workshop) | [明明少了三只，为什么直接运行返回十，换一个启动方式却只剩一？](./foundation/shell-powershell.md#workshop-interview) |
+| [systemd：广播站为什么又念了昨天的稿子？](./foundation/systemd.md#workshop) | [启动请求返回零，谁能证明今天这版已经播出？](./foundation/systemd.md#workshop-interview) |
+| [网络基础：票亭已出票，为什么只收到半张？](./foundation/networking.md#workshop) | [同样等了一秒半，慢在第一次回话前还是回话后？](./foundation/networking.md#workshop-interview) |
+| [Go：别把没查到的货架填成零库存](./foundation/golang.md#workshop) | [两个人并发盘点，怎样保证每一张单都有去向？](./foundation/golang.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |

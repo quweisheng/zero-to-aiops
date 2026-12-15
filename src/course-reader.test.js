@@ -32,6 +32,24 @@ describe('课程和面试题使用同一份讲义', () => {
     expect(evidence.raw).toContain('作者自评，未交叉审校')
   })
 
+  it('keeps pipelines, regex alternatives and literal separators inside their cells', async () => {
+    const examples = {
+      'cloud-native/docker': ['HEALTHCHECK CMD curl -f localhost:8000/health || exit 1'],
+      'foundation/linux': ['sort file | uniq -c', 'cmd | tee out.log', 'cat hosts | xargs -I{} ping -c1 {}'],
+      'foundation/markdown': ['|', '| 字段 | 含义 |', '|---|'],
+      'foundation/shell-powershell': ['ps aux | grep nginx', '"ok" | Set-Content report.txt -Encoding UTF8',
+        "ps aux --sort=-pcpu | sed -n '1,11p'", 'Get-Process | Sort-Object CPU -Descending'],
+      'frontend/javascript': ['||'],
+      'observability/alertmanager': ['severity=~"warning|critical"', 'env!~"dev|test"'],
+    }
+    for (const [path, expected] of Object.entries(examples)) {
+      const { raw, route } = await loadDocByRoute('/tech-stack/' + path)
+      const doc = new DOMParser().parseFromString(await renderMarkdown(raw, route), 'text/html')
+      const actual = Array.from(doc.querySelectorAll('td code'), el => el.textContent)
+      expect(actual, path).toEqual(expect.arrayContaining(expected))
+    }
+  })
+
   it('keeps every original fenced example, with the interview before the final task', async () => {
     expect(courses.length).toBeGreaterThanOrEqual(115)
     const search = new Map(JSON.parse(readFileSync('public/search-index.json', 'utf8')).map(d => [d.route, d.text]))
@@ -42,7 +60,16 @@ describe('课程和面试题使用同一份讲义', () => {
       const plain = composeLesson(base, clinic)
       expect(code(plain), doc.route).toEqual(code(base))
       expect(raw.split('\n')[2], doc.route).toMatch(/^## 第一课：/)
-      const sections = marked.lexer(raw).filter(t => t.type === 'heading' && t.depth === 2).map(t => t.text)
+      const tokens = marked.lexer(raw)
+      // GFM silently truncates surplus cells, even around inline code. Check before padding/truncation.
+      marked.walkTokens(tokens, token => {
+        if (token.type !== 'table') return
+        for (const line of token.raw.trimEnd().split('\n').slice(2)) {
+          const cells = line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/)
+          expect(cells.length, doc.route + ': ' + line).toBeLessThanOrEqual(token.header.length)
+        }
+      })
+      const sections = tokens.filter(t => t.type === 'heading' && t.depth === 2).map(t => t.text)
       const interview = sections.findIndex(title => title.startsWith('模拟面试：'))
       expect(interview, doc.route).toBeGreaterThan(0)
       expect(sections.findIndex(title => title.includes('独立通关')), doc.route).toBeGreaterThan(interview)

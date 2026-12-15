@@ -2,11 +2,11 @@
 
 这张表来自实际文章内容，帮助你看到每篇的篇幅和继续补强的方向。正文汉字数排除代码、终端输出和文字图；英文术语不折算成汉字。数字达到目标只说明篇幅，不证明内容已经掌握或通过人工终审。
 
-当前纳入 115 篇技术栈，45 篇中文正文不少于 40,000 字。其余 70 篇仍需继续扩写，差额逐篇列在下表。
+当前纳入 115 篇技术栈，52 篇中文正文不少于 40,000 字。其余 63 篇仍需继续扩写，差额逐篇列在下表。
 
 逐篇统计网站合并后的单篇课程，包含第一课、原教材、新增工作坊和模拟面试。另编的[题库](../interview/tech-stack-practice.md)不重复计入。请分别查阅[原教材评测](./teaching-review.md)和[新增讲义复核](./clinic-review.md)。
 
-中文正文合计 2,864,216 汉字，115 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。
+中文正文合计 3,056,937 汉字，115 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。
 
 “结构线索待复核”是关键词扫描提示：出现对应词语不等于实验已执行；没有对应词语也不必然缺内容。英文图及图内英文分支行分别检查，避免只翻译标题就掩盖下级术语；提示仍需人工区分知识地图、合法命令和样例输出，并检查紧邻正文是否已有准确解释。学习路线、面试模块与模板另按能否指导行动复核，不强行套用万字篇幅。
 
@@ -28,7 +28,7 @@
 | [Calico 深讲](./cloud-native/calico.md) | 12,306 | 19,453 | 8,163 | 27,694 | 3 | 人工复核机制、实验与答案 |
 | [Cilium 深讲](./cloud-native/cilium.md) | 12,449 | 21,227 | 8,942 | 27,551 | 3 | 人工复核机制、实验与答案 |
 | [Docker Compose 精讲](./cloud-native/docker-compose.md) | 12,179 | 19,368 | 16,070 | 27,821 | 3 | 人工复核机制、实验与答案 |
-| [Docker](./cloud-native/docker.md) | 41,661 | 52,544 | 26,259 | 0 | 3 | 人工复核机制、实验与答案 |
+| [Docker](./cloud-native/docker.md) | 41,661 | 52,502 | 26,314 | 0 | 3 | 人工复核机制、实验与答案 |
 | [etcd 深讲](./cloud-native/etcd.md) | 12,291 | 17,759 | 9,457 | 27,709 | 3 | 人工复核机制、实验与答案 |
 | [Harbor 深讲](./cloud-native/harbor.md) | 12,233 | 17,937 | 6,416 | 27,767 | 3 | 人工复核机制、实验与答案 |
 | [Helm](./cloud-native/helm.md) | 12,606 | 21,189 | 19,728 | 27,394 | 3 | 人工复核机制、实验与答案 |
@@ -74,27 +74,27 @@
 | [向量数据库](./data-ai/vector-database.md) | 45,527 | 54,697 | 31,579 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Apache ZooKeeper 深讲](./data-ai/zookeeper.md) | 14,593 | 18,704 | 6,022 | 25,407 | 3 | 人工复核机制、实验与答案 |
 | [Git 深讲](./foundation/git.md) | 42,557 | 49,150 | 22,613 | 0 | 3 | 人工复核机制、实验与答案 |
-| [GitHub](./foundation/github.md) | 11,843 | 18,489 | 7,257 | 28,157 | 3 | 人工复核机制、实验与答案 |
-| [Go（Golang）深讲](./foundation/golang.md) | 15,763 | 28,940 | 26,716 | 24,237 | 3 | 人工复核机制、实验与答案 |
+| [GitHub](./foundation/github.md) | 40,114 | 49,747 | 13,795 | 0 | 3 | 人工复核机制、实验与答案 |
+| [Go（Golang）深讲](./foundation/golang.md) | 40,461 | 56,005 | 38,395 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Java 技术栈深讲](./foundation/java.md) | 42,193 | 57,243 | 37,333 | 0 | 3 | 人工复核机制、实验与答案 |
-| [Linux 深讲](./foundation/linux.md) | 41,504 | 48,477 | 18,430 | 0 | 3 | 人工复核机制、实验与答案 |
-| [Markdown](./foundation/markdown.md) | 11,986 | 15,898 | 6,075 | 28,014 | 3 | 人工复核机制、实验与答案 |
-| [网络基础](./foundation/networking.md) | 12,422 | 17,965 | 11,295 | 27,578 | 3 | 人工复核机制、实验与答案 |
+| [Linux 深讲](./foundation/linux.md) | 41,519 | 48,433 | 18,500 | 0 | 3 | 人工复核机制、实验与答案 |
+| [Markdown](./foundation/markdown.md) | 40,163 | 47,262 | 16,377 | 0 | 3 | 人工复核机制、实验与答案 |
+| [网络基础](./foundation/networking.md) | 40,335 | 48,935 | 20,815 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Python](./foundation/python.md) | 40,672 | 48,012 | 37,540 | 0 | 3 | 人工复核机制、实验与答案 |
 | [RESTful API 技术栈深讲](./foundation/restful-api.md) | 42,553 | 51,113 | 34,477 | 0 | 3 | 人工复核机制、实验与答案 |
-| [Shell / PowerShell](./foundation/shell-powershell.md) | 12,201 | 16,976 | 11,815 | 27,799 | 3 | 人工复核机制、实验与答案 |
-| [systemd](./foundation/systemd.md) | 12,768 | 19,121 | 20,598 | 27,232 | 3 | 英文图 1 处、图内英文行 2 处 |
-| [VitePress](./foundation/vitepress.md) | 12,009 | 16,865 | 9,406 | 27,991 | 3 | 人工复核机制、实验与答案 |
+| [Shell / PowerShell](./foundation/shell-powershell.md) | 40,078 | 48,355 | 21,023 | 0 | 3 | 人工复核机制、实验与答案 |
+| [systemd](./foundation/systemd.md) | 40,295 | 49,425 | 31,685 | 0 | 3 | 人工复核机制、实验与答案 |
+| [VitePress](./foundation/vitepress.md) | 40,238 | 47,940 | 18,941 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Ajax 技术栈深讲](./frontend/ajax.md) | 12,010 | 16,742 | 9,393 | 27,990 | 3 | 人工复核机制、实验与答案 |
 | [CSS 技术栈深讲](./frontend/css.md) | 11,995 | 16,068 | 7,358 | 28,005 | 3 | 人工复核机制、实验与答案 |
 | [HTML 技术栈深讲](./frontend/html.md) | 11,956 | 15,651 | 6,992 | 28,044 | 3 | 人工复核机制、实验与答案 |
-| [JavaScript 技术栈深讲](./frontend/javascript.md) | 12,285 | 16,320 | 8,308 | 27,715 | 3 | 人工复核机制、实验与答案 |
+| [JavaScript 技术栈深讲](./frontend/javascript.md) | 12,290 | 16,325 | 8,310 | 27,710 | 3 | 人工复核机制、实验与答案 |
 | [React 技术栈深讲](./frontend/react.md) | 12,102 | 19,549 | 7,617 | 27,898 | 3 | 人工复核机制、实验与答案 |
 | [TypeScript 技术栈深讲](./frontend/typescript.md) | 11,847 | 15,933 | 13,351 | 28,153 | 3 | 人工复核机制、实验与答案 |
 | [Vue 技术栈深讲](./frontend/vue.md) | 11,722 | 17,470 | 9,603 | 28,278 | 3 | 人工复核机制、实验与答案 |
 | [Apache Tomcat 技术栈深讲](./middleware-application-platform/tomcat.md) | 14,635 | 23,038 | 14,953 | 25,365 | 3 | 人工复核机制、实验与答案 |
 | [IBM WebSphere 技术栈深讲](./middleware-application-platform/websphere.md) | 40,930 | 59,836 | 24,040 | 0 | 3 | 人工复核机制、实验与答案 |
-| [Alertmanager](./observability/alertmanager.md) | 49,911 | 61,881 | 41,859 | 0 | 23 | 人工复核机制、实验与答案 |
+| [Alertmanager](./observability/alertmanager.md) | 49,920 | 61,845 | 41,902 | 0 | 23 | 人工复核机制、实验与答案 |
 | [Elasticsearch](./observability/elasticsearch.md) | 42,516 | 52,896 | 35,614 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Grafana 精讲](./observability/grafana.md) | 47,343 | 61,128 | 22,296 | 0 | 23 | 人工复核机制、实验与答案 |
 | [Grafana Loki](./observability/loki.md) | 45,115 | 55,157 | 33,016 | 0 | 3 | 人工复核机制、实验与答案 |

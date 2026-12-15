@@ -2,6 +2,16 @@
 
 目标：每个技术栈一个阅读入口，以老师带学生完成真实学习任务的方式，讲清概念、机制、实验、排障、生产取舍和面试表达。允许重组文章，不把固定标题或字数当成掌握证明。
 
+## 2026-12-15 第九批：从第一张交班单到自己写盘点程序
+
+第一次接触电脑运维，可以分三段走。每次只带走一个能向同学展示的结果。
+
+1. **写下别人能找到的说明。** 在 [Markdown 借伞处](./foundation/markdown.md#workshop)找回交班单里的“待擦干”，去 [GitHub 自然馆](./foundation/github.md#workshop)合并两个人对同一份通知的修改，再到 [VitePress 小岛观测簿](./foundation/vitepress.md#workshop)让旧书签仍能指向正确的步骤。
+2. **看懂机器给出的证据。** 在 [Shell 与 PowerShell 回收站](./foundation/shell-powershell.md#workshop)核算缺少的箱子，去 [systemd 广播站](./foundation/systemd.md#workshop)找出播错节目的原因，最后沿[网络取票路径](./foundation/networking.md#workshop)分清“已经出票”和“手机收到了整张票”。
+3. **把你的判断写成程序。** 在 [Go 仓库盘点](./foundation/golang.md#workshop)学会让程序分开记录“确认无货”和“还没有查到”。让多名盘点员同时开工时，试着证明没有漏单。
+
+七门均有独立答辩，均为**作者自评，未交叉审校**。同步修复了部分旧表格中命令被竖线截断的问题。实测环境和未验证范围见[逐门记录](./clinic-review.md)，篇幅见[教学覆盖表](./teaching-coverage.md)。
+
 ## 2026-12-15 第八批：第一次接班，从哪里开始
 
 不需要集群或云账号。先打开 [Runbook 图书馆值班卡](./sre-aiops/runbook.md#workshop)，把两处入口的活动时间写在纸上。若能说清“没有去看”和“看见空白”有什么区别，再去做这四道选择：

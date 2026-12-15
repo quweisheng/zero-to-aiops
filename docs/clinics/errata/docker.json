@@ -1,0 +1,7 @@
+[
+  {
+    "from": "| 怎么用 | `HEALTHCHECK CMD curl -f localhost:8000/health || exit 1` |",
+    "to": "| 怎么用 | `HEALTHCHECK CMD curl -f localhost:8000/health \\|\\| exit 1` |",
+    "matches": 1
+  }
+]

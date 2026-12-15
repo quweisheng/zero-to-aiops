@@ -1,0 +1,17 @@
+[
+  {
+    "from": "| `uniq` | 去重 | `sort file | uniq -c` | 统计重复行 |",
+    "to": "| `uniq` | 去重 | `sort file \\| uniq -c` | 统计重复行 |",
+    "matches": 1
+  },
+  {
+    "from": "| `tee` | 同时输出和写文件 | `cmd | tee out.log` | 保留执行证据 |",
+    "to": "| `tee` | 同时输出和写文件 | `cmd \\| tee out.log` | 保留执行证据 |",
+    "matches": 1
+  },
+  {
+    "from": "| `xargs` | 把输入转参数 | `cat hosts | xargs -I{} ping -c1 {}` | 批量处理 |",
+    "to": "| `xargs` | 把输入转参数 | `cat hosts \\| xargs -I{} ping -c1 {}` | 批量处理 |",
+    "matches": 1
+  }
+]

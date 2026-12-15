@@ -84,14 +84,16 @@ describe('getDocByRoute', () => {
     expect(doc?.raw).toContain(evidence)
   })
 
-  it('can load every exported document route with its current Markdown title', async () => {
+  it('exports at least one document to check', () => {
     expect(docs.length).toBeGreaterThan(0)
-    for (const metadata of docs) {
-      const doc = await loadDocByRoute(metadata.route)
-      expect(doc, metadata.route).toBeDefined()
-      expect(doc?.raw.trim().length, metadata.route).toBeGreaterThan(0)
-      expect(doc?.title, metadata.route).toBe(extractTitle(doc?.raw ?? ''))
-    }
+  })
+
+  // Keep the normal timeout and report the exact route if a lazy import stalls.
+  it.each(docs.map(({ route }) => route))('loads %s with its current Markdown title', async route => {
+    const doc = await loadDocByRoute(route)
+    expect(doc, route).toBeDefined()
+    expect(doc?.raw.trim().length, route).toBeGreaterThan(0)
+    expect(doc?.title, route).toBe(extractTitle(doc?.raw ?? ''))
   })
 
   it('loads the Nengke AI platform operations interview route from the interview navigation', async () => {

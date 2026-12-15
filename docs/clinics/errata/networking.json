@@ -1,0 +1,222 @@
+[
+  {
+    "from": "[RFC 9110: HTTP Semantics]",
+    "to": "[网页请求与响应的含义（RFC 9110: HTTP Semantics）]",
+    "matches": 1
+  },
+  {
+    "from": "[HTTP core specifications]",
+    "to": "[网页核心规范索引（HTTP core specifications）]",
+    "matches": 1
+  },
+  {
+    "from": "[RFC 8446: TLS 1.3]",
+    "to": "[传输层安全协议一点三版（RFC 8446: TLS 1.3）]",
+    "matches": 1
+  },
+  {
+    "from": "[RFC 9293: Transmission Control Protocol]",
+    "to": "[传输控制协议（RFC 9293: Transmission Control Protocol）]",
+    "matches": 1
+  },
+  {
+    "from": "[RFC 1034: DNS concepts and facilities]",
+    "to": "[域名系统基本概念（RFC 1034: DNS concepts and facilities）]",
+    "matches": 1
+  },
+  {
+    "from": "[RFC 1035: DNS implementation and specification]",
+    "to": "[名字查询的实现和规范（RFC 1035: DNS implementation and specification）]",
+    "matches": 1
+  },
+  {
+    "from": "[RFC 8499: DNS terminology](https://www.rfc-editor.org/info/rfc8499/)",
+    "to": "[早期域名术语表，已由下项取代（RFC 8499: DNS terminology）](https://www.rfc-editor.org/info/rfc8499/)\n- [域名系统术语与修订说明（RFC 9499）](https://www.rfc-editor.org/rfc/rfc9499.html)",
+    "matches": 1
+  },
+  {
+    "from": "[Linux `ip(8)` manual]",
+    "to": "[查询网络对象（Linux `ip(8)` manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[Linux `ip-route(8)` manual]",
+    "to": "[查看和理解路由（Linux `ip-route(8)` manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[Linux `resolv.conf(5)` manual]",
+    "to": "[系统解析器配置（Linux `resolv.conf(5)` manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[Linux `getaddrinfo(3)` manual]",
+    "to": "[程序怎样取得候选地址（Linux `getaddrinfo(3)` manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[curl manual]",
+    "to": "[命令行请求与统计字段（curl manual）]",
+    "matches": 1
+  },
+  {
+    "from": "[OpenSSL `s_client` manual]",
+    "to": "[加密连接调试工具（OpenSSL `s_client` manual）]",
+    "matches": 1
+  },
+  {
+    "from": "RFC 1034 / RFC 1035 / RFC 8499",
+    "to": "RFC 1034 / RFC 1035 / RFC 9499",
+    "matches": 1
+  },
+  {
+    "from": "用户说“页面打不开”。",
+    "to": "这条英文告警说，支付接口返回五百段错误的比例超过百分之十。先要求知道哪段时间、哪些请求、由哪个入口统计，有没有漏掉还没拿到网页状态就离开的顾客。用户说“页面打不开”。",
+    "matches": 1
+  },
+  {
+    "from": "入门阶段要先抓这条主线：",
+    "to": "本节先按直接新建连接、常见加密网页走传输控制协议的情形画图。这是各种工作的分工，不代表所有请求都一定逐格重走。DNS 是域名系统，像查名字的地址簿；IP 是网际协议，地址用于选路；TCP 是传输控制协议，在双方之间运送有序字节；TLS 是传输层安全协议，负责保护交谈和核实身份；HTTP 是超文本传输协议，用来约定网页请求与答复。加密保护下的网页访问常写作 HTTPS。后面还会遇到缓存、已有连接、代理和使用其他传输方式的网页第三版。",
+    "matches": 1
+  },
+  {
+    "from": "SYN\nSYN-ACK\nACK",
+    "to": "SYN（顾客提出同步序号）\nSYN-ACK（柜台确认对方的序号，同时提出自己的序号）\nACK（顾客确认柜台的序号）",
+    "matches": 1
+  },
+  {
+    "from": "因为 scheme 是 HTTPS，TCP 连接建立后还要 TLS：",
+    "to": "这里所选的网址方案是加密网页。以下按传输层安全协议一点三版、常规证书认证的全新会话概括主要事件，省略其他握手消息和可选分支，并非完整报文清单。密钥协商的一部分已发生在双方的开场里，后续的证书并不是等到最后才启动保密：",
+    "matches": 1
+  },
+  {
+    "from": "ClientHello (带 SNI: api.example.com)\nServerHello\nCertificate\n密钥协商\nFinished",
+    "to": "ClientHello（客户端提出能力，可带站点名称 SNI 与密钥协商材料）\nServerHello（服务端选定参数，双方据协商结果导出握手密钥）\nCertificate（服务端送上证书，后续还需验证身份和握手签名）\nFinished（双方分别验证握手记录，省略中间步骤）",
+    "matches": 1
+  },
+  {
+    "from": "### 6. HTTP 请求",
+    "to": "这里的 CA 是证书颁发机构，SNI 是服务端名称指示。前者帮助建立可信身份链，后者帮助共用入口选择要接待的站点。相应的检查目的不同。[握手消息与密钥协商](https://www.rfc-editor.org/rfc/rfc8446.html#section-4)、[服务身份核对](https://www.rfc-editor.org/rfc/rfc9525.html)。\n\n### 6. HTTP 请求",
+    "matches": 1
+  },
+  {
+    "from": "如果希望外部访问，应用通常要绑定：\n\n```text\n0.0.0.0\n```\n例如 FastAPI：\n\n```bash\nuvicorn app:app --host 0.0.0.0 --port 8000\n```",
+    "to": "这里的 `127.0.0.1:8000` 是本地地址一列，右边 `0.0.0.0:*` 是监听时尚未指定的对端，不能把两列看反。若这个程序只供本机的反向代理访问，当前绑定可能正合要求。确实需要其他机器直接接入时，先核对批准的服务地址、暴露范围、身份校验和访问规则，优先按设计选具体接口。把地址换成通配监听会改变暴露范围，不是一次无害的连通性测试。",
+    "matches": 1
+  },
+  {
+    "from": "服务可能只监听 `127.0.0.1`。外部访问需要监听 `0.0.0.0` 或具体内网 IP，并放通防火墙和安全组。",
+    "to": "先问这项服务设计上是否只允许本机代理访问。核对监听所在的网络环境、正式入口和批准的访问路径。若应通过代理进入，就查代理到后端这一段；若本该直接提供服务，再由负责方核实实际绑定地址和访问范围，不为一次测试全面放开规则。",
+    "matches": 1
+  },
+  {
+    "from": "`scope global` | 全局作用域",
+    "to": "`scope global` | 地址作用域标记，不证明公网可达；这里仍是私有地址",
+    "matches": 1
+  },
+  {
+    "from": "192.168.1.10 api.local",
+    "to": "192.168.1.10 api.test",
+    "matches": 1
+  },
+  {
+    "from": "同一域名在不同环境结果不同并不一定是错误：",
+    "to": "同一域名在不同环境结果不同并不一定是错误。下面是用公开示例名字说明查询语法，不要求你能从这些占位示例获得某一条有效地址。仅使用环境允许的解析器，绝不把真实内部名字交给公共服务，也不要把公司的内部地址或抓取结果贴到公开仓库：",
+    "matches": 1
+  },
+  {
+    "from": "如果网关 ARP 异常，可能表现为：",
+    "to": "上面这行的 `dev` 指接口，`lladdr` 后面是本段要用的链路地址，`REACHABLE` 表示最近有可达性确认。从甲去外网时，通常先解析所选下一跳，而不是直接在本地找远处网站的网卡。若默认网关的邻居解析遇到困难，首先可能影响的是需要经它转交的流量：",
+    "matches": 1
+  },
+  {
+    "from": "- 同网段偶发不通。\n- 默认网关 ping 不通。",
+    "to": "- 本段直接找另一台机器可能仍正常，需要网关转交的连接却失败。若同网段大量机器之间也不通，应另查共同链路和各自邻居状态。\n- 单次网关探测没有回应只是线索，还需排除设备不回答该类探测。",
+    "matches": 1
+  },
+  {
+    "from": "| `ESTAB` | 已建立连接 | 正常连接 |",
+    "to": "| `ESTAB` | 已建立连接 | 还需核对是否持续收发，应用有没有及时读取 |",
+    "matches": 1
+  },
+  {
+    "from": "| `CLOSE-WAIT` | 对端已关闭，本端未关闭 | 应用可能没正确关闭连接 |",
+    "to": "| `CLOSE-WAIT` | 已收到对端结束发送的通知，本端尚未完成关闭 | 短时收尾可以正常，长时间积累再查应用释放路径 |",
+    "matches": 1
+  },
+  {
+    "from": "| 502 | Bad Gateway | 网关连不上后端或后端响应异常 |",
+    "to": "| 502 | Bad Gateway（无效的上游答复） | 核对报错的中间节点、实际后端连接和响应边界 |",
+    "matches": 1
+  },
+  {
+    "from": "| 503 | Service Unavailable |",
+    "to": "| 503 | Service Unavailable（服务暂不可用） |",
+    "matches": 1
+  },
+  {
+    "from": "| 504 | Gateway Timeout |",
+    "to": "| 504 | Gateway Timeout（网关等候上游超时） |",
+    "matches": 1
+  },
+  {
+    "from": "查看响应头：",
+    "to": "下面的主机名和文档示例地址只用来读语法，真做练习请使用自己的获准测试目标。`-I` 通常发送 HEAD，也就是只问资源说明的请求，它没有检验普通读取的正文，服务器对这种方法还可能有不同处理。若要用正常的 GET 取回头和正文，可对本机已经启动的教学服务使用 `curl -i --max-time 3 http://127.0.0.1:18080/health.txt`，前提是此处就是你自己的练习地址。仅查看头部的写法：",
+    "matches": 1
+  },
+  {
+    "from": "| `time_namelookup` | DNS 解析耗时 |",
+    "to": "| `time_namelookup` | 到名字查询阶段完成的累计时间，指定地址、代理和缓存都会改变含义，不等于一次实际外部查询耗时 |",
+    "matches": 1
+  },
+  {
+    "from": "-servername api.example.com </dev/null 2>/dev/null",
+    "to": "-servername api.example.com </dev/null",
+    "matches": 2
+  },
+  {
+    "from": "只看证书日期：",
+    "to": "只提取证书标识和起止日期时也先保留错误提示。后面那个工具读出日期，不证明前一个工具的信任校验已经通过：",
+    "matches": 1
+  },
+  {
+    "from": "DNS server:\n解析结果:\nTTL:\nstatus:",
+    "to": "DNS server（回答的解析服务）:\n解析结果（哪一类地址，候选有几个）:\nTTL（手上这份记录还能缓存多久）:\nstatus（例如不存在、查询失败或正常应答）:",
+    "matches": 1
+  },
+  {
+    "from": "是否 resolved:\n是否 Connected:\nHTTP status:\n错误信息:",
+    "to": "是否 resolved（是否取得候选地址）:\n是否 Connected（实际连接到谁、哪个端口）:\nHTTP status（网页响应状态，拿不到就写未收到）:\n错误信息（发生在哪个阶段）:",
+    "matches": 1
+  },
+  {
+    "from": "### 7. 形成学习笔记",
+    "to": "要在获准直连的测试环境单独核验证书身份，可读懂下方命令后再运行。`-connect` 选择目标与端口，`-servername` 在握手时报上站名，`-verify_hostname` 用来核对预期身份，`-verify_return_error` 要求验证出错就停止。请使用本机适用的信任根。下面用十秒等待上限，不接另一条会盖掉前面返回值的管道。若本机只能经代理访问，不要将直连测试混作原路径的验收；缺少合适环境就标记未测。\n\n```bash\ntimeout 10 openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com -verify_return_error </dev/null\nprintf 'check=%s\\n' \"$?\"\n```\n\n核对验证记录和工具返回，分清超时、无法建立联系、名称不匹配和签发链问题。程序按规定退出以后，还需要实际网页请求和内容检查。这是一次独立交谈，不能和上面另一条命令的耗时硬拼成同一次请求。[连接工具的验证选项](https://docs.openssl.org/3.0/man1/openssl-s_client/)\n\n### 7. 形成学习笔记",
+    "matches": 1
+  },
+  {
+    "from": "它会打印地址与详细响应头。",
+    "to": "它会打印目标和计时摘要，不主动打印整套响应头。用脚本前先确认输入是自己能确定用途的短测试地址，只使用无敏感内容的路径和无副作用的读操作。",
+    "matches": 1
+  },
+  {
+    "from": "#!/usr/bin/env bash\nset -euo pipefail\n\nurl=\"${1:-https://example.com/}\"\nhost=\"$(python3 - \"$url\" <<'PY'\nimport sys\nfrom urllib.parse import urlsplit\ntry:\n    target = urlsplit(sys.argv[1])\n    port = target.port  # 读取一次，同时拒绝非法端口\n    if target.scheme not in {\"http\", \"https\"} or not target.hostname:\n        raise ValueError(\"只接受带主机名的 http/https URL\")\n    if target.username is not None or target.password is not None:\n        raise ValueError(\"不要在 URL 中放凭证\")\n    print(target.hostname)\nexcept ValueError as exc:\n    print(f\"URL 错误: {exc}\", file=sys.stderr)\n    sys.exit(2)\nPY\n)\"\nfailed=0\n\necho \"== target ==\"\necho \"url=$url\"\necho \"host=$host\"\n\necho\necho \"== dns ==\"\nif timeout 10 getent hosts \"$host\"; then\n  : # 继续收集，DNS 查询失败也不能跳过后面的反证\nelse\n  failed=1\nfi\n\necho\necho \"== curl timing ==\"\nif result=\"$(curl -sS -o /dev/null \\\n  -w '%{http_code} dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first_byte=%{time_starttransfer} total=%{time_total}\\n' \\\n  --connect-timeout 3 --max-time 10 \"$url\")\"; then\n  printf '%s\\n' \"$result\"\n  case \"${result:0:3}\" in\n    2??) : ;;\n    *) failed=1 ;;\n  esac\nelse\n  printf '%s\\n' \"$result\"\n  failed=1\nfi\n\necho\necho \"== verbose last check ==\"\nif curl -v --connect-timeout 3 --max-time 10 \"$url\" -o /dev/null; then\n  :\nelse\n  failed=1\nfi\nexit \"$failed\"",
+    "to": "#!/usr/bin/env bash\nset -euo pipefail\n\nif (( $# != 1 )) || [[ -z \"$1\" ]]; then\n  echo 'usage: bash net_probe.sh http://127.0.0.1:18080/health.txt' >&2\n  exit 2\nfi\nurl=\"$1\"\nhost=\"$(python3 - \"$url\" <<'PY'\nimport sys\nfrom urllib.parse import urlsplit\ntry:\n    raw = sys.argv[1]\n    if any(c.isspace() or ord(c) < 32 or c in \"\\\\{}\" for c in raw):\n        raise ValueError(\"请使用不含空白、控制符和展开表达式的简单地址\")\n    target = urlsplit(sys.argv[1])\n    port = target.port  # 读取一次，同时拒绝非法端口\n    if target.scheme not in {\"http\", \"https\"} or not target.hostname:\n        raise ValueError(\"只接受带主机名的 http/https URL\")\n    if target.username is not None or target.password is not None:\n        raise ValueError(\"不要在 URL 中放凭证\")\n    if target.query or target.fragment or port == 0 or target.hostname.startswith(\"-\"):\n        raise ValueError(\"课堂只接受无查询参数和片段、主机与端口正常的测试地址\")\n    print(target.hostname)\nexcept ValueError as exc:\n    print(f\"URL 错误: {exc}\", file=sys.stderr)\n    sys.exit(2)\nPY\n)\"\nfailed=0\n\necho \"== target ==\"\necho \"url=$url\"\necho \"host=$host\"\n\necho\necho \"== local name lookup ==\"\nif timeout 10 getent hosts \"$host\"; then\n  : # 继续收集，DNS 查询失败也不能跳过后面的反证\nelse\n  failed=1\nfi\n\necho\necho \"== curl timing ==\"\nif result=\"$(curl -q -g -sS -o /dev/null \\\n  -w '%{http_code} peer=%{remote_ip} bytes=%{size_download} name=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first_byte=%{time_starttransfer} total=%{time_total}\\n' \\\n  --connect-timeout 3 --max-time 10 \"$url\")\"; then\n  printf '%s\\n' \"$result\"\n  case \"${result:0:3}\" in\n    2??) : ;;\n    *) failed=1 ;;\n  esac\nelse\n  printf '%s\\n' \"$result\"\n  failed=1\nfi\nexit \"$failed\"",
+    "matches": 1
+  },
+  {
+    "from": "`failed` 是本次诊断的汇总状态：DNS 查询、传输或 2xx 策略任一未达标，最终就是 `1`；URL 不合法会提前返回 `2`。",
+    "to": "先看这份小程序的两张记录。第一张来自 `getent`，回答本机这条主机查询能得到什么，不证明一定发出过域名查询；第二张来自一次网页传输，同时保留实际对端、正文下载量、累计时刻和状态。程序用 `-q` 避免加载个人默认设置，用 `-g` 关闭地址展开，减少一次输入变成多次请求的意外。它不再为了打印详细过程另发一次请求。遇到时好时坏的问题，第二次请求的状态根本不能代表第一次。\n\n`failed` 是本次诊断的汇总状态：本机查询、传输或网页二百段策略任一未达标，最终就是 `1`；未提供一个地址、使用不支持的协议、夹入凭据或其他被示例明确拒绝的格式会提前返回 `2`。这只是输入约束示例，不校验所有可能的地址格式，更不授权访问任意网址。",
+    "matches": 1
+  },
+  {
+    "from": "生产化前要补：",
+    "to": "可以用前面自己的本机小站复查：先确认该站提供 `health.txt`，且不存在 `missing.txt`。在 Bash 依次把 `http://127.0.0.1:18080/health.txt`、`http://127.0.0.1:18080/missing.txt` 和 `file:///etc/hosts` 作为 `bash net_probe.sh` 的唯一参数，每次后面立即执行 `printf 'result=%s\\n' \"$?\"`。第三个输入应在格式检查时被拒绝，不读取它指向的内容。仅在已经确认本机回环访问不走外部代理的练习环境做此对照。我的隔离机分别得到零、一、二；停掉练习站重试第一项得到一。这里不核对票面，正确的网页状态但错误内容仍可能通过；后面的票亭检票员专门补这一项。\n\n生产化前要补：",
+    "matches": 1
+  },
+  {
+    "from": "1. 从浏览器访问一个 HTTPS URL，中间经历哪些步骤？\n2. DNS A、AAAA、CNAME、TTL 分别是什么？\n3. `dig` 和 `getent hosts` 的区别是什么？\n4. `127.0.0.1` 和 `0.0.0.0` 有什么区别？\n5. 如何查看 Linux 机器的 IP 地址？\n6. 如何查看访问某个 IP 会走哪条路由？\n7. TCP 三次握手是什么？\n8. connection refused 和 connection timed out 有什么区别？\n9. 如何查看某个端口是否被监听？\n10. TLS 证书校验主要检查什么？\n11. SNI 是什么？为什么 `openssl s_client` 常要带 `-servername`？\n12. HTTP 502、503、504 有什么区别？\n13. 为什么 ping 通不代表服务可用？\n14. Prometheus target down 时你会怎么查？\n15. 如何用 curl 拆分 DNS、TCP、TLS、首字节和总耗时？\n16. 为什么服务只监听 127.0.0.1 会导致外部访问失败？\n17. DNS TTL 对故障切换有什么影响？\n18. 大量 CLOSE-WAIT 可能说明什么？\n19. 网关到后端超时时，你会看哪些日志和指标？\n20. AIOps 如何把网络诊断自动化？",
+    "to": "请先说明你站在哪台机器、观察哪一种请求，再开始回答。每道题试着举一个“这项正常，后一步仍会失败”的例子。\n\n**1. 从浏览器访问一个 HTTPS URL，中间经历哪些步骤？**\n\n先看是否已有缓存、代理或可复用连接。以没有复用、直连且采用常见加密网页第二版或第一点一版为例，解析名字、选路、建立传输连接、完成加密与身份校验，随后按站名和路径请求内容，检查状态、完整性和业务结果。第三版用的是基于数据报的另一套安全传输，不应硬套同样的建连图。\n\n**2. DNS A、AAAA、CNAME、TTL 分别是什么？**\n\n第一种记录把名字关联到第四版地址，第二种关联到第六版地址，第三种给出名字的别名关系，仍可能要沿目标往下查。最后一个是可缓存时间的概念，不是一种和前三项并列的地址记录。看应答时要区分原始配置值和手上这份缓存剩余的时间。\n\n**3. `dig` 和 `getent hosts` 的区别是什么？**\n\n前者适合按指定类型问域名系统，后者使用系统为主机查询配置的名称服务来源，可能读本地文件。两次答案不同先查来源、类型与缓存。即使它们一致，也要确定浏览器或程序是否另用自己的解析器、代理或已有连接。\n\n**4. `127.0.0.1` 和 `0.0.0.0` 有什么区别？**\n\n前一个是本机的第四版回环地址。后一个在监听语境一般表示接受本网络环境下各本地第四版地址上的相应连接，不是应发给同事的访问网址，也不表示跨主机一定能到。找实际访问地址还要看部署位置和对外入口。\n\n**5. 如何查看 Linux 机器的 IP 地址？**\n\n用 `ip addr` 读接口、地址和前缀。看到多个地址要区分本机回环、物理或虚拟接口和作用范围。具体访问某个目标用哪一个来源，继续看实际选路，不能机械地取第一行。\n\n**6. 如何查看访问某个 IP 会走哪条路由？**\n\n用 `ip route get 192.0.2.10` 这类本机查询看示例目的地的下一跳、设备和来源，实际诊断代入批准的真实目标。它只说明这次本机查路的结果，不向你保证下一跳可达或回程正常。应用在不同网络环境时要选对观察位置。\n\n**7. TCP 三次握手是什么？**\n\n发起方提出自己的起始序号，接收方确认并给出自己的起始序号，发起方再确认对方的起点。双方据此管理后续有序字节流。握手完成不保证应用已接手，也不包含一份业务订单的成功确认。\n\n**8. connection refused 和 connection timed out 有什么区别？**\n\n拒绝是本轮建立联系收到了明确的否定，常见于没有对应监听或有显式拒绝。超时是指定阶段超过等待上限，没有及时完成。先确认真的是建连阶段；若已收到部分正文，后续超时就不应再记为连接未建立。\n\n**9. 如何查看某个端口是否被监听？**\n\n用 `ss -ltn 'sport = :18760'` 看本机示例传输端口，读本地地址那列，必要时在获准权限下加上 `-p` 核对进程。看不到程序名可能是权限问题；看见监听也需要从实际顾客位置做正常业务请求。\n\n**10. TLS 证书校验主要检查什么？**\n\n在通常的证书认证网站中，检查签发路径能否通到本机认可的信任来源、时间有效性、证书用途及名称是否与预期服务匹配。平台还可能有额外规则。不要只打印过期日期；应使用正常验证设置复查实际请求。\n\n**11. SNI 是什么？为什么 `openssl s_client` 常要带 `-servername`？**\n\n这是握手时向对方指明想访问的服务名称，便于共用同一地址的多个站点选择配置和证书。指定 `-servername` 是报出名称，`-verify_hostname` 是按预期名称核对身份，还要结合可信链和遇到验证错时停止的设置。前者不能替后者签字。\n\n**12. HTTP 502、503、504 有什么区别？**\n\n五百零二先查作为中间人的节点是否拿到了可用的上游响应；五百零三说明服务暂时无法处理，可能是过载、维护或没有适用的可用资源；五百零四要查中间人等哪一段上游答复超出时限。先确定报出状态的是谁，再对齐该次入口与后端记录。\n\n**13. 为什么 ping 通不代表服务可用？**\n\n它验证的是特定控制报文能否往返，没有要求售票程序接听指定端口、核验证书或交付完整票面。反过来，设备也可能不回答这类探测却照常服务。问哪个业务动作受影响，就用相应的低风险动作取证。\n\n**14. Prometheus target down 时你会怎么查？**\n\n先从负责采集的那台实例看目标、最近错误、实际地址、端口、路径、所用协议与身份。区分服务发现里没列出、列出了但采集失败、采到了却解析不对。再从相同的授权访问位置对照目标监听和应用记录，恢复后确认连续多个采集周期都有新样本。\n\n**15. 如何用 curl 拆分 DNS、TCP、TLS、首字节和总耗时？**\n\n全新直接加密连接且不跳转时，依次记录到解析结束、建连、加密完成、首个响应字节和传输结束的累计时间，相邻相减估算新增段。先看传输结果、是否复用和有无代理。未完成的阶段不能当成耗时零，首字节也不是完整正文。\n\n**16. 为什么服务只监听 127.0.0.1 会导致外部访问失败？**\n\n回环地址属于应用所在的本地网络环境，外部发往真实网卡地址的连接不会自动变成那个回环监听。容器里的本机也未必是宿主的本机。若确需对外，按部署设计检查批准的入口和转发，不要直接放宽所有监听。\n\n**17. DNS TTL 对故障切换有什么影响？**\n\n旧答案在给定缓存期限内仍可能使用。提前调整需给现有缓存留出消退时间，还要考虑否定答案的缓存、客户端自身策略和长连接。以真实流量落到哪一处及业务结果判断切换进度，而非用一个时钟倒数宣布完成。\n\n**18. 大量 CLOSE-WAIT 可能说明什么？**\n\n这个状态表示已经收到了对端结束发送方向的信号，本地方还有自己的收尾工作。短暂存在合理；若同一进程长期不断积累，查异常返回有没有遗漏关闭响应或连接、处理线程是否停滞、资源占用是否持续增长，再验证修复后的回落趋势。\n\n**19. 网关到后端超时时，你会看哪些日志和指标？**\n\n按一次请求关联入口实例、所选上游、建连与首个响应时间、接收和发送量、重试、后端排队及下游耗时。确认是等待建立连接、等待第一段，还是两段数据之间太久。若只有某个版本异常，先在可控范围验证版本差异。\n\n**20. AIOps 如何把网络诊断自动化？**\n\n固定获准目标、观察点、时间预算和成功标准，分别采集名字、目标地址、传输、身份、网页状态、完整性和业务语义。探针自己也要有可见的心跳及覆盖数量。按证据提出下一步检查，限制频率、隐藏敏感信息，不让一次超时直接触发大范围变更。",
+    "matches": 1
+  }
+]
