@@ -1634,6 +1634,8 @@ VPLEX 可以把后端存储提供的空间重新组织成主机看到的虚拟�
 
 [回到课程](../tech-stack/observability/elasticsearch.md) · 给日志搜索确定一套不会误判的字段规则
 
+[动手重现实验](../tech-stack/observability/elasticsearch.md#workshop) · [进入项目答辩](../tech-stack/observability/elasticsearch.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -2627,6 +2629,8 @@ VPLEX 可以把后端存储提供的空间重新组织成主机看到的虚拟�
 ### Zabbix
 
 [回到课程](../tech-stack/observability/zabbix.md) · 一批主机迁移后，监控数值不更新
+
+[动手重现实验](../tech-stack/observability/zabbix.md#workshop) · [进入项目答辩](../tech-stack/observability/zabbix.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -6930,6 +6934,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 
 [回到课程](../tech-stack/sre-aiops/incident-response.md) · 从第一条投诉到安全交班
 
+[动手重现实验](../tech-stack/sre-aiops/incident-response.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/incident-response.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -7091,6 +7097,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 ### SLI / SLO / SLA
 
 [回到课程](../tech-stack/sre-aiops/sli-slo-sla.md) · 一个平均数字能决定是否暂停发布吗
+
+[动手重现实验](../tech-stack/sre-aiops/sli-slo-sla.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/sli-slo-sla.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>

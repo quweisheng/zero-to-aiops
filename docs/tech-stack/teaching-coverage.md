@@ -2,11 +2,11 @@
 
 这张表来自实际文章内容，帮助你看到每篇的篇幅和继续补强的方向。正文汉字数排除代码、终端输出和文字图；英文术语不折算成汉字。数字达到目标只说明篇幅，不证明内容已经掌握或通过人工终审。
 
-当前纳入 115 篇技术栈，36 篇中文正文不少于 40,000 字。其余 79 篇仍需继续扩写，差额逐篇列在下表。
+当前纳入 115 篇技术栈，40 篇中文正文不少于 40,000 字。其余 75 篇仍需继续扩写，差额逐篇列在下表。
 
 逐篇统计网站合并后的单篇课程，包含第一课、原教材、新增工作坊和模拟面试。另编的[题库](../interview/tech-stack-practice.md)不重复计入。请分别查阅[原教材评测](./teaching-review.md)和[新增讲义复核](./clinic-review.md)。
 
-中文正文合计 2,615,622 汉字，115 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。
+中文正文合计 2,724,873 汉字，115 篇不少于 8,000 字。正文总字符包含中文、英文和数字但排除空白；代码与图字符另列，不用于补足正文目标。
 
 “结构线索待复核”是关键词扫描提示：出现对应词语不等于实验已执行；没有对应词语也不必然缺内容。英文图及图内英文分支行分别检查，避免只翻译标题就掩盖下级术语；提示仍需人工区分知识地图、合法命令和样例输出，并检查紧邻正文是否已有准确解释。学习路线、面试模块与模板另按能否指导行动复核，不强行套用万字篇幅。
 
@@ -95,22 +95,22 @@
 | [Apache Tomcat 技术栈深讲](./middleware-application-platform/tomcat.md) | 14,635 | 23,038 | 14,953 | 25,365 | 3 | 人工复核机制、实验与答案 |
 | [IBM WebSphere 技术栈深讲](./middleware-application-platform/websphere.md) | 40,930 | 59,836 | 24,040 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Alertmanager](./observability/alertmanager.md) | 49,911 | 61,881 | 41,859 | 0 | 23 | 人工复核机制、实验与答案 |
-| [Elasticsearch](./observability/elasticsearch.md) | 15,674 | 22,872 | 17,864 | 24,326 | 3 | 人工复核机制、实验与答案 |
+| [Elasticsearch](./observability/elasticsearch.md) | 42,516 | 52,896 | 35,614 | 0 | 3 | 人工复核机制、实验与答案 |
 | [Grafana 精讲](./observability/grafana.md) | 47,343 | 61,128 | 22,296 | 0 | 23 | 人工复核机制、实验与答案 |
 | [Grafana Loki](./observability/loki.md) | 45,115 | 55,157 | 33,016 | 0 | 3 | 人工复核机制、实验与答案 |
 | [OpenTelemetry](./observability/opentelemetry.md) | 50,627 | 64,107 | 47,413 | 0 | 23 | 人工复核机制、实验与答案 |
 | [Prometheus 精讲](./observability/prometheus.md) | 48,304 | 59,190 | 39,424 | 0 | 23 | 人工复核机制、实验与答案 |
 | [VictoriaMetrics](./observability/victoriametrics.md) | 48,879 | 57,360 | 31,280 | 0 | 3 | 人工复核机制、实验与答案 |
-| [Zabbix 深讲](./observability/zabbix.md) | 15,176 | 23,923 | 11,963 | 24,824 | 3 | 人工复核机制、实验与答案 |
+| [Zabbix 深讲](./observability/zabbix.md) | 40,884 | 52,480 | 20,442 | 0 | 3 | 人工复核机制、实验与答案 |
 | [JumpServer 技术栈深讲](./security-compliance/jumpserver.md) | 17,144 | 24,149 | 8,386 | 22,856 | 3 | 人工复核机制、实验与答案 |
 | [网络安全等级保护（等保 2.0）深讲](./security-compliance/mlps.md) | 16,685 | 19,684 | 6,541 | 23,315 | 3 | 人工复核机制、实验与答案 |
 | [AIOps 闭环](./sre-aiops/aiops-loop.md) | 13,034 | 16,919 | 5,608 | 26,966 | 3 | 人工复核机制、实验与答案 |
 | [告警治理](./sre-aiops/alert-governance.md) | 12,846 | 16,713 | 5,116 | 27,154 | 3 | 人工复核机制、实验与答案 |
 | [变更管理](./sre-aiops/change-management.md) | 12,684 | 15,399 | 4,638 | 27,316 | 3 | 人工复核机制、实验与答案 |
-| [事件响应](./sre-aiops/incident-response.md) | 12,444 | 15,340 | 4,609 | 27,556 | 3 | 人工复核机制、实验与答案 |
+| [事件响应](./sre-aiops/incident-response.md) | 41,019 | 47,171 | 11,865 | 0 | 3 | 人工复核机制、实验与答案 |
 | [RCA 根因分析](./sre-aiops/rca.md) | 12,726 | 15,976 | 4,629 | 27,274 | 3 | 人工复核机制、实验与答案 |
 | [Runbook](./sre-aiops/runbook.md) | 13,400 | 16,416 | 6,663 | 26,600 | 3 | 人工复核机制、实验与答案 |
-| [SLI / SLO / SLA](./sre-aiops/sli-slo-sla.md) | 12,289 | 15,949 | 5,427 | 27,711 | 3 | 人工复核机制、实验与答案 |
+| [SLI / SLO / SLA](./sre-aiops/sli-slo-sla.md) | 40,415 | 47,094 | 16,923 | 0 | 3 | 人工复核机制、实验与答案 |
 | [爱数 AnyStorage 深讲](./storage-data-protection/aishu-anystorage.md) | 12,513 | 18,031 | 8,103 | 27,487 | 3 | 人工复核机制、实验与答案 |
 | [Brocade 6510 光纤交换机深讲](./storage-data-protection/brocade-6510.md) | 11,321 | 18,134 | 7,229 | 28,679 | 3 | 人工复核机制、实验与答案 |
 | [Ceph 深讲](./storage-data-protection/ceph.md) | 12,234 | 20,246 | 10,548 | 27,766 | 3 | 人工复核机制、实验与答案 |

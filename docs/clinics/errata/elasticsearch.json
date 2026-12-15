@@ -1,0 +1,22 @@
+[
+  {
+    "from": "实验需要已启动的 Docker Desktop Linux 容器环境",
+    "to": "如果没有容器环境，可以先做下面的离线题，再跳到[快递柜工作坊](./elasticsearch.md#workshop)走本机压缩包路线。前面这组基础实验需要已启动的 Docker Desktop Linux 容器环境",
+    "matches": 1
+  },
+  {
+    "from": "本轮文档修订没有启动 Elasticsearch，也不把示例输出当实测结果。",
+    "to": "本组 Docker 镜像没有在这次修订中运行。后面压缩包路线实测的是 8.19.26，不替代这里的容器验证。",
+    "matches": 1
+  },
+  {
+    "from": "docker version\ndocker ps -a",
+    "to": "docker context show\ndocker context inspect --format '{{.Endpoints.docker.Host}}'\nGet-Item Env:DOCKER_HOST, Env:DOCKER_CONTEXT -ErrorAction SilentlyContinue\ndocker version\ndocker ps -a",
+    "matches": 1
+  },
+  {
+    "from": "Get-NetTCPConnection -LocalPort 9200 -State Listen -ErrorAction SilentlyContinue\ndocker run -d --name aiops-es-class",
+    "to": "Get-NetTCPConnection -ErrorAction Stop | Where-Object { $_.LocalPort -eq 9200 }\n```\n\n前面查看当前容器工具指向的引擎和可能改写它的环境变量。请确认确实是个人独占学习机的本机 Linux 引擎，工具端和服务端版本都能查到，没有端口或名称冲突。看到远程地址、提示无权检查或无法确认，就停下。确认后才启动：\n\n```powershell\ndocker run -d --name aiops-es-class",
+    "matches": 1
+  }
+]

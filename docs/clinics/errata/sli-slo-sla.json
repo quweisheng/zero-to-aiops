@@ -1,0 +1,62 @@
+[
+  {
+    "from": "- [Google SRE Book - Service Level Objectives]",
+    "to": "- [服务水平目标的定义与边界 · Service Level Objectives]",
+    "matches": 1
+  },
+  {
+    "from": "- [Google SRE Workbook - Implementing SLOs]",
+    "to": "- [如何把目标落地到测量点 · Implementing SLOs]",
+    "matches": 1
+  },
+  {
+    "from": "- [Google SRE Workbook - Alerting on SLOs]",
+    "to": "- [如何按目标消耗发出通知 · Alerting on SLOs]",
+    "matches": 1
+  },
+  {
+    "from": "- [Google SRE Workbook - Error Budget Policy]",
+    "to": "- [预算不足时怎样决策 · Error Budget Policy]",
+    "matches": 1
+  },
+  {
+    "from": "- [Google SRE Book - Monitoring Distributed Systems]",
+    "to": "- [分布式系统怎样监控 · Monitoring Distributed Systems]",
+    "matches": 1
+  },
+  {
+    "from": "- [Google SRE Book - Embracing Risk]",
+    "to": "- [可靠性与成本的取舍 · Embracing Risk]",
+    "matches": 1
+  },
+  {
+    "from": "Page 告警：\n\n```yaml",
+    "to": "下面的 Page 指需要值班人立即响应的紧急通知。另存为 `slo-alerts.yml`，和 `slo-rules.yml` 放在同一实验目录。两份文件各自都有最外层的 `groups`，不要把第二份直接粘在第一份末尾。工作坊会用本地测试工具读入这两个文件，完全不连接真实通知系统。\n\n```yaml",
+    "matches": 1
+  },
+  {
+    "from": "这会产生极高 burn rate，但可能只是一个偶发请求失败。",
+    "to": "这里要把百分比变成同一单位：10% 除以 0.1% 得 100，燃烧率为一百倍。若三十天每小时稳定十次，共七千二百次，允许的预算折合七点二次，单次失败已花掉约 13.89%。它可能是一次偶发失败，也可能阻断了一笔十分重要的操作，要结合影响处理。",
+    "matches": 1
+  },
+  {
+    "from": "如果没有明确补偿、赔偿、服务条款后果，那通常是 SLO，不是 SLA。",
+    "to": "先找服务双方采用的协议文本，核对适用服务、测量、责任和未达标的处理约定。内部看板上的数字不会仅因标成 SLA 就成为对外协议，也不能只根据有没有现金补偿来判断。",
+    "matches": 1
+  },
+  {
+    "from": "SLO 不应该追求 100%，因为错误预算让团队能在可靠性和发布速度之间做决策。",
+    "to": "常规可用性目标应权衡业务风险和交付成本，百分之百意味着没有失败余量；绝不能接受的错误要单独设底线。",
+    "matches": 1
+  },
+  {
+    "from": "这比“5xx > 1% 就告警”更贴近可靠性目标。",
+    "to": "这条课堂规则用“长窗与短窗同时超过门槛”识别快速消耗。它不覆盖所有紧急故障，也不保证通知已经送达。下面的工作坊会检验短时失败、恢复、真实零值与缺失序列。",
+    "matches": 1
+  },
+  {
+    "from": "CPU 升高 + latency SLI 恶化 + error budget 快速燃烧 -> page。",
+    "to": "延迟指标恶化且预算快速消耗 → 按预案发紧急通知。处理器使用率可以帮助排查，但不是必须同时满足的触发条件。",
+    "matches": 1
+  }
+]

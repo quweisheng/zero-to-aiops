@@ -1,0 +1,57 @@
+[
+  {
+    "from": "以下教学步骤本轮未实际启动产品，正常结果是待实验确认的预期。",
+    "to": "下面的编排文件已用 Docker Compose 解析出四个服务和一个卷，未在本轮启动容器。网页、入库与触发器结果是预期，不是实测。若你没有能运行容器的环境，可以先做后面工作坊的 Windows 双窗口实验，那里只运行本机采集程序和查询工具。",
+    "matches": 1
+  },
+  {
+    "from": "新建目录：\n\n```powershell\nif (Test-Path -LiteralPath .\\zabbix-lab)",
+    "to": "先在没有其他编排文件的普通本地目录检查 Docker 指向。确认当前连接是自己的本机实验引擎，端口没有占用，再继续。下面第一行只列环境变量名，若有覆盖连接、项目、目录或组合文件的设置，先用独立且无覆盖的实验窗口；第二行查看默认连接地址，看到远程地址或看不懂的目标要停下核实。本机 Windows 的命名管道常以 `npipe://` 开头。最后一条查看端口，若有监听者就换实验环境，不结束别人的进程。\n\n```powershell\nGet-ChildItem Env: | Where-Object { $_.Name -match '^(DOCKER_HOST|DOCKER_CONTEXT|COMPOSE_.*)$' } | Select-Object Name\ndocker context inspect --format '{{.Endpoints.docker.Host}}'\nGet-NetTCPConnection -ErrorAction Stop | Where-Object { $_.LocalPort -in 8080,10051 } | Select-Object LocalAddress,LocalPort,RemotePort,OwningProcess\n```\n\n按顺序逐行检查，查询出错就停。确认没有重名项目和卷，再新建目录：\n\n```powershell\nif (Test-Path -LiteralPath .\\zabbix-lab)",
+    "matches": 1
+  },
+  {
+    "from": "### 基础实验清理\n\n完成下一节故障实验后执行：\n\n先确认当前仍在自己刚创建的 `zabbix-lab` 目录，执行 `docker compose ps` 和 `docker volume inspect zabbix-lab_postgres-data` 核对项目与卷。仅当它们确属本课堂且已保存证据时，才继续；路径或项目不一致就停下，不在未知目录执行清理。只想暂停则用 `docker compose stop`，不要加删除卷的选项。\n\n```powershell\ndocker compose down -v\n```\n\n`-v` 会删除实验数据库卷，所有实验配置和历史都会消失。不要对生产环境执行。",
+    "to": "保持服务运行，别清理。下一步要亲手让同一条延迟曲线变高再恢复，最后才决定是否保留环境。",
+    "matches": 1
+  },
+  {
+    "from": "## 监控 Zabbix 自己",
+    "to": "### 做完故障实验再决定是否保留课堂环境\n\n后面的打印室网页练习和独立题还可以复用这套服务，要继续做就保留。如果只是暂时离开，在已确认项目归属的目录中运行 `docker compose stop`。下次回到同一目录，核对本机连接和项目后用 `docker compose start` 重启已创建的服务，并复查模拟文件与监控项读数。\n\n先确认当前仍在自己刚创建的 `zabbix-lab` 目录，执行 `docker compose ps` 和 `docker volume inspect zabbix-lab_postgres-data` 核对项目与卷。仅当它们确属本课堂且已保存证据时，才继续；路径或项目不一致就停下，不在未知目录执行清理。还要用到数据时不要执行下一条。\n\n```powershell\ndocker compose down -v\n```\n\n`-v` 会删除实验数据库卷，所有实验配置和历史都会消失。不要对生产环境执行。\n\n## 监控 Zabbix 自己",
+    "matches": 1
+  },
+  {
+    "from": "history 是每个原始值，trends 是按小时汇总的最小值",
+    "to": "history 记录按配置保留的逐笔处理结果，trends 对数值按小时汇总出最小值",
+    "matches": 1
+  },
+  {
+    "from": "| History | 原始值保存期 |",
+    "to": "| History | 逐笔历史值保存期 |",
+    "matches": 1
+  },
+  {
+    "from": "- History 保存每次采集的原始值。",
+    "to": "- History 保存按配置保留的逐笔值。预处理可能先做转换或丢弃；若只保留换算结果，就查不到未经换算的原文。",
+    "matches": 1
+  },
+  {
+    "from": "Server 写入原始历史，并生成小时趋势。",
+    "to": "Server 按配置写入处理后的历史，数值项还可生成小时趋势。",
+    "matches": 1
+  },
+  {
+    "from": "History 保存每个原始值",
+    "to": "History 按配置保留预处理后的逐笔数据",
+    "matches": 1
+  },
+  {
+    "from": "3. 值进入 history cache，并写入 history/trends。",
+    "to": "3. 合格且没有被丢弃的值进入后续处理；历史按配置保存，数值还可形成小时趋势，不需要等趋势写完才判断问题。",
+    "matches": 1
+  },
+  {
+    "from": "Grafana或事件平台汇聚",
+    "to": "Grafana 或事件平台汇聚",
+    "matches": 1
+  }
+]

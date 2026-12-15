@@ -47,6 +47,10 @@
 | [Alertmanager：芦苇塘两台摄像头，领班怎么只看见一台？](./observability/alertmanager.md#workshop) | [领班收到恢复通知，另一台为什么还在告警？](./observability/alertmanager.md#workshop-interview) |
 | [Loki：旧书修复室交来十一张记录，为什么只查回八张？](./observability/loki.md#workshop) | [怎样证明没漏掉同一时刻的日志？](./observability/loki.md#workshop-interview) |
 | [VictoriaMetrics：渡口的闸机到底通过了几人？](./observability/victoriametrics.md#workshop) | [严格查询也成功，为什么仍可能漏掉一半码头？](./observability/victoriametrics.md#workshop-interview) |
+| [Elasticsearch：西门的柜门真的卡住了吗？](./observability/elasticsearch.md#workshop) | [分片各报第一名，怎么会漏掉全校最常见的故障？](./observability/elasticsearch.md#workshop-interview) |
+| [Zabbix：打印室的数字每分钟都在更新，为什么还是旧的？](./observability/zabbix.md#workshop) | [盘点号没动、告警消失、手机没响，分别该查哪一本账？](./observability/zabbix.md#workshop-interview) |
+| [SLI / SLO / SLA：七次入场收到十一条回执，究竟几次按时进了课堂？](./sre-aiops/sli-slo-sla.md#workshop) | [只剩八十次余量，明天早八能换新播放器吗？](./sre-aiops/sli-slo-sla.md#workshop-interview) |
+| [事件响应：开馆前，语音导览把游客带到了另一幅画前](./sre-aiops/incident-response.md#workshop) | [指挥交接时，技术人员说已经修好，为什么还不能解除？](./sre-aiops/incident-response.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |
