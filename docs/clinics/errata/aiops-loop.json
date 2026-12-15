@@ -1,0 +1,82 @@
+[
+  {
+    "from": "[Microsoft Learn - AIOps and agentic operations in Azure Monitor]",
+    "to": "[监控平台中的智能运维与智能体（Microsoft Learn - AIOps and agentic operations in Azure Monitor）]",
+    "matches": 1
+  },
+  {
+    "from": "[Microsoft Learn - Azure Copilot Observability Agent]",
+    "to": "[可观测性助手概览（Microsoft Learn - Azure Copilot Observability Agent）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book]",
+    "to": "[站点可靠性工程全书目录（Google SRE Book）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book - Service Level Objectives]",
+    "to": "[怎样定义服务质量目标（Google SRE Book - Service Level Objectives）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book - Monitoring Distributed Systems]",
+    "to": "[监控分布式系统（Google SRE Book - Monitoring Distributed Systems）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book - Emergency Response]",
+    "to": "[紧急事件响应（Google SRE Book - Emergency Response）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book - Postmortem Culture]",
+    "to": "[从事故中学习（Google SRE Book - Postmortem Culture）]",
+    "matches": 1
+  },
+  {
+    "from": "[IBM - What is AIOps?]",
+    "to": "[智能运维的概念与应用（IBM - What is AIOps?）]",
+    "matches": 1
+  },
+  {
+    "from": "[Red Hat - What is AIOps?]",
+    "to": "[面向运维的人工智能概览（Red Hat - What is AIOps?）]",
+    "matches": 1
+  },
+  {
+    "from": "你已经有：\n\n- Prometheus。\n- Grafana。\n- Alertmanager。\n- Loki / Elasticsearch。\n- OpenTelemetry。\n- FastAPI。\n- MySQL / Redis / Kafka。\n- pandas / scikit-learn。\n- OpenAI API / RAG / 向量数据库。\n- Ansible / Terraform / CI/CD / Runbook Automation。\n- SLI/SLO、告警治理、事件响应、RCA、变更管理。",
+    "to": "AIOps 是 Artificial Intelligence for IT Operations（把人工智能用于信息技术运维）。假设你在给线上课堂值班：学生说字幕慢，你发现好几个工具都能打开，却没有一处说明该从哪里查、谁能处理、最后怎样判断学生看到了。下面先把工具放回它们承担的工作里。\n\n- Prometheus 采集数值并评估规则，Grafana 展示变化，Alertmanager 负责分发告警。\n- Loki 和 Elasticsearch 可用于查日志，OpenTelemetry 帮助应用记录一次请求走过的路。\n- FastAPI 可以写接收消息的服务接口。MySQL 适合留业务记录，Redis 可用于临时数据，Kafka 可传递事件。\n- pandas 整理表格数据，scikit-learn 训练或应用统计学习模型。大语言模型（Large Language Model，LLM）可起草摘要；检索增强生成（Retrieval-Augmented Generation，RAG）是先找材料再组织回答，向量数据库可辅助按内容相似性找材料。\n- Ansible 可按清单执行运维步骤，Terraform 可声明所需资源，持续集成与交付（CI/CD）把变更送过检查。Runbook 是运行手册，把其中经过验证、允许执行的步骤交给程序才涉及手册自动化。\n- 服务质量指标（SLI）描述实际体验，质量目标（SLO）写明期望标准。告警治理、事件响应、根因分析（RCA）和变更管理负责把问题从发现带到改进。",
+    "matches": 1
+  },
+  {
+    "from": "4. Alertmanager 触发 `OrderApiHighErrorRate`。",
+    "to": "4. Prometheus 按规则评估订单接口错误率告警 `OrderApiHighErrorRate`，Alertmanager 接收、分组并路由。",
+    "matches": 1
+  },
+  {
+    "from": "12. OpenAI 生成证据化摘要。\n13. 人工审批回滚建议。\n14. Ansible 或脚本执行只读检查。\n15. Prometheus 验证恢复。\n16. RCA 更新 runbook 和告警规则。",
+    "to": "12. 若获准使用模型接口，先生成带来源的摘要；不可用时保留原告警和人工入口。\n13. 用 Ansible 或脚本按权限完成只读核对，确认当前版本、影响、可用回退目标及数据兼容。\n14. 有必要才提交具体回退计划；授权人批准后，执行前再次检查范围、现态、版本与时限。\n15. 执行端按同一操作号记录实际结果。未知就先对账，不重新派发。独立检查有效版本、业务成功率、延迟与旧影响，不能以指令完成代替恢复。\n16. 复盘后把证据支持的改进放进手册或告警规则，重测正常和故障场景。",
+    "matches": 1
+  },
+  {
+    "from": "### alert_event",
+    "to": "### alert_event（单条告警事件）\n\n下例的编号用于识别同一来源的事件，告警名表示订单接口错误偏高，紧急等级要求及时接手，时间末尾的 Z 表示协调世界时。标签给出环境和归属，注解提供操作手册位置。仅为字段示意，真实接收还要校验租户、可信来源与时间。",
+    "matches": 1
+  },
+  {
+    "from": "### incident_candidate",
+    "to": "### incident_candidate（待核实的事件分组）\n\n下例还在调查，关联的告警和近期变更是待核查的线索。燃烧率 14.4 指消耗错误预算的相对速度示例，不是 14.4% 的错误率；需要另附服务目标及观察窗口。",
+    "matches": 1
+  },
+  {
+    "from": "### aiops_analysis",
+    "to": "### aiops_analysis（助手的分析记录）",
+    "matches": 1
+  },
+  {
+    "from": "1. AIOps 闭环包含哪些阶段？\n2. 为什么 AIOps 不能等同于机器学习模型？\n3. 为什么 AIOps 不能等同于聊天机器人？\n4. 指标、日志、链路、告警、变更分别提供什么信息？\n5. 告警降噪和根因分析有什么区别？\n6. RAG 在 AIOps 中属于哪一层？\n7. LLM 在 AIOps 中适合做什么？\n8. 自动化修复为什么需要审批、验证和回滚？\n9. 什么是 incident candidate？\n10. 如何证明 AIOps 项目真的改善了运维效率？\n11. RCA 如何让 AIOps 形成闭环？\n12. 一个从 0 到 1 的 AIOps 作品集应该包含什么？",
+    "to": "先用一句话答每题，再用字幕课里的一个具体读数或状态支撑它。后面的长答辩会改变条件，看你是否需要修正结论。\n\n**1. AIOps 闭环包含哪些阶段？**\n\n从可核对的观察开始，发现异常、关联范围、解释证据、给出建议，经授权采取动作，独立检查业务结果，再把结果用于测试下一版。任一段也可以因证据不足转人处理。\n\n**2. 为什么 AIOps 不能等同于机器学习模型？**\n\n异常模型能挑出偏离平常的读数，却未必知道谁受影响、有没有授权、动作是否生效。字幕排队要同时看进来量、完成量和共同依赖，不能把异常分数当成执行条件。\n\n**3. 为什么 AIOps 不能等同于聊天机器人？**\n\n聊天只是交互方式。没有持久事件、操作引用、接管与验收记录，换一个窗口后就可能重复办事。助手不在线，告警与核对也应该继续。\n\n**4. 指标、日志、链路、告警、变更分别提供什么信息？**\n\n指标看数量和走势；日志查某个具体动作；链路串起同一次处理经过的各站；告警表示某条判断达到条件；变更说明何时改过哪里。时间相邻只让变更成为候选。\n\n**5. 告警降噪和根因分析有什么区别？**\n\n降噪整理哪些消息值得由谁在什么时候接；根因分析验证什么机制导致了实际损害。两场课可共享同一异常来源，仍有各自需要验收的学生体验。\n\n**6. RAG 在 AIOps 中属于哪一层？**\n\n通常服务于解释和推荐。先按权限和版本找相关依据，后让模型整理。找到了相似旧手册不等于它的操作适用于本次课程。\n\n**7. LLM 在 AIOps 中适合做什么？**\n\n适合整理时间线、比较手册、列证据缺口和起草交接。逐项核实它引用的对象、时间和条件，不用生成文本决定授权或证明业务已经恢复。\n\n**8. 自动化修复为什么需要审批、验证和回滚？**\n\n建议可能误判，批准时的条件也可能改变。执行前核实目标和权限，执行后查效果，未达标时评估停止、补偿或接管。状态不明先核对，不能盲目逆向操作。\n\n**9. 什么是 incident candidate？**\n\n候选事件是把可能有关的信号放在一起方便核查，保留原始成员、合并理由和拆分路径。还不是已确认的同一事故，更不是已证实的根因。\n\n**10. 如何证明 AIOps 项目真的改善了运维效率？**\n\n在可比较的业务量和风险下，同时核对有效接手时间、误动作、漏报、复核与维护人时、费用及业务恢复。只算摘要生成得快，会遗漏查错建议的时间。\n\n**11. RCA 如何让 AIOps 形成闭环？**\n\n把确认的机制与反例转成新的用例，分别修改规则、手册、数据或授权流程，再对比下一版能否拦住旧故障且不误伤正常场次。仅存一篇报告还没验证改进。\n\n**12. 一个从 0 到 1 的 AIOps 作品集应该包含什么？**\n\n给出一个真实可解释的任务、匿名输入、简单基线、正反结果、故障注入、独立验收和局限。先让别人能按说明复现回信丢失与对账，再讨论可选模型和生产接入。",
+    "matches": 1
+  }
+]

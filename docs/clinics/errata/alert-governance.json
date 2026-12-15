@@ -1,0 +1,67 @@
+[
+  {
+    "from": "[Google SRE Book - Monitoring Distributed Systems]",
+    "to": "[分布式监控和四个信号（Google SRE Book - Monitoring Distributed Systems）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book - Practical Alerting]",
+    "to": "[怎样设计可行动的告警（Google SRE Book - Practical Alerting）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Workbook - Alerting on SLOs]",
+    "to": "[按服务目标消耗速度报警（Google SRE Workbook - Alerting on SLOs）]",
+    "matches": 1
+  },
+  {
+    "from": "[Google SRE Book - Being On-Call]",
+    "to": "[值班职责与工作负担（Google SRE Book - Being On-Call）]",
+    "matches": 1
+  },
+  {
+    "from": "[Prometheus Alerting rules]",
+    "to": "[告警规则和持续时间（Prometheus Alerting rules）]",
+    "matches": 1
+  },
+  {
+    "from": "[Prometheus Alertmanager configuration]",
+    "to": "[通知路由与抑制（Prometheus Alertmanager configuration）]",
+    "matches": 1
+  },
+  {
+    "from": "[Prometheus Alerting best practices]",
+    "to": "[告警实践建议（Prometheus Alerting best practices）]",
+    "matches": 1
+  },
+  {
+    "from": "groups:\n  - name: order-api-alerts\n    rules:\n      - alert: OrderApiHighErrorRate\n        expr: |\n          sum(rate(http_requests_total{job=\"order-api\",code=~\"5..\"}[5m]))\n          /\n          sum(rate(http_requests_total{job=\"order-api\"}[5m]))\n          > 0.05\n        for: 5m\n        keep_firing_for: 5m\n        labels:\n          severity: page\n          service: order-api\n          owner: team-order\n        annotations:\n          summary: \"order-api 5xx error rate is above 5%\"\n          description: \"More than 5% of order-api requests are returning 5xx for 5 minutes.\"\n          dashboard_url: \"https://grafana.example.com/d/order-api\"\n          runbook_url: \"https://runbooks.example.com/order-api-high-error-rate\" # 占位地址，替换为已发布且可访问的手册",
+    "to": "groups:\n  - name: order-api-alerts\n    rules:\n      - alert: OrderApiHighErrorRate\n        expr: |\n          sum by (tenant, env) (rate(http_requests_total{job=\"order-api\",tenant=~\".+\",env=~\".+\",code=~\"5[0-9]{2}\"}[5m]))\n          /\n          sum by (tenant, env) (rate(http_requests_total{job=\"order-api\",tenant=~\".+\",env=~\".+\"}[5m]))\n          > 0.05\n        for: 5m\n        keep_firing_for: 5m\n        labels:\n          severity: page\n          service: order-api\n          owner: team-order\n        annotations:\n          summary: \"order-api 5xx error rate is above 5%\"\n          description: \"More than 5% of order-api requests are returning 5xx for 5 minutes.\"\n          dashboard_url: \"https://grafana.example.com/d/order-api\"\n          runbook_url: \"https://runbooks.example.com/order-api-high-error-rate\" # 占位地址，替换为已发布且可访问的手册",
+    "matches": 1
+  },
+  {
+    "from": "本规则是教学片段，",
+    "to": "这里先按租户和环境保留各自的失败与总量，再在同一范围相除。两边都只选取这两个标签非空的序列；缺字段的数据被排除，必须另查接入覆盖，否则会出现盲区。示例假定同一租户环境内的订单接口由同一团队负责；若分区独立处置，还要保留对应分区。本规则是教学片段，",
+    "matches": 1
+  },
+  {
+    "from": "group_by: [\"alertname\", \"service\"]",
+    "to": "group_by: [\"tenant\", \"env\", \"alertname\", \"service\"]",
+    "matches": 2
+  },
+  {
+    "from": "同一组持续 firing 多久重复通知",
+    "to": "同组没有新变化时，上次成功通知后多久才考虑再次提醒，按组检查节奏判断",
+    "matches": 2
+  },
+  {
+    "from": "同一非空租户、同一非空 service 的指定延迟 ticket 告警暂缓通知。",
+    "to": "租户、环境、服务都存在且逐项相同的指定延迟工单才暂缓通知。",
+    "matches": 1
+  },
+  {
+    "from": "1. 为什么告警不是越多越好？\n2. 什么样的告警才应该 page？\n3. page、ticket、info 有什么区别？\n4. 症状告警和原因告警有什么区别？\n5. 为什么 page 优先选择症状或 SLO 告警？\n6. Google SRE 的四个黄金信号是什么？\n7. Prometheus alerting rule 的 `for` 有什么作用？\n8. `labels` 和 `annotations` 有什么区别？\n9. Alertmanager 的 grouping 解决什么问题？\n10. routing 依赖哪些标签？\n11. inhibition 和 silence 有什么区别？\n12. repeat_interval 太短会导致什么问题？\n13. 为什么每条 page 都需要 runbook？\n14. 如何治理一个 30 天触发 100 次但没有事故的告警？\n15. AIOps 如何做告警降噪？\n16. 没有标签规范时，AIOps 告警聚类会遇到什么问题？",
+    "to": "先用每一道短题检查基本判断。答出以后，再到入场服务答辩里画时间线、算人力和做发布决定。\n\n**1. 为什么告警不是越多越好？**\n\n注意力和处理时间都是有限的。五个实例同时报告同一项工作，可以给负责人一封带五个成员的通知。另一个校区若也需要独立接手，就不该为了少一封而合掉。\n\n**2. 什么样的告警才应该 page？**\n\n如果现在有人介入能避免或减轻迫近的业务、数据风险，等到下一工作时段就来不及，并且知道找谁做什么，才值得立即叫人。要结合剩余时间和缓解所需时间。\n\n**3. page、ticket、info 有什么区别？**\n\n紧急呼叫要求当下确认并行动；工单允许排期，但必须有负责人和期限；信息记录给调查或趋势分析用。无人处理的工单不是合格的降级去处。\n\n**4. 症状告警和原因告警有什么区别？**\n\n读者拿不到还书凭证是症状，打印服务队列堵塞是可能机制。一个症状可能由多条依赖造成，一项依赖异常也可能暂时有备用路径，不能仅凭二者同时出现就定因。\n\n**5. 为什么 page 优先选择症状或 SLO 告警？**\n\n它们更贴近用户正在失去的能力或服务目标允许的损失消耗速度。没有表现为比例的严重正确性风险，以及有明确耗尽期限的容量问题，仍可能需要独立立即处理。\n\n**6. Google SRE 的四个黄金信号是什么？**\n\n延迟看一次办理要等多久；流量说明有多少工作进来；错误统计没有正确完成的办理；饱和度看关键资源还剩多少余量。结合起来能区分没人来、来不了和来了办不完。\n\n**7. Prometheus alerting rule 的 `for` 有什么作用？**\n\n让同一身份持续满足条件到约定时间，再在评估点正式触发。能滤掉短毛刺，也会延迟首报；若身份每轮都换，曲线一直高也可能等不到触发。\n\n**8. `labels` 和 `annotations` 有什么区别？**\n\n标签参与辨认、分拣和分组，放稳定的责任与范围；注解解释当下情况，适合放当前值和操作入口。不要用每次变化的数值给候选者重新取名。\n\n**9. Alertmanager 的 grouping 解决什么问题？**\n\n把同一去处、同一项处置的一批成员装进一封信，减少重复打扰，保留各自身份。分组没有判断它们一定出自同一原因。\n\n**10. routing 依赖哪些标签？**\n\n取决于本组织的责任约定。常用主办方或租户、环境、服务、所属团队、等级和地区。必须验证来源，缺项交给有人接管的分诊路径，不能默认属于生产或某一团队。\n\n**11. inhibition 和 silence 有什么区别？**\n\n抑制依赖符合条件的来源仍存在，并核对源和目标范围；静默按指定条件与时间暂缓通知。两者都不能代替确认业务恢复，解除后还得核对被暂缓的工作。\n\n**12. repeat_interval 太短会导致什么问题？**\n\n没有新变化也反复提醒，值班人容易忽略后来的独立风险。需要无人接单时换人，应有确认和升级流程，而不是让同一个号码一直响。\n\n**13. 为什么每条 page 都需要 runbook？**\n\n让刚接手的人知道先核对什么、哪些操作不能直接做、何时换人以及怎样验收。手册链接要能用当前值班权限打开，不能只在作者账号里有效。\n\n**14. 如何治理一个 30 天触发 100 次但没有事故的告警？**\n\n抽查原始影响、已有缓解、重复上报和缺失事故记录。若每次人工处理都阻止了事故，贸然下线很危险；若确属可延期的重复提醒，先在旁路重放再改变通知方式。\n\n**15. AIOps 如何做告警降噪？**\n\n在隔离范围内按时间、依赖、版本和历史处置提出候选关联，列出反例和证据。对照独立业务事件核查误合、漏报和延迟，模型不可用时仍须保留关键通知。\n\n**16. 没有标签规范时，AIOps 告警聚类会遇到什么问题？**\n\n同一服务多个写法会拆散相关事件，不同团队同名服务会误并。先整理可信归属、别名和生效时间，缺信息时允许暂不归类，不靠模型猜出有权接收的人。",
+    "matches": 1
+  }
+]

@@ -51,6 +51,11 @@
 | [Zabbix：打印室的数字每分钟都在更新，为什么还是旧的？](./observability/zabbix.md#workshop) | [盘点号没动、告警消失、手机没响，分别该查哪一本账？](./observability/zabbix.md#workshop-interview) |
 | [SLI / SLO / SLA：七次入场收到十一条回执，究竟几次按时进了课堂？](./sre-aiops/sli-slo-sla.md#workshop) | [只剩八十次余量，明天早八能换新播放器吗？](./sre-aiops/sli-slo-sla.md#workshop-interview) |
 | [事件响应：开馆前，语音导览把游客带到了另一幅画前](./sre-aiops/incident-response.md#workshop) | [指挥交接时，技术人员说已经修好，为什么还不能解除？](./sre-aiops/incident-response.md#workshop-interview) |
+| [告警治理：六张入场异常单，第一轮该打几通电话？](./sre-aiops/alert-governance.md#workshop) | [北区的不可用已经解除，为什么南区的工单才到？](./sre-aiops/alert-governance.md#workshop-interview) |
+| [根因分析：剧场十二次查询，为什么有七次拿错节目单？](./sre-aiops/rca.md#workshop) | [回退后碰巧只剩一个厅访问，这能证明故障原因吗？](./sre-aiops/rca.md#workshop-interview) |
+| [AIOps 闭环：字幕落后半分钟，申请的处理位究竟加上了吗？](./sre-aiops/aiops-loop.md#workshop) | [两项申请都写着结果未知，为什么一项已生效、一项没发生？](./sre-aiops/aiops-loop.md#workshop-interview) |
+| [变更管理：琴房改约半小时，哪一张单让旧版回不去了？](./sre-aiops/change-management.md#workshop) | [两份确认、一次超时、后台说零行，谁能拿到琴房？](./sre-aiops/change-management.md#workshop-interview) |
+| [Runbook：图书馆西门的活动时间为何对调？](./sre-aiops/runbook.md#workshop) | [收件号查不到，能否补发？](./sre-aiops/runbook.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |

@@ -6772,6 +6772,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 
 [回到课程](../tech-stack/sre-aiops/aiops-loop.md) · 把智能建议接入已有值班流程
 
+[动手重现实验](../tech-stack/sre-aiops/aiops-loop.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/aiops-loop.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -6826,6 +6828,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 
 [回到课程](../tech-stack/sre-aiops/alert-governance.md) · 设计一套既不漏报也不过度呼叫的值班体系
 
+[动手重现实验](../tech-stack/sre-aiops/alert-governance.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/alert-governance.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -6879,6 +6883,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 ### 变更管理
 
 [回到课程](../tech-stack/sre-aiops/change-management.md) · 准备一次带数据变更的灰度发布
+
+[动手重现实验](../tech-stack/sre-aiops/change-management.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/change-management.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
@@ -6990,6 +6996,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 
 [回到课程](../tech-stack/sre-aiops/rca.md) · 如何让一份事故复盘经得起反问
 
+[动手重现实验](../tech-stack/sre-aiops/rca.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/rca.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -7043,6 +7051,8 @@ SonarQube 帮团队分析代码并按规则判断质量。你可以先把扫描�
 ### Runbook
 
 [回到课程](../tech-stack/sre-aiops/runbook.md) · 把一份经验笔记改造成可靠的值班手册
+
+[动手重现实验](../tech-stack/sre-aiops/runbook.md#workshop) · [进入项目答辩](../tech-stack/sre-aiops/runbook.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>
