@@ -1964,6 +1964,8 @@ VPLEX 可以把后端存储提供的空间重新组织成主机看到的虚拟�
 
 [回到课程](../tech-stack/observability/loki.md) · 怎样找回一次没有出现在日志看板上的超时
 
+[动手重现实验](../tech-stack/observability/loki.md#workshop) · [进入项目答辩](../tech-stack/observability/loki.md#workshop-interview)
+
 <details>
 <summary>情境与纸笔推演</summary>
 
@@ -2569,6 +2571,8 @@ VPLEX 可以把后端存储提供的空间重新组织成主机看到的虚拟�
 ### VictoriaMetrics
 
 [回到课程](../tech-stack/observability/victoriametrics.md) · 为分支机房规划监控断连后的追赶能力
+
+[动手重现实验](../tech-stack/observability/victoriametrics.md#workshop) · [进入项目答辩](../tech-stack/observability/victoriametrics.md#workshop-interview)
 
 <details>
 <summary>情境与纸笔推演</summary>

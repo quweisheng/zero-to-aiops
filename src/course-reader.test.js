@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { marked } from 'marked'
 import { describe, expect, it } from 'vitest'
-import { composeLesson, parseClinic, supplementReview } from '../scripts/course-reader.mjs'
+import { applyErrata, composeLesson, parseClinic, supplementReview } from '../scripts/course-reader.mjs'
 import { articleDigest } from '../scripts/audit-teaching-reviews.mjs'
 import { docs, loadDocByRoute } from './content'
 import { renderMarkdown } from './markdown'
@@ -11,6 +11,27 @@ const courses = docs.filter(d => /^\/tech-stack\/[^/]+\/[^/]+$/.test(d.route))
 const code = raw => marked.lexer(raw).filter(t => t.type === 'code').map(t => t.text).sort()
 
 describe('课程和面试题使用同一份讲义', () => {
+  it('keeps amendments exact, literal, and tied to a specific base passage', () => {
+    const rules = JSON.stringify([{ from: 'old', to: 'cost $&', matches: 1 }])
+    expect(applyErrata('old\r\n', rules, 'test')).toBe('cost $&\n')
+    for (const base of ['none', 'old old']) {
+      expect(() => applyErrata(base, rules, 'test')).toThrow(/勘误定位失败/)
+    }
+  })
+
+  it('publishes the corrections in the page, not only the review ledger', async () => {
+    const loki = await loadDocByRoute('/tech-stack/observability/loki')
+    const vm = await loadDocByRoute('/tech-stack/observability/victoriametrics')
+    expect(loki.raw).toContain("'-config.file=loki-local.yaml'")
+    expect(loki.raw).not.toContain('http://loki:3100')
+    const tables = marked.lexer(loki.raw).filter(t => t.type === 'table')
+    expect(tables.some(t => t.rows.some(r => r[0].text.includes('|= "ERROR"') && r[1].text === '包含字符串'))).toBe(true)
+    expect(vm.raw).toContain('不能再减一次')
+    expect(vm.raw).toContain('docker context show')
+    const evidence = await loadDocByRoute('/tech-stack/clinic-review')
+    expect(evidence.raw).toContain('作者自评，未交叉审校')
+  })
+
   it('keeps every original fenced example, with the interview before the final task', async () => {
     expect(courses.length).toBeGreaterThanOrEqual(115)
     const search = new Map(JSON.parse(readFileSync('public/search-index.json', 'utf8')).map(d => [d.route, d.text]))

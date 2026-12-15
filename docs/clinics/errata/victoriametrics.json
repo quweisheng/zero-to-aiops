@@ -1,0 +1,52 @@
+[
+  {
+    "from": "还需要考虑新数据、抖动和重试。",
+    "to": "这里每秒 10 MB 已经扣除同期到达的新数据。例如实际每秒成功送达 16 MB，新收 6 MB，积压才会每秒净减 10 MB。按十进制 60,000 MB 除以 10，得到 6,000 秒。不能再减一次 6。若速率在抖动，按每段成功送达减同期新增逐段记账。",
+    "matches": 1
+  },
+  {
+    "from": "保留参数必须写单位，避免把一个裸数字误读为天。",
+    "to": "约定在配置中写清保留期单位。这是为了避免误解，并非说程序不能识别裸数字。例如 `-retentionPeriod=3d` 是三天，而省掉单位写 `3` 是三个月的时长，参数按每月三十一天折算。它不是“三天”的简写。",
+    "matches": 1
+  },
+  {
+    "from": "本文没有在本轮启动产品，下面预期结果待读者实际操作确认。",
+    "to": "这条 Docker 路径本轮未实跑。轮渡工作坊另用 v1.158.0 的本机程序验证，不把那组结果当作这个镜像的实测。",
+    "matches": 1
+  },
+  {
+    "from": "先确认 Docker 可用、8428 没有监听者，",
+    "to": "先确认 Docker 操作的是自己的本机实验引擎、8428 没有监听者，",
+    "matches": 1
+  },
+  {
+    "from": "docker version\ndocker ps -a",
+    "to": "docker context show\ndocker context inspect --format '{{.Endpoints.docker.Host}}'\nGet-Item Env:DOCKER_HOST, Env:DOCKER_CONTEXT -ErrorAction SilentlyContinue\ndocker version\ndocker ps -a",
+    "matches": 1
+  },
+  {
+    "from": "Get-NetTCPConnection -LocalPort 8428 -State Listen -ErrorAction SilentlyContinue",
+    "to": "Get-NetTCPConnection -ErrorAction Stop | Where-Object { $_.LocalPort -eq 8428 }",
+    "matches": 1
+  },
+  {
+    "from": "确认无冲突后运行：",
+    "to": "先看前两行：当前环境的名字是什么、实际接入哪一个引擎？第三行检查有没有环境变量改写连接；未设置时没有输出。不要仅凭名字判断。发现远程地址、无法核实归属、检查报错或端口有占用就暂停。课堂只用本机 Docker Desktop 的 Linux 容器模式，别在共用主机上试。确认没有冲突，才在同一窗口运行：",
+    "matches": 1
+  },
+  {
+    "from": "也可以打开：\n\n上面仅为课堂核对",
+    "to": "上面仅为课堂核对",
+    "matches": 1
+  },
+  {
+    "from": "```text\nhttp://localhost:8428/vmui/\n```",
+    "to": "如果想用浏览器对照，在本机打开下面的指标查询页面：\n\n```text\nhttp://localhost:8428/vmui/\n```",
+    "matches": 1
+  },
+  {
+    "from": "http://localhost:8428",
+    "to": "http://127.0.0.1:8428",
+    "matches": 5
+  }
+]

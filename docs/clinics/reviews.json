@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "items": {
     "clinics/activemq.md": {
       "reviewer": "课程编辑",
@@ -745,6 +745,26 @@
       "reviewer": "数据组",
       "evidence": "独立阅读全文并从 Markdown 提取两段 Python，以 Python 3.12.14 实跑四类制品与五组成员检查，逐行输出符合预期；复核 21:10 最迟决策、节点滚动剩余 56 次/秒与预热后 44 次/秒、组合单元关系未知先停写的依据。未操作实际 WebSphere。",
       "sha256": "371c1dc4711943e551adcbc9023a3430964f521cdc047bd5daa2a1358a0b6bb9"
+    },
+    "workshops/loki.md": {
+      "reviewer": "作者自评，未交叉审校",
+      "evidence": "补解释器和端口误判分支。按正文抽取脚本，在 Windows、Python 3.12.14、Loki 3.7.11 回环服务核验 16 个文件，分页仅得 8/11，解析错误和转换错误各一条，状态有效八条中四条为 5xx。换成照片题，冲突回执使待复核对象变为两个。核对清理、容量设计和 20 题追问；未验 Alloy、外部通知及异地存储。",
+      "sha256": "b83091b6b9972ea4524dc8eee9bb74100f191efd09ea13ec8e7417eb83d56d0f"
+    },
+    "workshops/victoriametrics.md": {
+      "reviewer": "作者自评，未交叉审校",
+      "evidence": "补解释器定位、不同分片分布的对照。v1.158.0 单机和同机集群实跑 18 组，另用 promtool 3.17.0 两题；增长量为 7、5、7.5，损失一个存储后分片 162 并标部分、误配 142 却标完整、双份为 300。验历史漂移、错名与 12 轮答辩；没有实测跨机房、生产恢复和长期负载。",
+      "sha256": "7e352c4f1a640d85df6ba50591eb7fad429b6a0fd0dda8f2d3bd1bb05e1e4844"
+    },
+    "errata/loki.json": {
+      "reviewer": "作者自评，未交叉审校",
+      "evidence": "统一到 3.7.11，修正命令引号、回环地址、端口、过滤表和查询对比。单独复跑三条入门样本，写入返回 204，错误两条；限一后恢复三，错标签零条改正三条。未验 Grafana 页面。",
+      "sha256": "64bfc52480585310e3559db19ce3bc814c4f355406bba32b985c784950676fe9"
+    },
+    "errata/victoriametrics.json": {
+      "reviewer": "作者自评，未交叉审校",
+      "evidence": "复算十进制 60 GB 以净 10 MB/s 追赶需 100 分钟；按官方保留期说明区分天与裸数字，补 Docker 引擎归属和 UI 地址。未启动 v1.122.0 容器。",
+      "sha256": "839b0b868943ffe7acf2635a645ec69af32e2c2fbffea41b0531f355305aeb7d"
     }
   }
 }

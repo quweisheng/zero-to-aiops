@@ -73,8 +73,23 @@ export function composeLesson(original, clinic, workshop = '') {
     clinic.intro, ...answerKey(clinic.questions, 3), ...closing.map(s => s.raw)])
 }
 
+// The reviewed base stays identifiable. Errata belong to the current teaching
+// edition only: fail closed if any passage has moved, changed or duplicated.
+export function applyErrata(original, raw, id) {
+  const entries = JSON.parse(raw)
+  if (!Array.isArray(entries) || !entries.length) throw Error('勘误表为空：' + id)
+  return entries.reduce((source, { from, to, matches }) => {
+    if (typeof from !== 'string' || !from.trim() || typeof to !== 'string' ||
+        !to.trim() || from === to || !Number.isInteger(matches) || matches < 1 ||
+        source.split(from).length - 1 !== matches) throw Error('勘误定位失败：' + id + ' / ' + from)
+    return source.replaceAll(from, () => to)
+  }, clean(original))
+}
+
 export async function readCourses(files) {
   const directory = resolve('docs/clinics')
+  const corrections = resolve(directory, 'errata')
+  const edits = new Set((await readdir(corrections)).filter(f => f.endsWith('.json')))
   const remaining = new Set((await readdir(directory)).filter(f => f.endsWith('.md')))
   const workshops = new Set((await readdir(resolve('docs/workshops'))).filter(f => f.endsWith('.md')))
   const courses = await Promise.all(files.map(async file => {
@@ -83,19 +98,23 @@ export async function readCourses(files) {
     const [original, supplement] = await Promise.all([readFile(file, 'utf8'), readFile(resolve(directory, id), 'utf8')])
     try {
       const clinic = parseClinic(supplement)
+      const correctionId = basename(id, '.md') + '.json'
+      const errata = edits.delete(correctionId) ? await readFile(resolve(corrections, correctionId), 'utf8') : ''
+      const updated = errata ? applyErrata(original, errata, id) : original
       const workshop = workshops.delete(id) ? clean(await readFile(resolve('docs/workshops', id), 'utf8')) : ''
       if (workshop && (!workshop.startsWith('## 实战工作坊：') || marked.lexer(workshop).some(t => t.depth === 1))) {
         throw Error('工作坊标题或层级错误')
       }
       const path = relative(resolve('docs/tech-stack'), file).replaceAll('\\', '/')
-      return { file, path, id, clinic, original, supplement, workshop, title: extractTitle(original),
-        raw: composeLesson(original, clinic, workshop) }
+      return { file, path, id, clinic, original, supplement, workshop, errata, title: extractTitle(original),
+        raw: composeLesson(updated, clinic, workshop) }
     } catch (error) {
       throw Error(id + '：' + error.message)
     }
   }))
   if (remaining.size) throw Error('讲义没有匹配的技术栈：' + [...remaining].join(', '))
   if (workshops.size) throw Error('工作坊没有匹配的技术栈：' + [...workshops].join(', '))
+  if (edits.size) throw Error('勘误没有对应原教材：' + [...edits].join(', '))
   return courses
 }
 
@@ -145,13 +164,14 @@ export function supplementReview(courses, { date, items }) {
   }
   const lines = courses.map(c => {
     const workshop = c.workshop ? get('workshops/' + c.id, c.workshop) : '—'
-    return `| [${c.title}](./${c.path}) | ${get('clinics/' + c.id, c.supplement)} | ${workshop} |`
+    const errata = c.errata ? get('errata/' + basename(c.id, '.md') + '.json', c.errata) : '—'
+    return `| [${c.title}](./${c.path}) | ${get('clinics/' + c.id, c.supplement)} | ${workshop} | ${errata} |`
   })
   if (pending.size) throw Error('存在无对应内容的审校记录：' + [...pending].join(', '))
   return join([
     '# 第一课、面试题与工作坊复核记录',
-    date + ' · 本表列出 ' + courses.length + ' 门新增讲义的交叉审读要点。组名指本次分工的 AI 审校角色，不代表真人专家认证。每项对应单独文件的正文摘要，改稿后要重新复核。',
+    date + ' · 这里记录 ' + courses.length + ' 门课各部分的核对方式。**本轮由作者独立处理，新增或修改部分均为作者自评，未交叉审校。** 以表格各列为准；此前的组名表示当时的 AI 审校角色，不是专家认证。旧版结论不覆盖新讲义、勘误或网页阅读顺序。每个文件按内容摘要核验，改稿需重新复核。',
     '纸笔推演检查题设、计算和追问；工作坊列注明本地运行范围。横线表示这门课没有新增长篇工作坊。原教材的八项审读见[原教材评测](./teaching-review.md)，网站合并后的[篇幅进度](./teaching-coverage.md)另列。三者均不代表读者通过考试或真实产品验收。',
-    ['| 课程 | 第一课和模拟面试 | 实战工作坊 |', '|---|---|---|', ...lines].join('\n')
+    ['| 课程 | 第一课和模拟面试 | 实战工作坊 | 阅读版勘误 |', '|---|---|---|---|', ...lines].join('\n')
   ])
 }

@@ -45,6 +45,8 @@
 | [OpenTelemetry：收了两份稿，为什么有三次处理？](./observability/opentelemetry.md#workshop) | [全站总数都对，怎样查出两馆串单？](./observability/opentelemetry.md#workshop-interview) |
 | [Grafana：开票前，剧场看板上绿色的零能信吗？](./observability/grafana.md#workshop) | [两张看板截图一样，故障也一样吗？](./observability/grafana.md#workshop-interview) |
 | [Alertmanager：芦苇塘两台摄像头，领班怎么只看见一台？](./observability/alertmanager.md#workshop) | [领班收到恢复通知，另一台为什么还在告警？](./observability/alertmanager.md#workshop-interview) |
+| [Loki：旧书修复室交来十一张记录，为什么只查回八张？](./observability/loki.md#workshop) | [怎样证明没漏掉同一时刻的日志？](./observability/loki.md#workshop-interview) |
+| [VictoriaMetrics：渡口的闸机到底通过了几人？](./observability/victoriametrics.md#workshop) | [严格查询也成功，为什么仍可能漏掉一半码头？](./observability/victoriametrics.md#workshop-interview) |
 | [WebSphere：发版结果不明确](./middleware-application-platform/websphere.md#workshop) | [凭什么决定可以继续？](./middleware-application-platform/websphere.md#workshop-interview) |
 | [FastDFS：报修附件版本冲突](./storage-data-protection/fastdfs.md#workshop) | [怎样避免旧照片抢回展示位？](./storage-data-protection/fastdfs.md#workshop-interview) |
 | [LangChain：值班助手复核告警](./data-ai/langchain.md#workshop) | [缺少证据时，助手该如何回答？](./data-ai/langchain.md#workshop-interview) |
