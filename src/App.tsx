@@ -456,6 +456,7 @@ interface DocLayoutProps {
 function DocLayout({ doc, route, onNavigate }: DocLayoutProps) {
   const [html, setHtml] = useState<string | null>(null)
   const [tocItems, setTocItems] = useState<MarkdownHeading[]>([])
+  const [notice, setNotice] = useState<'slow' | 'failed' | null>(null)
 
   // On a direct link, the browser may have looked for the fragment before
   // the lazy-loaded article existed. Later in-page clicks stay native.
@@ -474,23 +475,35 @@ function DocLayout({ doc, route, onNavigate }: DocLayoutProps) {
     let cancelled = false
     setHtml(null)
     setTocItems([])
+    setNotice(null)
+    const timer = window.setTimeout(() => setNotice('slow'), 8000)
 
-    loadDocByRoute(doc.route).then(async (loadedDoc) => {
-      if (!cancelled && loadedDoc) {
+    async function loadArticle() {
+      try {
+        const loadedDoc = await loadDocByRoute(doc.route)
+        if (cancelled) return
+        if (!loadedDoc?.raw.trim()) {
+          setNotice('failed')
+          return
+        }
         const nextTocItems = extractMarkdownHeadings(loadedDoc.raw)
         const nextHtml = await renderMarkdown(loadedDoc.raw, loadedDoc.route)
 
-        if (cancelled) {
-          return
-        }
-
+        if (cancelled) return
         setTocItems(nextTocItems)
         setHtml(nextHtml)
+        setNotice(null)
+      } catch {
+        if (!cancelled) setNotice('failed')
+      } finally {
+        window.clearTimeout(timer)
       }
-    })
+    }
+    void loadArticle()
 
     return () => {
       cancelled = true
+      window.clearTimeout(timer)
     }
   }, [doc])
 
@@ -532,6 +545,16 @@ function DocLayout({ doc, route, onNavigate }: DocLayoutProps) {
             onClick={(event) => handleMarkdownClick(event, onNavigate)}
             dangerouslySetInnerHTML={{ __html: html }}
           />
+        ) : notice ? (
+          <div role={notice === 'failed' ? 'alert' : 'status'}>
+            <h1>{doc.title}</h1>
+            <p>{notice === 'failed'
+              ? '这篇文章没能打开。请检查网络后重新加载，或从导航选择其他文章。'
+              : '正文仍在加载，你可以继续等候，也可以重新加载。'}</p>
+            <button type="button" className="button button--primary" onClick={() => window.location.reload()}>
+              重新加载本页
+            </button>
+          </div>
         ) : (
           <div className="article-skeleton" aria-label="文章加载中">
             <span />
@@ -556,7 +579,7 @@ function DocLayout({ doc, route, onNavigate }: DocLayoutProps) {
                 </a>
               ))}
             </nav>
-          ) : (
+          ) : notice ? null : (
             <div className="doc-toc__skeleton" aria-hidden="true">
               <span />
               <span />
